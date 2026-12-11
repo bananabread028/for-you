@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAST TRANSMISSION // NIGHT CITY</title>
+<title>NC ARCHIVE // LAST TRANSMISSION</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;700;900&display=swap');
@@ -13,9 +13,10 @@
   --cyan: #00f0ff;
   --red: #ff1744;
   --purple: #a855f7;
-  --bg: #05070d;
-  --panel: rgba(8, 15, 25, .94);
-  --muted: #81909f;
+  --green: #72ff9a;
+  --bg: #03060b;
+  --panel: rgba(7, 13, 22, .96);
+  --muted: #71808e;
 }
 
 * { box-sizing: border-box; }
@@ -25,16 +26,17 @@ body {
   background: var(--bg);
   color: #d9faff;
   font-family: 'Share Tech Mono', monospace;
-  overflow-x: hidden;
+  min-height: 100vh;
+  overflow: hidden;
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 50;
   pointer-events: none;
-  z-index: 20;
-  opacity: .13;
+  opacity: .12;
   background: repeating-linear-gradient(
     transparent 0px,
     transparent 2px,
@@ -47,90 +49,76 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 49;
   pointer-events: none;
-  z-index: 19;
-  background: radial-gradient(ellipse, transparent 45%, rgba(0,0,0,.75));
+  background: radial-gradient(ellipse, transparent 40%, rgba(0,0,0,.7));
 }
 
 button, input { font-family: inherit; }
 button { cursor: pointer; }
 
-.container {
-  width: min(1050px, 92%);
-  margin: auto;
-  padding: 30px 0 80px;
-}
-
-.topline {
+#bootScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #02050a;
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  color: var(--red);
-  font-size: 12px;
-  letter-spacing: 2px;
-  border-bottom: 1px solid rgba(255,23,68,.4);
-  padding-bottom: 12px;
-}
-
-.title {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(34px, 8vw, 76px);
-  font-weight: 900;
-  text-align: center;
-  margin: 55px 0 8px;
-  color: white;
-  text-shadow: 3px 0 var(--red), -3px 0 var(--cyan), 0 0 25px var(--cyan);
-  animation: flicker 4s infinite;
-}
-
-.subtitle {
-  text-align: center;
-  color: var(--cyan);
-  letter-spacing: 4px;
-  font-size: 13px;
-  margin-bottom: 40px;
-}
-
-@keyframes flicker {
-  0%, 94%, 96%, 100% { opacity: 1; }
-  95% { opacity: .55; }
-  97% { opacity: .8; }
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid rgba(0,240,255,.35);
-  box-shadow: 0 0 25px rgba(0,240,255,.07);
-  padding: 22px;
-  margin: 22px 0;
-  position: relative;
-}
-
-.panel h2 {
-  font-family: 'Orbitron', sans-serif;
-  color: var(--cyan);
-  font-size: 17px;
-  letter-spacing: 2px;
-  margin-top: 0;
-}
-
-.warning { color: var(--red); }
-
-.small {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.status { color: #72ff9a; }
-
-.controls {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
   align-items: center;
-  margin-top: 15px;
+  justify-content: center;
+  padding: 25px;
+  transition: opacity .8s, visibility .8s;
+}
+
+#bootScreen.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.boot-box {
+  width: min(600px, 100%);
+  border: 1px solid var(--cyan);
+  padding: 30px;
+  background: rgba(0, 15, 25, .8);
+  box-shadow: 0 0 35px rgba(0,240,255,.12);
+}
+
+.boot-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px, 6vw, 42px);
+  color: white;
+  text-shadow: 3px 0 var(--red), -3px 0 var(--cyan);
+  margin-bottom: 8px;
+  animation: flicker 3s infinite;
+}
+
+.boot-subtitle {
+  color: var(--red);
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 30px;
+}
+
+#bootLog {
+  color: var(--green);
+  line-height: 2;
+  font-size: 13px;
+  min-height: 125px;
+  white-space: pre-line;
+}
+
+.progress-track {
+  height: 5px;
+  background: #14202a;
+  margin: 18px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+  transition: width .2s;
 }
 
 .cyber-button {
@@ -138,9 +126,9 @@ button { cursor: pointer; }
   border: 1px solid var(--cyan);
   color: var(--cyan);
   padding: 11px 16px;
-  transition: .2s;
   font-size: 12px;
   letter-spacing: 1px;
+  transition: .2s;
 }
 
 .cyber-button:hover {
@@ -160,326 +148,603 @@ button { cursor: pointer; }
   box-shadow: 0 0 18px var(--red);
 }
 
-input {
+#app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(.98);
+  transition: opacity .8s, transform .8s;
+}
+
+#app.ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.topbar {
+  height: 54px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(0,240,255,.35);
+  background: #050b13;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 12px;
+  z-index: 5;
+}
+
+.brand {
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-shadow: 2px 0 var(--red), -2px 0 var(--cyan);
+}
+
+.top-status {
+  color: var(--green);
+  font-size: 11px;
+  text-align: right;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar, .main-area {
+  border: 1px solid rgba(0,240,255,.3);
+  background: var(--panel);
+  min-height: 0;
+  position: relative;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-label {
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 15px;
+  border-bottom: 1px solid rgba(0,240,255,.2);
+}
+
+.archive-location {
+  padding: 13px 15px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  border-bottom: 1px solid rgba(0,240,255,.15);
+}
+
+.archive-location span { color: var(--green); }
+
+.file-list {
+  padding: 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #aab9c7;
+  text-align: left;
+  margin-bottom: 4px;
+  font-size: 11px;
+  transition: .2s;
+  overflow-wrap: anywhere;
+}
+
+.file-item:hover {
+  background: rgba(0,240,255,.06);
+  color: white;
+  border-color: rgba(0,240,255,.3);
+}
+
+.file-item.active {
+  background: rgba(0,240,255,.1);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: inset 3px 0 var(--cyan);
+}
+
+.file-icon {
+  color: var(--red);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.sidebar-bottom {
+  border-top: 1px solid rgba(0,240,255,.2);
+  padding: 13px;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.sidebar-bottom strong { color: var(--green); }
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.window-bar {
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  background: rgba(0,240,255,.04);
+  border-bottom: 1px solid rgba(0,240,255,.2);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.dot:nth-child(2) { background: #ffbd2e; }
+.dot:nth-child(3) { background: var(--green); }
+
+.viewer {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(15px, 3vw, 30px);
+  position: relative;
+}
+
+.welcome {
+  height: 100%;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fadeIn .8s;
+}
+
+.welcome-symbol {
+  width: 100px;
+  height: 100px;
+  border: 1px solid var(--cyan);
+  display: grid;
+  place-items: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 34px;
+  color: var(--cyan);
+  box-shadow: 0 0 25px rgba(0,240,255,.15);
+  animation: pulse 3s infinite;
+  margin-bottom: 28px;
+}
+
+.welcome h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(22px, 4vw, 42px);
+  color: white;
+  text-shadow: 2px 0 var(--red), -2px 0 var(--cyan);
+  margin: 0 0 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 460px;
+  font-size: 12px;
+}
+
+.welcome .hint {
+  color: var(--cyan);
+  margin-top: 20px;
+  letter-spacing: 2px;
+}
+
+.file-view {
+  display: none;
+  animation: fileOpen .4s ease-out;
+}
+
+.file-view.show { display: block; }
+
+@keyframes fileOpen {
+  from { opacity: 0; transform: translateY(12px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.file-heading {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(16px, 3vw, 25px);
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+  margin: 0 0 8px;
+}
+
+.file-meta {
+  color: var(--red);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.data-panel {
+  border: 1px solid rgba(0,240,255,.25);
+  background: rgba(0,0,0,.3);
+  padding: 20px;
+  min-height: 160px;
+  position: relative;
+  overflow: hidden;
+}
+
+.data-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 20%;
+  background: linear-gradient(transparent, rgba(0,240,255,.08), transparent);
+  animation: scan 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  to { top: 120%; }
+}
+
+.file-content {
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d2dce7;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.file-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.decrypt-panel {
+  display: none;
+  margin-top: 20px;
+  border: 1px solid var(--purple);
+  padding: 18px;
+  background: rgba(168,85,247,.05);
+  animation: fadeIn .4s;
+}
+
+.decrypt-panel.show { display: block; }
+
+.decrypt-panel h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  color: var(--purple);
+}
+
+.decrypt-input {
   background: #03070c;
   border: 1px solid var(--purple);
   color: white;
   padding: 12px;
   outline: none;
   width: min(100%, 260px);
+  margin-right: 8px;
+  margin-bottom: 8px;
 }
 
-input:focus { box-shadow: 0 0 12px var(--purple); }
-
-.file-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-}
-
-.file {
-  border: 1px solid rgba(0,240,255,.3);
-  background: rgba(0,0,0,.55);
-  transition: .25s;
-  overflow: hidden;
-  position: relative;
-}
-
-.file:hover {
-  border-color: var(--red);
-  transform: translateY(-4px);
-  box-shadow: 0 0 20px rgba(255,23,68,.25);
-}
-
-.file-visual {
-  height: 155px;
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(135deg, #071c29, #180713 55%, #020408);
-}
-
-.file-visual::before {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0px,
-    transparent 5px,
-    rgba(0,240,255,.12) 6px,
-    transparent 7px
-  );
-  transform: rotate(-12deg);
-  animation: scan 8s linear infinite;
-}
-
-.file-visual::after {
-  content: "DATA CORRUPTED";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: rgba(255,23,68,.75);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-shadow: 2px 0 var(--cyan);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,23,68,.08),
-    transparent
-  );
-}
-
-.file:nth-child(2n) .file-visual {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(0,240,255,.05) 0px,
-      transparent 2px,
-      transparent 12px
-    ),
-    linear-gradient(135deg, #100c22, #07131b, #020408);
-}
-
-.file:nth-child(3n) .file-visual {
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255,23,68,.07) 0px,
-      transparent 2px,
-      transparent 10px
-    ),
-    linear-gradient(135deg, #190813, #08131c, #020408);
-}
-
-.file:nth-child(4n) .file-visual {
-  background:
-    linear-gradient(45deg, transparent 48%, rgba(0,240,255,.12) 49%, transparent 51%),
-    linear-gradient(135deg, #050b17, #1b0710, #020408);
-}
-
-@keyframes scan {
-  from { transform: translateY(-15%) rotate(-12deg); }
-  to { transform: translateY(15%) rotate(-12deg); }
-}
-
-.file-info { padding: 13px; }
-
-.file-name {
-  color: var(--cyan);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.file-status {
-  color: var(--red);
-  font-size: 10px;
-  margin-top: 7px;
-}
-
-.file-open {
-  width: 100%;
-  border: 0;
-  border-top: 1px solid rgba(0,240,255,.25);
-  background: rgba(0,240,255,.06);
-  color: var(--cyan);
-  padding: 11px;
-  text-align: left;
-}
-
-.file-open:hover { background: rgba(0,240,255,.15); }
-
-#fileViewer { display: none; }
-
-.viewer-visual {
-  height: 180px;
-  margin: 10px 0 18px;
-  border: 1px solid var(--red);
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 4px,
-      rgba(0,240,255,.1) 5px
-    ),
-    linear-gradient(135deg, #071c29, #180713 55%, #020408);
-  position: relative;
-  overflow: hidden;
-}
-
-.viewer-visual::after {
-  content: "SIGNAL LOST // SIGNAL FOUND";
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--red);
-  font-family: 'Orbitron', sans-serif;
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-shadow: 2px 0 var(--cyan);
-  animation: flicker 3s infinite;
-}
-
-.viewer-content {
-  white-space: pre-wrap;
-  line-height: 1.8;
-  color: #d5dce5;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.letter {
-  display: none;
-  white-space: pre-wrap;
-  line-height: 2;
-  font-size: 14px;
-  color: #e1e7ee;
-  padding: 20px;
-  background: rgba(0,0,0,.5);
-  border-left: 2px solid var(--red);
-  overflow-wrap: anywhere;
-}
-
-#terminal {
-  min-height: 85px;
-  color: #83ffad;
-  line-height: 1.8;
-  font-size: 13px;
-  white-space: pre-wrap;
-}
-
-.glitch-image { animation: imageGlitch 7s infinite; }
-
-@keyframes imageGlitch {
-  0%, 90%, 100% { transform: translate(0); }
-  91% { transform: translate(3px, -1px); }
-  92% { transform: translate(-3px, 1px); }
-  93% { transform: translate(1px, 2px); }
-}
-
-.hidden { display: none !important; }
-
-footer {
-  text-align: center;
-  color: #53606b;
+.message {
   font-size: 11px;
-  letter-spacing: 2px;
-  padding-top: 35px;
+  color: var(--muted);
+  margin-top: 12px;
 }
 
-@media(max-width:600px) {
-  .panel { padding: 16px; }
-  .title { margin-top: 38px; }
-  .file-grid { grid-template-columns: 1fr 1fr; }
-  .file-visual { height: 115px; }
+.letter-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 2;
+  color: #e1e7ee;
+  font-size: 13px;
+  border-left: 2px solid var(--red);
+  padding: 20px;
+  background: rgba(0,0,0,.35);
+  display: none;
+  animation: fadeIn 1.5s;
+}
+
+.letter-content.show { display: block; }
+
+.terminal {
+  height: 125px;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(0,240,255,.25);
+  background: rgba(0,0,0,.45);
+  padding: 12px 15px;
+  overflow-y: auto;
+}
+
+.terminal-heading {
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+#terminalText {
+  color: var(--green);
+  font-size: 11px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.bottom-bar {
+  height: 34px;
+  flex-shrink: 0;
+  background: #050b13;
+  border-top: 1px solid rgba(0,240,255,.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.bottom-bar span:last-child { color: var(--green); }
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar button {
+  font-size: 10px;
+  padding: 7px 9px;
+}
+
+#toast {
+  position: fixed;
+  z-index: 80;
+  top: 70px;
+  right: 20px;
+  background: #07131c;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 12px 16px;
+  font-size: 11px;
+  box-shadow: 0 0 20px rgba(0,240,255,.15);
+  opacity: 0;
+  transform: translateX(20px);
+  transition: .3s;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 12px rgba(0,240,255,.1); }
+  50% { box-shadow: 0 0 35px rgba(0,240,255,.35); }
+}
+
+@keyframes flicker {
+  0%,94%,96%,100% { opacity: 1; }
+  95% { opacity: .5; }
+}
+
+@media(max-width:700px) {
+  body { overflow: auto; }
+
+  #app {
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(480px, 1fr);
+  }
+
+  .sidebar { max-height: 210px; }
+  .file-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 3px;
+  }
+
+  .file-item { font-size: 10px; }
+  .sidebar-bottom { display: none; }
+  .main-area { min-height: 560px; }
+  .terminal { height: 115px; }
+  .topbar { padding: 0 10px; }
+  .brand { font-size: 10px; }
+  .top-status { font-size: 9px; }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-  <div class="topline">
-    <span>NC // ARCHIVE NODE 07</span>
-    <span id="clock">CONNECTION: UNSTABLE</span>
+<!-- BOOT SCREEN -->
+<div id="bootScreen">
+  <div class="boot-box">
+    <div class="boot-title">NIGHT CITY</div>
+    <div class="boot-subtitle">PERSONAL ARCHIVE TERMINAL // NC-07</div>
+
+    <div id="bootLog">INITIALIZING SYSTEM...</div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <button class="cyber-button" id="bootButton" onclick="startSystem()">
+      CONNECT TO ARCHIVE
+    </button>
   </div>
+</div>
 
-  <h1 class="title">LAST TRANSMISSION</h1>
-  <div class="subtitle">A FRAGMENT OF SOMETHING THAT REMAINS</div>
+<div id="toast"></div>
 
-  <section class="panel">
-    <h2>INITIALIZE CONNECTION</h2>
-    <p>
-      An abandoned archive has been recovered from an unknown device.
-      Some records are damaged. Others appear to have been deliberately
-      hidden.
-    </p>
-    <p class="warning">WARNING: THE ARCHIVE MAY NOT BE COMPLETE.</p>
+<!-- MAIN APPLICATION -->
+<div id="app">
 
-    <div class="controls">
-      <button class="cyber-button" onclick="initialize()">INITIALIZE SYSTEM</button>
+  <header class="topbar">
+    <div class="brand">NC // ARCHIVE SYSTEM</div>
+
+    <div class="toolbar">
       <button class="cyber-button" onclick="toggleMusic()" id="musicBtn">MUSIC: OFF</button>
-      <button class="cyber-button" onclick="toggleVoice()" id="voiceBtn">AI VOICE: ON</button>
+      <button class="cyber-button" onclick="toggleVoice()" id="voiceBtn">VOICE: ON</button>
     </div>
 
-    <div class="controls">
-      <label class="small" for="volume">AUDIO LEVEL</label>
-      <input id="volume" type="range" min="0" max="1" step=".05" value=".25" style="width:130px">
-    </div>
-  </section>
+    <div class="top-status" id="clock">SYSTEM ONLINE</div>
+  </header>
 
-  <section class="panel">
-    <h2>INCOMING TRANSMISSION</h2>
-    <div id="terminal">Waiting for initialization...</div>
-  </section>
+  <div class="workspace">
 
-  <section class="panel">
-    <h2>RECOVERED FILES</h2>
-    <p class="small">
-      Eight records have been recovered. Some contain incomplete
-      transmissions. Others appear to have been deliberately altered.
-      Select a file to inspect its contents.
-    </p>
-    <div class="file-grid" id="fileGrid"></div>
-  </section>
+    <!-- LEFT FILE EXPLORER -->
+    <aside class="sidebar">
 
-  <section class="panel" id="fileViewer">
-    <h2 id="viewerTitle">FILE ACCESS</h2>
-    <div class="viewer-visual glitch-image"></div>
-    <div class="viewer-content" id="viewerContent"></div>
-    <div class="controls">
-      <button class="cyber-button" onclick="closeFile()">CLOSE FILE</button>
-    </div>
-  </section>
+      <div class="section-label">FILE EXPLORER</div>
 
-  <section class="panel">
-    <h2>FRAGMENT RECONSTRUCTION</h2>
-    <p>
-      Three fragments were recovered from separate archive sectors.
-      The original access key has been damaged.
-    </p>
+      <div class="archive-location">
+        LOCATION:<br>
+        <span>/NC/ARCHIVE/RECOVERED/</span><br>
+        ACCESS: RESTRICTED
+      </div>
 
-    <div class="panel">
-      <p class="small">FRAGMENT 01 // RECOVERED</p>
-      <h2 style="color:white">THE CITY NEVER SLEEPS.</h2>
-    </div>
+      <div class="file-list" id="fileList"></div>
 
-    <div class="panel">
-      <p class="small">FRAGMENT 02 // RECOVERED</p>
-      <h2 style="color:white">SOME SIGNALS NEVER DIE.</h2>
-    </div>
+      <div class="sidebar-bottom">
+        STORAGE: <strong>8 RECORDS FOUND</strong><br>
+        INTEGRITY: <strong>PARTIAL</strong><br>
+        ENCRYPTION: <strong>ACTIVE</strong>
+      </div>
 
-    <div class="panel">
-      <p class="small">FRAGMENT 03 // ENCRYPTED</p>
-      <h2 style="color:var(--red)">NPPO</h2>
-      <p class="small">
-        ARCHIVE NOTE: "The answer is not hidden in another place.
-        It is hidden in the distance between what was sent and what arrived."
-      </p>
-    </div>
+    </aside>
 
-    <p class="small">
-      Three fragments. One access key. The archive is waiting.
-    </p>
+    <!-- MAIN FILE WINDOW -->
+    <main class="main-area">
 
-    <input type="text" id="password" placeholder="ENTER ACCESS KEY" autocomplete="off">
-    <button class="cyber-button" onclick="checkPassword()">DECRYPT</button>
-    <p id="passwordMessage" class="small"></p>
-  </section>
+      <div class="window-bar">
+        <div class="window-dots">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <span id="windowPath">/ ARCHIVE / HOME</span>
+        <span>NC-07</span>
+      </div>
 
-  <section class="panel hidden" id="finalPanel">
-    <h2 class="warning">ARCHIVE UNLOCKED</h2>
-    <p class="status">ACCESS GRANTED // FINAL RECORD RESTORED</p>
-    <p class="small">
-      One last file remains. It was never meant to be found.
-    </p>
-    <button class="cyber-button red-button" onclick="revealLetter()">OPEN FINAL TRANSMISSION</button>
+      <div class="viewer" id="viewer">
 
-    <div class="letter" id="finalLetter">
+        <div class="welcome" id="welcome">
+          <div class="welcome-symbol">NC</div>
+          <h1>LAST TRANSMISSION</h1>
+          <p>
+            An abandoned archive has been recovered from an unknown device.
+            Some records are damaged. Others appear to have been deliberately
+            hidden.
+          </p>
+          <p class="hint">SELECT A FILE TO BEGIN</p>
+          <p class="small">
+            NEXUS PERSONAL ARCHIVE ASSISTANT<br>
+            CONNECTION: ESTABLISHED
+          </p>
+        </div>
+
+        <div class="file-view" id="fileView">
+
+          <h2 class="file-heading" id="fileTitle"></h2>
+          <div class="file-meta" id="fileMeta"></div>
+
+          <div class="data-panel">
+            <div class="file-content" id="fileContent"></div>
+          </div>
+
+          <div class="file-actions" id="fileActions"></div>
+
+          <div class="decrypt-panel" id="decryptPanel">
+            <h3>FINAL ARCHIVE DECRYPTION</h3>
+
+            <p class="small">
+              Three fragments were recovered from separate archive sectors.
+              The original access key has been damaged.
+            </p>
+
+            <div class="data-panel">
+              <div class="file-content">
+FRAGMENT 01 // THE CITY NEVER SLEEPS.
+
+FRAGMENT 02 // SOME SIGNALS NEVER DIE.
+
+FRAGMENT 03 // NPPO
+
+ARCHIVE NOTE:
+"The answer is not hidden in another place.
+It is hidden in the distance between what was sent and what arrived."
+              </div>
+            </div>
+
+            <p class="small">
+              Three fragments. One access key. The archive is waiting.
+            </p>
+
+            <input
+              class="decrypt-input"
+              id="password"
+              type="text"
+              placeholder="ENTER ACCESS KEY"
+              autocomplete="off"
+            >
+
+            <button class="cyber-button" onclick="checkPassword()">
+              DECRYPT
+            </button>
+
+            <div class="message" id="passwordMessage"></div>
+          </div>
+
+          <div class="letter-content" id="finalLetter">
 I don't know if you'll ever read this.
 
 Maybe that's better.
@@ -531,11 +796,23 @@ You mattered to me. More than I ever managed to explain.
 And even if I was only a small part of your days, I am grateful I got to be there at all.
 
 END OF TRANSMISSION.
-    </div>
-  </section>
+          </div>
 
-  <footer>
-    NIGHT CITY ARCHIVE // CONNECTION LOST // 2077
+        </div>
+      </div>
+
+      <!-- TERMINAL -->
+      <div class="terminal">
+        <div class="terminal-heading">NEXUS // SYSTEM LOG</div>
+        <div id="terminalText">Waiting for connection...</div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="bottom-bar">
+    <span>NC-07 // PERSONAL ARCHIVE</span>
+    <span id="connectionStatus">AWAITING INPUT</span>
   </footer>
 
 </div>
@@ -543,7 +820,7 @@ END OF TRANSMISSION.
 <script>
 
 // ---------------------------------------------
-// RECOVERED FILES
+// FILE DATABASE
 // ---------------------------------------------
 
 const files = [
@@ -677,81 +954,238 @@ The only readable line is:
 ];
 
 // ---------------------------------------------
-// BUILD FILE CARDS
+// CREATE FILE EXPLORER
 // ---------------------------------------------
 
-const fileGrid = document.getElementById("fileGrid");
+const fileList = document.getElementById("fileList");
 
 files.forEach((file, index) => {
-  const card = document.createElement("div");
-  card.className = "file";
+  const button = document.createElement("button");
+  button.className = "file-item";
+  button.id = "fileItem" + index;
 
-  const visual = document.createElement("div");
-  visual.className = "file-visual";
+  const icon = document.createElement("span");
+  icon.className = "file-icon";
+  icon.textContent = "▤";
 
-  const info = document.createElement("div");
-  info.className = "file-info";
+  const label = document.createElement("span");
+  label.textContent = file.name;
 
-  const name = document.createElement("div");
-  name.className = "file-name";
-  name.textContent = file.name;
+  button.appendChild(icon);
+  button.appendChild(label);
 
-  const status = document.createElement("div");
-  status.className = "file-status";
-  status.textContent = file.status;
+  button.onclick = () => openFile(index);
 
-  const open = document.createElement("button");
-  open.className = "file-open";
-  open.textContent = ">> ACCESS FILE";
-  open.onclick = () => openFile(index);
-
-  info.appendChild(name);
-  info.appendChild(status);
-
-  card.appendChild(visual);
-  card.appendChild(info);
-  card.appendChild(open);
-
-  fileGrid.appendChild(card);
+  fileList.appendChild(button);
 });
 
 // ---------------------------------------------
-// FILE VIEWER
-// AI VOICE READS ONLY THE FILE NAME
+// TERMINAL MESSAGES
+// ---------------------------------------------
+
+function log(message) {
+  const terminal = document.getElementById("terminalText");
+  const time = new Date().toLocaleTimeString();
+
+  terminal.textContent += "\n[" + time + "] " + message;
+  terminal.parentElement.scrollTop = terminal.parentElement.scrollHeight;
+}
+
+function toast(message) {
+  const element = document.getElementById("toast");
+  element.textContent = message;
+  element.classList.add("show");
+
+  setTimeout(() => {
+    element.classList.remove("show");
+  }, 2400);
+}
+
+// ---------------------------------------------
+// FILE OPENING
 // ---------------------------------------------
 
 function openFile(index) {
   const file = files[index];
 
-  document.getElementById("fileViewer").style.display = "block";
-  document.getElementById("viewerTitle").textContent = file.name;
-  document.getElementById("viewerContent").textContent = file.content;
+  document.getElementById("welcome").style.display = "none";
 
-  // Only the filename is spoken, never the file contents.
-  speak(file.name);
+  const view = document.getElementById("fileView");
+  view.classList.remove("show");
 
-  document.getElementById("fileViewer").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+  // Restart the opening animation.
+  void view.offsetWidth;
+  view.classList.add("show");
+
+  document.getElementById("fileTitle").textContent = file.name;
+  document.getElementById("fileMeta").textContent =
+    file.status + " // RECORD " + String(index + 1).padStart(2, "0");
+
+  document.getElementById("fileContent").textContent = file.content;
+
+  document.getElementById("windowPath").textContent =
+    "/ ARCHIVE / RECOVERED / " + file.name;
+
+  document.getElementById("connectionStatus").textContent =
+    "FILE OPENED";
+
+  document.querySelectorAll(".file-item").forEach(item => {
+    item.classList.remove("active");
   });
-}
 
-function closeFile() {
-  document.getElementById("fileViewer").style.display = "none";
-  window.speechSynthesis.cancel();
+  document.getElementById("fileItem" + index).classList.add("active");
+
+  const actions = document.getElementById("fileActions");
+  actions.innerHTML = "";
+
+  document.getElementById("decryptPanel").classList.remove("show");
+  document.getElementById("finalLetter").classList.remove("show");
+
+  if (index === 7) {
+    const decryptButton = document.createElement("button");
+    decryptButton.className = "cyber-button red-button";
+    decryptButton.textContent = "INITIALIZE DECRYPTION";
+    decryptButton.onclick = () => {
+      document.getElementById("decryptPanel").classList.add("show");
+      log("Encrypted archive sector detected.");
+      log("Decryption interface opened.");
+      speak("Encrypted archive detected.");
+    };
+
+    actions.appendChild(decryptButton);
+  }
+
+  log("Accessing " + file.name);
+  toast("FILE ACCESSED // " + file.name);
+
+  // AI voice reads only the file name.
+  speak(file.name);
 }
 
 // ---------------------------------------------
-// CYBERPUNK AI VOICE
+// INITIALIZE SYSTEM
+// ---------------------------------------------
+
+let initialized = false;
+
+function startSystem() {
+  if (initialized) return;
+  initialized = true;
+
+  const bootLog = document.getElementById("bootLog");
+  const progress = document.getElementById("progressFill");
+  const button = document.getElementById("bootButton");
+
+  button.disabled = true;
+  button.textContent = "CONNECTING...";
+
+  const lines = [
+    "ESTABLISHING NETWORK CONNECTION...",
+    "SEARCHING ABANDONED ARCHIVE...",
+    "RECOVERING DAMAGED RECORDS...",
+    "LOADING NEXUS VOICE MODULE...",
+    "CHECKING ENCRYPTION...",
+    "ARCHIVE FOUND. CONNECTION ESTABLISHED."
+  ];
+
+  let step = 0;
+
+  function nextStep() {
+    if (step < lines.length) {
+      bootLog.textContent += "\n" + lines[step];
+      progress.style.width =
+        ((step + 1) / lines.length * 100) + "%";
+
+      step++;
+      setTimeout(nextStep, 550);
+    } else {
+      setTimeout(() => {
+        document.getElementById("bootScreen").classList.add("hide");
+        document.getElementById("app").classList.add("ready");
+
+        log("NEXUS: Connection established.");
+        log("Recovered records: 8.");
+        log("Awaiting user input.");
+
+        document.getElementById("connectionStatus").textContent =
+          "CONNECTED";
+
+        speak("Connection established. Welcome to the archive.");
+
+        startMusic();
+      }, 700);
+    }
+  }
+
+  nextStep();
+}
+
+// ---------------------------------------------
+// PASSWORD CHECK
+// ---------------------------------------------
+
+function checkPassword() {
+  const input = document.getElementById("password")
+    .value.trim().toUpperCase();
+
+  const message = document.getElementById("passwordMessage");
+
+  if (input === "MOON") {
+    message.textContent = "ACCESS GRANTED // FINAL RECORD RESTORED.";
+    message.style.color = "var(--green)";
+
+    log("Encryption key accepted.");
+    log("Final transmission restored.");
+
+    const actions = document.getElementById("fileActions");
+    actions.innerHTML = "";
+
+    const openButton = document.createElement("button");
+    openButton.className = "cyber-button red-button";
+    openButton.textContent = "OPEN FINAL TRANSMISSION";
+    openButton.onclick = revealLetter;
+
+    actions.appendChild(openButton);
+
+    toast("ARCHIVE DECRYPTED");
+    speak("Access granted. Final transmission restored.");
+  } else {
+    message.textContent = "ACCESS DENIED // INVALID KEY.";
+    message.style.color = "var(--red)";
+
+    log("Invalid decryption key entered.");
+    speak("Access denied.");
+  }
+}
+
+// ---------------------------------------------
+// FINAL LETTER
+// ---------------------------------------------
+
+function revealLetter() {
+  const letter = document.getElementById("finalLetter");
+
+  letter.classList.remove("show");
+  void letter.offsetWidth;
+  letter.classList.add("show");
+
+  log("Opening final transmission.");
+  log("NEXUS: This record was marked for deletion.");
+
+  speak("Final transmission opened.");
+  toast("FINAL RECORD RESTORED");
+}
+
+// ---------------------------------------------
+// CYBERPUNK VOICE
 // ---------------------------------------------
 
 let voiceEnabled = true;
 
 function getPreferredVoice() {
-  const voices = window.speechSynthesis.getVoices();
+  const voices = speechSynthesis.getVoices();
 
-  // Prefer deeper voices when the browser provides them.
-  const preferredNames = [
+  const patterns = [
     /microsoft.*mark/i,
     /microsoft.*david/i,
     /google.*uk english male/i,
@@ -761,9 +1195,10 @@ function getPreferredVoice() {
     /david/i
   ];
 
-  for (const pattern of preferredNames) {
+  for (const pattern of patterns) {
     const match = voices.find(v =>
-      pattern.test(v.name) && v.lang.toLowerCase().startsWith("en")
+      pattern.test(v.name) &&
+      v.lang.toLowerCase().startsWith("en")
     );
 
     if (match) return match;
@@ -777,43 +1212,45 @@ function getPreferredVoice() {
 function speak(text) {
   if (!voiceEnabled || !("speechSynthesis" in window)) return;
 
-  window.speechSynthesis.cancel();
+  speechSynthesis.cancel();
 
-  const message = new SpeechSynthesisUtterance(text);
+  const utterance = new SpeechSynthesisUtterance(text);
   const voice = getPreferredVoice();
 
-  if (voice) message.voice = voice;
+  if (voice) utterance.voice = voice;
 
-  message.lang = "en-US";
+  utterance.lang = "en-US";
+  utterance.pitch = 0.35;
+  utterance.rate = 0.82;
+  utterance.volume = Number(document.getElementById("volume")?.value || .25);
 
-  // Lower pitch and slower delivery for a synthetic system voice.
-  message.pitch = 0.35;
-  message.rate = 0.82;
-  message.volume = Number(document.getElementById("volume").value);
-
-  window.speechSynthesis.speak(message);
+  speechSynthesis.speak(utterance);
 }
 
 function toggleVoice() {
   voiceEnabled = !voiceEnabled;
 
   document.getElementById("voiceBtn").textContent =
-    voiceEnabled ? "AI VOICE: ON" : "AI VOICE: OFF";
+    voiceEnabled ? "VOICE: ON" : "VOICE: OFF";
 
   if (!voiceEnabled) {
-    window.speechSynthesis.cancel();
+    speechSynthesis.cancel();
+    toast("VOICE MODULE DISABLED");
   } else {
-    speak("Voice channel restored. System online.");
+    speak("Voice module restored.");
+    toast("VOICE MODULE ONLINE");
   }
 }
 
 // ---------------------------------------------
-// SYNTHWAVE BACKGROUND MUSIC
+// SYNTHWAVE MUSIC
 // ---------------------------------------------
 
 let audioContext = null;
-let musicPlaying = false;
 let masterGain = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
 
 function startMusic() {
   if (musicPlaying) return;
@@ -831,12 +1268,13 @@ function startMusic() {
 
   masterGain = audioContext.createGain();
   masterGain.gain.value =
-    Number(document.getElementById("volume").value) * 0.18;
+    Number(document.getElementById("volume").value) * .18;
 
   masterGain.connect(audioContext.destination);
 
+  musicPlaying = true;
+
   const notes = [110, 164.81, 196, 146.83, 123.47, 164.81];
-  let step = 0;
 
   function playNote() {
     if (!musicPlaying) return;
@@ -845,15 +1283,12 @@ function startMusic() {
     const gain = audioContext.createGain();
 
     oscillator.type = "triangle";
-    oscillator.frequency.value = notes[step % notes.length];
+    oscillator.frequency.value = notes[noteIndex % notes.length];
 
     gain.gain.setValueAtTime(0, audioContext.currentTime);
-    gain.gain.linearRampToValueAtTime(
-      0.16,
-      audioContext.currentTime + 0.3
-    );
+    gain.gain.linearRampToValueAtTime(.16, audioContext.currentTime + .3);
     gain.gain.exponentialRampToValueAtTime(
-      0.001,
+      .001,
       audioContext.currentTime + 2.4
     );
 
@@ -863,12 +1298,11 @@ function startMusic() {
     oscillator.start();
     oscillator.stop(audioContext.currentTime + 2.5);
 
-    step++;
+    noteIndex++;
 
-    setTimeout(playNote, 1100);
+    musicTimer = setTimeout(playNote, 1100);
   }
 
-  musicPlaying = true;
   playNote();
 
   document.getElementById("musicBtn").textContent = "MUSIC: ON";
@@ -876,12 +1310,13 @@ function startMusic() {
 
 function stopMusic() {
   musicPlaying = false;
+  clearTimeout(musicTimer);
 
   if (masterGain && audioContext) {
     masterGain.gain.setTargetAtTime(
       0,
       audioContext.currentTime,
-      0.1
+      .1
     );
   }
 
@@ -891,86 +1326,29 @@ function stopMusic() {
 function toggleMusic() {
   if (musicPlaying) {
     stopMusic();
+    toast("AUDIO CHANNEL MUTED");
   } else {
     startMusic();
+    toast("AUDIO CHANNEL RESTORED");
   }
 }
 
-document.getElementById("volume").addEventListener("input", function() {
-  const value = Number(this.value);
+// Volume control
+document.addEventListener("DOMContentLoaded", () => {
+  const volume = document.getElementById("volume");
 
-  if (masterGain && audioContext && musicPlaying) {
-    masterGain.gain.setTargetAtTime(
-      value * 0.18,
-      audioContext.currentTime,
-      0.1
-    );
+  if (volume) {
+    volume.addEventListener("input", function() {
+      if (masterGain && audioContext && musicPlaying) {
+        masterGain.gain.setTargetAtTime(
+          Number(this.value) * .18,
+          audioContext.currentTime,
+          .1
+        );
+      }
+    });
   }
 });
-
-// ---------------------------------------------
-// INITIALIZATION
-// ---------------------------------------------
-
-function initialize() {
-  document.getElementById("terminal").textContent =
-    "BOOTING ARCHIVE NODE...\n" +
-    "CONNECTING TO NIGHT CITY NETWORK...\n" +
-    "RECOVERED FILES: " + files.length + "\n" +
-    "VOICE MODULE: READY\n" +
-    "ARCHIVE STATUS: INCOMPLETE\n\n" +
-    "NEXUS: Connection established. Welcome back.";
-
-  speak("Connection established. Archive node online.");
-
-  if (!musicPlaying) startMusic();
-}
-
-// ---------------------------------------------
-// PASSWORD CHECK
-// ---------------------------------------------
-
-function checkPassword() {
-  const input = document.getElementById("password").value
-    .trim()
-    .toUpperCase();
-
-  const message = document.getElementById("passwordMessage");
-
-  if (input === "MOON") {
-    message.textContent = "ACCESS GRANTED. FINAL RECORD RESTORED.";
-    message.style.color = "#72ff9a";
-
-    document.getElementById("finalPanel").classList.remove("hidden");
-
-    speak("Access granted. Final archive restored.");
-
-    document.getElementById("finalPanel").scrollIntoView({
-      behavior: "smooth"
-    });
-  } else {
-    message.textContent = "ACCESS DENIED. THE KEY DOES NOT MATCH.";
-    message.style.color = "#ff1744";
-
-    speak("Access denied.");
-  }
-}
-
-// ---------------------------------------------
-// FINAL LETTER
-// ---------------------------------------------
-
-function revealLetter() {
-  const letter = document.getElementById("finalLetter");
-  letter.style.display = "block";
-
-  speak("Final transmission opened.");
-
-  letter.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
 
 // ---------------------------------------------
 // CLOCK
@@ -980,21 +1358,19 @@ function updateClock() {
   const now = new Date();
 
   document.getElementById("clock").textContent =
-    "LOCAL TIME: " +
     now.toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit"
-    }) +
-    " // CONNECTION: UNSTABLE";
+    }) + " // ONLINE";
 }
 
 setInterval(updateClock, 1000);
 updateClock();
 
 if ("speechSynthesis" in window) {
-  window.speechSynthesis.onvoiceschanged = () => {
-    window.speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => {
+    speechSynthesis.getVoices();
   };
 }
 
