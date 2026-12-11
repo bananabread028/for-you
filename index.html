@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1165,38 +1164,52 @@ function log(message, type = "") {
 
 /* MOBILE-FRIENDLY AI VOICE */
 function speak(message) {
-  if (!voiceEnabled || !("speechSynthesis" in window) ||
-      typeof SpeechSynthesisUtterance === "undefined") return;
+  if (!voiceEnabled) return;
+
+  if (!("speechSynthesis" in window) ||
+      typeof SpeechSynthesisUtterance === "undefined") {
+    log("SPEECH PLAYBACK IS NOT AVAILABLE IN THIS BROWSER", "warning");
+    return;
+  }
 
   try {
     const synthesis = window.speechSynthesis;
 
-    // Mobile browsers may load their voice list after the page has opened.
-    const voices = synthesis.getVoices();
-
-    const preferredVoice = voices.find(voice =>
-      /Google UK English Male|Microsoft David|Daniel|Alex/i.test(voice.name)
-    ) || voices.find(voice =>
-      voice.lang && voice.lang.toLowerCase().startsWith("en")
-    );
-
-    // Clear any previous utterance.
-    synthesis.cancel();
+    if (synthesis.speaking || synthesis.pending) {
+      synthesis.cancel();
+    }
 
     const utterance = new SpeechSynthesisUtterance(message);
+    const voices = synthesis.getVoices();
 
-    utterance.lang = (preferredVoice && preferredVoice.lang) ||
-      navigator.language || "en-US";
+    const preferredVoice =
+      voices.find(voice =>
+        voice.lang && voice.lang.toLowerCase() === "en-us" && voice.default
+      ) ||
+      voices.find(voice =>
+        voice.lang && voice.lang.toLowerCase().startsWith("en")
+      ) ||
+      voices.find(voice => voice.default);
 
-    utterance.rate = 0.88;
-    utterance.pitch = 0.72;
-    utterance.volume = 0.85;
+    utterance.lang =
+      (preferredVoice && preferredVoice.lang) ||
+      navigator.language ||
+      "en-US";
 
     if (preferredVoice) {
       utterance.voice = preferredVoice;
     }
 
-    // Some mobile browsers pause speech synthesis after cancel().
+    utterance.rate = 0.88;
+    utterance.pitch = 0.85;
+    utterance.volume = 1;
+
+    utterance.onerror = function(event) {
+      if (event.error !== "canceled" && event.error !== "interrupted") {
+        log("VOICE PLAYBACK ERROR: " + event.error, "warning");
+      }
+    };
+
     synthesis.resume();
     synthesis.speak(utterance);
 
@@ -1237,7 +1250,6 @@ function startSystem() {
     log("Archive interface initialized.");
     log("Awaiting file selection.");
 
-    speak("Archive loaded. Eight files recovered. Select a file to continue.");
   }, 1800);
 }
 
@@ -1514,19 +1526,13 @@ document.getElementById("passwordInput").addEventListener("keydown", function(ev
   }
 });
 
-// Mobile browsers often populate speech voices asynchronously.
+// Mobile browsers may load available speech voices asynchronously.
 if ("speechSynthesis" in window) {
-  window.speechSynthesis.getVoices();
+  const speechEngine = window.speechSynthesis;
+  speechEngine.getVoices();
 
-  window.speechSynthesis.onvoiceschanged = function() {
-    window.speechSynthesis.getVoices();
-  };
-
-  document.addEventListener("visibilitychange", function() {
-    if (!document.hidden && voiceEnabled) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.resume();
-    }
+  speechEngine.addEventListener("voiceschanged", function() {
+    speechEngine.getVoices();
   });
 }
 </script>
