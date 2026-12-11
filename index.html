@@ -14,7 +14,7 @@
   --red: #ff1744;
   --purple: #a855f7;
   --bg: #05070d;
-  --panel: rgba(8, 15, 25, .92);
+  --panel: rgba(8, 15, 25, .94);
   --muted: #81909f;
 }
 
@@ -51,7 +51,11 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 19;
-  background: radial-gradient(ellipse, transparent 45%, rgba(0,0,0,.75));
+  background: radial-gradient(
+    ellipse,
+    transparent 45%,
+    rgba(0,0,0,.75)
+  );
 }
 
 button, input {
@@ -87,7 +91,10 @@ button {
   text-align: center;
   margin: 55px 0 8px;
   color: white;
-  text-shadow: 3px 0 var(--red), -3px 0 var(--cyan), 0 0 25px var(--cyan);
+  text-shadow:
+    3px 0 var(--red),
+    -3px 0 var(--cyan),
+    0 0 25px var(--cyan);
   animation: flicker 4s infinite;
 }
 
@@ -192,28 +199,92 @@ input:focus {
 
 .file {
   border: 1px solid rgba(0,240,255,.3);
-  background: rgba(0,0,0,.4);
-  transition: .2s;
+  background: rgba(0,0,0,.55);
+  transition: .25s;
   overflow: hidden;
 }
 
 .file:hover {
   border-color: var(--red);
-  transform: translateY(-3px);
-  box-shadow: 0 0 18px rgba(255,23,68,.2);
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(255,23,68,.25);
+}
+
+.file-image-wrap {
+  height: 155px;
+  overflow: hidden;
+  position: relative;
+  background: #020408;
 }
 
 .file img {
   width: 100%;
-  height: 145px;
+  height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(.55) contrast(1.3) brightness(.65);
-  transition: .3s;
+  transition: .35s;
+  filter: grayscale(.45) contrast(1.35) brightness(.7);
+}
+
+.file:nth-child(1) img {
+  object-position: center 55%;
+  filter: contrast(1.5) saturate(.8) brightness(.7);
+}
+
+.file:nth-child(2) img {
+  object-position: center 35%;
+  filter: grayscale(1) contrast(1.5) brightness(.8);
+}
+
+.file:nth-child(3) img {
+  object-position: center;
+  filter: hue-rotate(25deg) contrast(1.4) brightness(.55);
+}
+
+.file:nth-child(4) img {
+  object-position: 65% center;
+  filter: grayscale(.8) contrast(1.8) brightness(.55);
+  transform: scale(1.15);
+}
+
+.file:nth-child(5) img {
+  object-position: center 70%;
+  filter: sepia(.3) hue-rotate(300deg) contrast(1.4) brightness(.6);
+}
+
+.file:nth-child(6) img {
+  object-position: center;
+  filter: grayscale(.7) hue-rotate(90deg) contrast(1.6) brightness(.5);
+}
+
+.file:nth-child(7) img {
+  object-position: center 45%;
+  filter: saturate(.5) contrast(1.6) brightness(.65);
+}
+
+.file:nth-child(8) img {
+  object-position: center;
+  filter: grayscale(1) contrast(2) brightness(.45);
+  transform: scale(1.2);
 }
 
 .file:hover img {
-  filter: grayscale(.1) contrast(1.4) brightness(.9);
+  filter: contrast(1.5) brightness(.95) saturate(1.1);
+  transform: scale(1.06);
+}
+
+.file-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    130deg,
+    transparent 30%,
+    rgba(0,240,255,.13) 50%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
 }
 
 .file-info {
@@ -252,9 +323,9 @@ input:focus {
 
 .viewer-image {
   width: 100%;
-  max-height: 330px;
+  max-height: 380px;
   object-fit: cover;
-  filter: contrast(1.2) brightness(.75) saturate(.65);
+  filter: contrast(1.3) brightness(.7) saturate(.7);
   border: 1px solid var(--red);
   margin: 10px 0 18px;
 }
@@ -314,7 +385,7 @@ footer {
   .panel { padding: 16px; }
   .title { margin-top: 38px; }
   .file-grid { grid-template-columns: 1fr 1fr; }
-  .file img { height: 110px; }
+  .file-image-wrap { height: 115px; }
 }
 </style>
 </head>
@@ -359,9 +430,9 @@ footer {
   <section class="panel">
     <h2>RECOVERED FILES</h2>
     <p class="small">
-      Six additional records have been recovered. Their contents are
-      accessible, but the archive assistant will announce only their
-      filenames.
+      Eight records have been recovered. Some contain incomplete
+      transmissions. Others appear to have been deliberately altered.
+      Select a file to inspect its contents.
     </p>
 
     <div class="file-grid" id="fileGrid"></div>
@@ -420,57 +491,57 @@ footer {
     <button class="cyber-button red-button" onclick="revealLetter()">OPEN FINAL TRANSMISSION</button>
 
     <div class="letter" id="finalLetter">
-      I don't know if you'll ever read this.
+I don't know if you'll ever read this.
 
-      Maybe that's better.
+Maybe that's better.
 
-      Maybe some things are easier to leave unfinished, like a message typed at three in the morning and deleted before it can become real.
+Maybe some things are easier to leave unfinished, like a message typed at three in the morning and deleted before it can become real.
 
-      I used to think that if I stayed long enough, if I listened closely enough, if I remembered all the little things you mentioned without even realizing you were saying them, then somehow I would become someone you could never forget.
+I used to think that if I stayed long enough, if I listened closely enough, if I remembered all the little things you mentioned without even realizing you were saying them, then somehow I would become someone you could never forget.
 
-      I learned your favorite things. I remembered the stories you told me more than once. I noticed when your voice sounded different, when your replies became shorter, when something was bothering you even though you said you were fine.
+I learned your favorite things. I remembered the stories you told me more than once. I noticed when your voice sounded different, when your replies became shorter, when something was bothering you even though you said you were fine.
 
-      I kept all those little details somewhere in my head.
+I kept all those little details somewhere in my head.
 
-      Not because I expected anything in return.
+Not because I expected anything in return.
 
-      I think I just wanted to know you in a way that mattered.
+I think I just wanted to know you in a way that mattered.
 
-      And then there was someone else.
+And then there was someone else.
 
-      Someone who gets to call you theirs without having to pretend that the word means nothing. Someone who can stand beside you without wondering whether they're standing too close. Someone who doesn't have to turn every small moment into a memory worth keeping.
+Someone who gets to call you theirs without having to pretend that the word means nothing. Someone who can stand beside you without wondering whether they're standing too close. Someone who doesn't have to turn every small moment into a memory worth keeping.
 
-      I won't pretend I don't wish things were different.
+I won't pretend I don't wish things were different.
 
-      I do.
+I do.
 
-      There are days when I wish I had said something sooner. Days when I wonder whether a different version of this story exists somewhere, one where I was brave enough, or the timing was kinder, or the world simply made room for something that never got to happen.
+There are days when I wish I had said something sooner. Days when I wonder whether a different version of this story exists somewhere, one where I was brave enough, or the timing was kinder, or the world simply made room for something that never got to happen.
 
-      But wishing doesn't give me the right to interrupt what you have.
+But wishing doesn't give me the right to interrupt what you have.
 
-      You deserve to be happy. You deserve someone who can choose you openly, without hesitation or hidden conditions.
+You deserve to be happy. You deserve someone who can choose you openly, without hesitation or hidden conditions.
 
-      So I won't ask you to choose.
+So I won't ask you to choose.
 
-      I won't make my feelings your responsibility. I won't turn a friendship into a debt you have to repay. You never promised me anything, and I don't want you to feel guilty for living a life that belongs to you.
+I won't make my feelings your responsibility. I won't turn a friendship into a debt you have to repay. You never promised me anything, and I don't want you to feel guilty for living a life that belongs to you.
 
-      I just needed somewhere to put all the words I never found the right moment to say.
+I just needed somewhere to put all the words I never found the right moment to say.
 
-      Maybe this is what it means to care about someone quietly. To hope they are happy, even when their happiness has nothing to do with you.
+Maybe this is what it means to care about someone quietly. To hope they are happy, even when their happiness has nothing to do with you.
 
-      I don't know what happens after this message. Maybe the archive gets erased. Maybe these words disappear into another forgotten corner of the network.
+I don't know what happens after this message. Maybe the archive gets erased. Maybe these words disappear into another forgotten corner of the network.
 
-      That's okay.
+That's okay.
 
-      I was never trying to change your story.
+I was never trying to change your story.
 
-      I just wanted to leave one honest thing behind.
+I just wanted to leave one honest thing behind.
 
-      You mattered to me. More than I ever managed to explain.
+You mattered to me. More than I ever managed to explain.
 
-      And even if I was only a small part of your days, I am grateful I got to be there at all.
+And even if I was only a small part of your days, I am grateful I got to be there at all.
 
-      END OF TRANSMISSION.
+END OF TRANSMISSION.
     </div>
   </section>
 
@@ -481,17 +552,17 @@ footer {
 </div>
 
 <script>
+
 // ---------------------------------------------
-// ARCHIVE FILES
-// The assistant speaks only the filename.
-// It never reads the file contents.
+// RECOVERED FILES
+// Only the image URLs have been changed.
 // ---------------------------------------------
 
 const files = [
   {
     name: "01_NO_SIGNAL.jpg",
     status: "IMAGE DATA CORRUPTED",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900",
+    image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85",
     content: `RECOVERY LOG // 01
 
 The signal was found beneath an abandoned network relay.
@@ -506,10 +577,26 @@ The last line of the transmission was:
 The rest of the data is missing.`
   },
   {
-    name: "02_THE_EMPTY_ROOM.png",
+    name: "02_THE_MOON_REMEMBERS.png",
     status: "PARTIAL IMAGE RECOVERY",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&sat=-100",
+    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1000&q=85",
     content: `RECOVERY LOG // 02
+
+A visual record of the moon above the city.
+
+The image has appeared in several unrelated folders, each with a different date.
+
+One note was attached:
+
+"Do you think someone can look at the same moon and still feel far away?"
+
+No author information was recovered.`
+  },
+  {
+    name: "03_THE_EMPTY_ROOM.dat",
+    status: "UNKNOWN IMAGE SOURCE",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+    content: `RECOVERY LOG // 03
 
 A room was detected in the archive.
 
@@ -522,25 +609,9 @@ A chair is still facing the window.
 The system cannot explain why the room was saved.`
   },
   {
-    name: "03_MOON_ERROR.dat",
-    status: "UNKNOWN IMAGE SOURCE",
-    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=900",
-    content: `RECOVERY LOG // 03
-
-The image appears to show the moon.
-
-The timestamp is inconsistent.
-
-The same image appears in several unrelated folders, each with a different date.
-
-One note was attached:
-
-"Do you think someone can look at the same moon and still feel far away?"`
-  },
-  {
     name: "04_DO_NOT_LOOK_BACK.jpg",
     status: "VISUAL DATA UNSTABLE",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&blur=1",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85",
     content: `RECOVERY LOG // 04
 
 A corrupted visual record was recovered.
@@ -556,7 +627,7 @@ A warning was found in the file metadata:
   {
     name: "05_LAST_SEEN_0300.png",
     status: "TIMESTAMP MISMATCH",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&sat=-100&bri=-20",
+    image: "https://images.unsplash.com/photo-1519601022379-4a9c2f0b8b5a?auto=format&fit=crop&w=1000&q=85",
     content: `RECOVERY LOG // 05
 
 Last modified: UNKNOWN
@@ -570,7 +641,7 @@ No further information was recovered.`
   {
     name: "06_GHOST_IN_THE_NETWORK.wav",
     status: "AUDIO HEADER DAMAGED",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&con=100",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85&sat=-100",
     content: `RECOVERY LOG // 06
 
 Audio data unavailable.
@@ -586,7 +657,7 @@ The archive recommends leaving this record untouched.`
   {
     name: "07_UNSENT_MESSAGE.txt",
     status: "TEXT RECOVERED",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&sat=-100",
+    image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85&sat=-100",
     content: `RECOVERY LOG // 07
 
 Draft recovered.
@@ -609,7 +680,7 @@ END OF RECORD.`
   {
     name: "08_ARCHIVE_ZERO.exe",
     status: "SOURCE UNKNOWN",
-    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=900&sat=-100",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85&sat=-100",
     content: `RECOVERY LOG // 08
 
 This file does not appear in the original directory.
@@ -631,10 +702,20 @@ files.forEach((file, index) => {
   const card = document.createElement("div");
   card.className = "file";
 
+  const imageWrap = document.createElement("div");
+  imageWrap.className = "file-image-wrap";
+
   const img = document.createElement("img");
   img.src = file.image;
-  img.alt = "Distorted archive visual " + (index + 1);
+  img.alt = "Recovered archive visual " + (index + 1);
   img.loading = "lazy";
+
+  img.onerror = () => {
+    img.alt = "Image unavailable. Check your internet connection.";
+    imageWrap.style.background = "#160811";
+  };
+
+  imageWrap.appendChild(img);
 
   const info = document.createElement("div");
   info.className = "file-info";
@@ -654,15 +735,17 @@ files.forEach((file, index) => {
 
   info.appendChild(name);
   info.appendChild(status);
-  card.appendChild(img);
+
+  card.appendChild(imageWrap);
   card.appendChild(info);
   card.appendChild(open);
+
   fileGrid.appendChild(card);
 });
 
 // ---------------------------------------------
 // FILE VIEWER
-// Voice announces filename only.
+// The AI announces ONLY the filename here.
 // ---------------------------------------------
 
 function openFile(index) {
@@ -671,9 +754,10 @@ function openFile(index) {
   document.getElementById("fileViewer").style.display = "block";
   document.getElementById("viewerTitle").textContent = file.name;
   document.getElementById("viewerImage").src = file.image;
+
   document.getElementById("viewerContent").textContent = file.content;
 
-  speak("File accessed. " + file.name);
+  speak(file.name);
 
   document.getElementById("fileViewer").scrollIntoView({
     behavior: "smooth",
@@ -688,12 +772,9 @@ function closeFile() {
 
 // ---------------------------------------------
 // CYBERPUNK AI VOICE
-// Low pitch, slower pace, short announcements.
-// Exact voice depends on browser/device.
 // ---------------------------------------------
 
 let voiceEnabled = true;
-let initialized = false;
 
 function getPreferredVoice() {
   const voices = window.speechSynthesis.getVoices();
@@ -711,6 +792,7 @@ function getPreferredVoice() {
     const match = voices.find(v =>
       pattern.test(v.name) && v.lang.startsWith("en")
     );
+
     if (match) return match;
   }
 
@@ -755,7 +837,6 @@ function toggleVoice() {
 let audioContext = null;
 let musicPlaying = false;
 let masterGain = null;
-let musicNodes = [];
 
 function startMusic() {
   if (musicPlaying) return;
@@ -774,6 +855,7 @@ function startMusic() {
   masterGain = audioContext.createGain();
   masterGain.gain.value =
     Number(document.getElementById("volume").value) * 0.18;
+
   masterGain.connect(audioContext.destination);
 
   const notes = [110, 164.81, 196, 146.83, 123.47, 164.81];
@@ -804,7 +886,6 @@ function startMusic() {
     oscillator.start();
     oscillator.stop(audioContext.currentTime + 2.5);
 
-    musicNodes.push(oscillator);
     step++;
 
     setTimeout(playNote, 1100);
@@ -841,7 +922,7 @@ function toggleMusic() {
 document.getElementById("volume").addEventListener("input", function() {
   const value = Number(this.value);
 
-  if (masterGain && audioContext) {
+  if (masterGain && audioContext && musicPlaying) {
     masterGain.gain.setTargetAtTime(
       value * 0.18,
       audioContext.currentTime,
@@ -855,8 +936,6 @@ document.getElementById("volume").addEventListener("input", function() {
 // ---------------------------------------------
 
 function initialize() {
-  initialized = true;
-
   document.getElementById("terminal").textContent =
     "BOOTING ARCHIVE NODE...\n" +
     "CONNECTING TO NIGHT CITY NETWORK...\n" +
@@ -936,12 +1015,12 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-// Load available voices when the browser makes them ready.
 if ("speechSynthesis" in window) {
   window.speechSynthesis.onvoiceschanged = () => {
     window.speechSynthesis.getVoices();
   };
 }
+
 </script>
 </body>
 </html>
