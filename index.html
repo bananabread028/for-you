@@ -18,9 +18,7 @@
   --muted: #81909f;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -51,20 +49,11 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 19;
-  background: radial-gradient(
-    ellipse,
-    transparent 45%,
-    rgba(0,0,0,.75)
-  );
+  background: radial-gradient(ellipse, transparent 45%, rgba(0,0,0,.75));
 }
 
-button, input {
-  font-family: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, input { font-family: inherit; }
+button { cursor: pointer; }
 
 .container {
   width: min(1050px, 92%);
@@ -91,10 +80,7 @@ button {
   text-align: center;
   margin: 55px 0 8px;
   color: white;
-  text-shadow:
-    3px 0 var(--red),
-    -3px 0 var(--cyan),
-    0 0 25px var(--cyan);
+  text-shadow: 3px 0 var(--red), -3px 0 var(--cyan), 0 0 25px var(--cyan);
   animation: flicker 4s infinite;
 }
 
@@ -129,9 +115,7 @@ button {
   margin-top: 0;
 }
 
-.warning {
-  color: var(--red);
-}
+.warning { color: var(--red); }
 
 .small {
   color: var(--muted);
@@ -139,9 +123,7 @@ button {
   line-height: 1.7;
 }
 
-.status {
-  color: #72ff9a;
-}
+.status { color: #72ff9a; }
 
 .controls {
   display: flex;
@@ -187,9 +169,7 @@ input {
   width: min(100%, 260px);
 }
 
-input:focus {
-  box-shadow: 0 0 12px var(--purple);
-}
+input:focus { box-shadow: 0 0 12px var(--purple); }
 
 .file-grid {
   display: grid;
@@ -214,7 +194,27 @@ input:focus {
   height: 155px;
   overflow: hidden;
   position: relative;
-  background: #020408;
+  background:
+    linear-gradient(135deg, #071c29, #180713 55%, #020408);
+}
+
+.file-image-wrap.image-error::before {
+  content: "VISUAL DATA CORRUPTED";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--red);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      rgba(0,240,255,.05) 5px
+    );
 }
 
 .file img {
@@ -287,9 +287,7 @@ input:focus {
   mix-blend-mode: screen;
 }
 
-.file-info {
-  padding: 13px;
-}
+.file-info { padding: 13px; }
 
 .file-name {
   color: var(--cyan);
@@ -313,13 +311,9 @@ input:focus {
   text-align: left;
 }
 
-.file-open:hover {
-  background: rgba(0,240,255,.15);
-}
+.file-open:hover { background: rgba(0,240,255,.15); }
 
-#fileViewer {
-  display: none;
-}
+#fileViewer { display: none; }
 
 .viewer-image {
   width: 100%;
@@ -329,6 +323,8 @@ input:focus {
   border: 1px solid var(--red);
   margin: 10px 0 18px;
 }
+
+.viewer-image.image-error { display: none; }
 
 .viewer-content {
   white-space: pre-wrap;
@@ -358,9 +354,7 @@ input:focus {
   white-space: pre-wrap;
 }
 
-.glitch-image {
-  animation: imageGlitch 7s infinite;
-}
+.glitch-image { animation: imageGlitch 7s infinite; }
 
 @keyframes imageGlitch {
   0%, 90%, 100% { transform: translate(0); }
@@ -369,9 +363,7 @@ input:focus {
   93% { transform: translate(1px, 2px); }
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 footer {
   text-align: center;
@@ -434,13 +426,12 @@ footer {
       transmissions. Others appear to have been deliberately altered.
       Select a file to inspect its contents.
     </p>
-
     <div class="file-grid" id="fileGrid"></div>
   </section>
 
   <section class="panel" id="fileViewer">
     <h2 id="viewerTitle">FILE ACCESS</h2>
-    <img id="viewerImage" class="viewer-image glitch-image" src="" alt="Recovered archive image">
+    <img id="viewerImage" class="viewer-image glitch-image" src="" alt="">
     <div class="viewer-content" id="viewerContent"></div>
     <div class="controls">
       <button class="cyber-button" onclick="closeFile()">CLOSE FILE</button>
@@ -555,7 +546,6 @@ END OF TRANSMISSION.
 
 // ---------------------------------------------
 // RECOVERED FILES
-// Only the image URLs have been changed.
 // ---------------------------------------------
 
 const files = [
@@ -627,7 +617,7 @@ A warning was found in the file metadata:
   {
     name: "05_LAST_SEEN_0300.png",
     status: "TIMESTAMP MISMATCH",
-    image: "https://images.unsplash.com/photo-1519601022379-4a9c2f0b8b5a?auto=format&fit=crop&w=1000&q=85",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85&sat=-70",
     content: `RECOVERY LOG // 05
 
 Last modified: UNKNOWN
@@ -641,7 +631,7 @@ No further information was recovered.`
   {
     name: "06_GHOST_IN_THE_NETWORK.wav",
     status: "AUDIO HEADER DAMAGED",
-    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85&sat=-100",
+    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1000&q=85&sat=-80",
     content: `RECOVERY LOG // 06
 
 Audio data unavailable.
@@ -657,7 +647,7 @@ The archive recommends leaving this record untouched.`
   {
     name: "07_UNSENT_MESSAGE.txt",
     status: "TEXT RECOVERED",
-    image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85&sat=-100",
+    image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85&sat=-70",
     content: `RECOVERY LOG // 07
 
 Draft recovered.
@@ -696,6 +686,21 @@ The only readable line is:
   }
 ];
 
+// ---------------------------------------------
+// IMAGE ERROR HANDLING
+// ---------------------------------------------
+
+function handleImageError(img) {
+  img.style.display = "none";
+
+  const wrapper = img.parentElement;
+  if (wrapper) wrapper.classList.add("image-error");
+}
+
+// ---------------------------------------------
+// BUILD FILE CARDS
+// ---------------------------------------------
+
 const fileGrid = document.getElementById("fileGrid");
 
 files.forEach((file, index) => {
@@ -707,13 +712,9 @@ files.forEach((file, index) => {
 
   const img = document.createElement("img");
   img.src = file.image;
-  img.alt = "Recovered archive visual " + (index + 1);
+  img.alt = "";
   img.loading = "lazy";
-
-  img.onerror = () => {
-    img.alt = "Image unavailable. Check your internet connection.";
-    imageWrap.style.background = "#160811";
-  };
+  img.onerror = () => handleImageError(img);
 
   imageWrap.appendChild(img);
 
@@ -745,18 +746,28 @@ files.forEach((file, index) => {
 
 // ---------------------------------------------
 // FILE VIEWER
-// The AI announces ONLY the filename here.
+// AI VOICE READS ONLY THE FILE NAME
 // ---------------------------------------------
+
+const viewerImage = document.getElementById("viewerImage");
+
+viewerImage.onerror = () => {
+  viewerImage.classList.add("image-error");
+};
 
 function openFile(index) {
   const file = files[index];
 
   document.getElementById("fileViewer").style.display = "block";
   document.getElementById("viewerTitle").textContent = file.name;
-  document.getElementById("viewerImage").src = file.image;
+
+  viewerImage.classList.remove("image-error");
+  viewerImage.style.display = "block";
+  viewerImage.src = file.image;
 
   document.getElementById("viewerContent").textContent = file.content;
 
+  // Only the filename is spoken, never the file contents.
   speak(file.name);
 
   document.getElementById("fileViewer").scrollIntoView({
@@ -831,7 +842,7 @@ function toggleVoice() {
 }
 
 // ---------------------------------------------
-// ORIGINAL SYNTHWAVE BACKGROUND MUSIC
+// SYNTHWAVE BACKGROUND MUSIC
 // ---------------------------------------------
 
 let audioContext = null;
