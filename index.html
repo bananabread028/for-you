@@ -28,8 +28,7 @@ body {
   margin: 0;
   height: 100vh;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 40%, #101d2b 0%, #05070c 65%);
+  background: radial-gradient(ellipse at 50% 40%, #101d2b 0%, #05070c 65%);
   color: var(--cyan);
   font-family: 'Share Tech Mono', monospace;
 }
@@ -606,17 +605,27 @@ button {
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
+/* MOBILE RESPONSIVENESS */
 @media (max-width: 700px) {
+  html {
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     height: auto;
     min-height: 100vh;
-    overflow: auto;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   #app {
+    width: 100%;
     height: auto;
     min-height: 100vh;
-    grid-template-rows: auto auto auto;
+    min-height: 100svh;
+    grid-template-rows: auto 1fr auto;
   }
 
   .topbar {
@@ -631,40 +640,144 @@ button {
   }
 
   .top-controls {
-    gap: 5px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 7px;
+  }
+
+  .control-button {
+    min-height: 36px;
+    padding: 8px 9px;
+    font-size: 10px;
   }
 
   #volume {
-    width: 55px;
+    width: min(90px, 22vw);
   }
 
   .workspace {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(600px, 1fr);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(520px, auto);
+    gap: 10px;
+    padding: 10px;
   }
 
   .sidebar {
-    max-height: 260px;
+    max-height: none;
+    min-height: 0;
   }
 
   .file-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    max-height: 230px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .file-item {
+    min-width: 0;
+    padding: 10px 7px;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .file-item > span:nth-child(2) {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .main-panel {
-    min-height: 700px;
-    grid-template-rows: 45px minmax(400px,1fr) 135px;
+    min-width: 0;
+    min-height: 650px;
+    grid-template-rows: 45px minmax(400px, auto) 135px;
   }
 
-  .statusbar {
-    min-height: 28px;
-    gap: 10px;
+  #viewer {
+    min-width: 0;
+    padding: 18px 14px;
+    overflow-wrap: anywhere;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .viewer-heading {
+    min-width: 0;
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  #connectionStatus {
+    text-align: right;
     font-size: 8px;
   }
 
+  .file-meta {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .file-text,
+  .letter-body {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .decrypt-panel {
+    padding: 14px;
+  }
+
+  #passwordInput {
+    width: 100%;
+    max-width: none;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
   .decrypt-button {
+    min-height: 44px;
     margin: 10px 0 0;
+  }
+
+  .open-letter-button {
+    max-width: 100%;
+    line-height: 1.5;
+  }
+
+  .terminal {
+    min-height: 135px;
+  }
+
+  .statusbar {
+    min-height: 32px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 7px 10px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 380px) {
+  .file-list {
+    grid-template-columns: 1fr;
+    max-height: 210px;
+  }
+
+  .top-controls {
+    gap: 5px;
+  }
+
+  .control-button {
+    padding: 7px;
+    font-size: 9px;
+  }
+
+  .workspace {
+    padding: 7px;
   }
 }
 </style>
@@ -1050,27 +1163,43 @@ function log(message, type = "") {
   }
 }
 
+/* MOBILE-FRIENDLY AI VOICE */
 function speak(message) {
-  if (!voiceEnabled || !("speechSynthesis" in window)) return;
+  if (!voiceEnabled || !("speechSynthesis" in window) ||
+      typeof SpeechSynthesisUtterance === "undefined") return;
 
   try {
-    window.speechSynthesis.cancel();
+    const synthesis = window.speechSynthesis;
+
+    // Mobile browsers may load their voice list after the page has opened.
+    const voices = synthesis.getVoices();
+
+    const preferredVoice = voices.find(voice =>
+      /Google UK English Male|Microsoft David|Daniel|Alex/i.test(voice.name)
+    ) || voices.find(voice =>
+      voice.lang && voice.lang.toLowerCase().startsWith("en")
+    );
+
+    // Clear any previous utterance.
+    synthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(message);
+
+    utterance.lang = (preferredVoice && preferredVoice.lang) ||
+      navigator.language || "en-US";
+
     utterance.rate = 0.88;
     utterance.pitch = 0.72;
     utterance.volume = 0.85;
-
-    const voices = window.speechSynthesis.getVoices();
-    const preferredVoice = voices.find(voice =>
-      /Google UK English Male|Microsoft David|Daniel|Alex/i.test(voice.name)
-    );
 
     if (preferredVoice) {
       utterance.voice = preferredVoice;
     }
 
-    window.speechSynthesis.speak(utterance);
+    // Some mobile browsers pause speech synthesis after cancel().
+    synthesis.resume();
+    synthesis.speak(utterance);
+
   } catch (error) {
     log("VOICE SYSTEM UNAVAILABLE", "warning");
   }
@@ -1084,10 +1213,6 @@ function startSystem() {
 
   bootStatus.textContent = "ESTABLISHING CONNECTION...";
 
-  /*
-    Start audio directly from the click event.
-    This helps browsers allow audio playback.
-  */
   startMusic();
 
   speak("Connecting to archive. NEXUS system online. Welcome back, user.");
@@ -1183,7 +1308,6 @@ function openFile(index, button) {
 
   log("Opened " + file.name);
 
-  // The AI reads only the filename, never the file contents.
   speak("Opening file. " + file.name.replaceAll("_", " ").replaceAll(".", " "));
 }
 
@@ -1242,8 +1366,6 @@ function revealLetter() {
 
   letterBody.textContent = finalLetter;
 
-  // Explicitly set display as well as the CSS class.
-  // This prevents the letter from remaining hidden.
   letter.style.display = "block";
   letter.classList.add("show");
 
@@ -1326,7 +1448,6 @@ function playMusicNote() {
   oscillator.start(now);
   oscillator.stop(now + 1.85);
 
-  // A quiet lower note gives the ambient sound more depth.
   const bass = audioContext.createOscillator();
   const bassGain = audioContext.createGain();
 
@@ -1393,13 +1514,20 @@ document.getElementById("passwordInput").addEventListener("keydown", function(ev
   }
 });
 
-// Make sure browser voice options are available when possible.
+// Mobile browsers often populate speech voices asynchronously.
 if ("speechSynthesis" in window) {
   window.speechSynthesis.getVoices();
 
   window.speechSynthesis.onvoiceschanged = function() {
     window.speechSynthesis.getVoices();
   };
+
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden && voiceEnabled) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.resume();
+    }
+  });
 }
 </script>
 
