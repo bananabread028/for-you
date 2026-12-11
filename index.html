@@ -4,44 +4,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NC ARCHIVE // LAST TRANSMISSION</title>
+<title>ARCHIVE ZERO // NEXUS</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --cyan: #00f0ff;
-  --red: #ff1744;
-  --purple: #a855f7;
-  --green: #72ff9a;
-  --bg: #03060b;
-  --panel: rgba(7, 13, 22, .96);
-  --muted: #71808e;
+  --cyan: #00f7ff;
+  --pink: #ff2bd6;
+  --green: #aaff00;
+  --red: #ff365d;
+  --bg: #05070c;
+  --panel: rgba(8, 17, 27, .94);
+  --border: rgba(0,247,255,.35);
+  --muted: #64818c;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: #d9faff;
-  font-family: 'Share Tech Mono', monospace;
-  min-height: 100vh;
+  height: 100vh;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, #101d2b 0%, #05070c 65%);
+  color: var(--cyan);
+  font-family: 'Share Tech Mono', monospace;
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 50;
   pointer-events: none;
-  opacity: .12;
+  z-index: 20;
+  opacity: .16;
   background: repeating-linear-gradient(
+    to bottom,
     transparent 0px,
-    transparent 2px,
-    rgba(0,0,0,.8) 3px,
-    rgba(0,0,0,.8) 4px
+    transparent 3px,
+    rgba(0,0,0,.65) 4px
   );
 }
 
@@ -49,161 +53,183 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 49;
   pointer-events: none;
-  background: radial-gradient(ellipse, transparent 40%, rgba(0,0,0,.7));
+  z-index: 19;
+  background: linear-gradient(90deg, transparent, rgba(0,247,255,.025), transparent);
+  animation: screenGlow 5s linear infinite;
 }
 
-button, input { font-family: inherit; }
-button { cursor: pointer; }
+button, input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
 
 #bootScreen {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  background: #02050a;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 25px;
-  transition: opacity .8s, visibility .8s;
+  background: #03050a;
+  z-index: 100;
+  overflow: hidden;
 }
 
-#bootScreen.hide {
-  opacity: 0;
-  visibility: hidden;
+.boot-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .2;
+  background-image:
+    linear-gradient(rgba(0,247,255,.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,247,255,.18) 1px, transparent 1px);
+  background-size: 45px 45px;
+  transform: perspective(500px) rotateX(55deg) scale(2);
+  animation: gridMove 12s linear infinite;
 }
 
-.boot-box {
-  width: min(600px, 100%);
-  border: 1px solid var(--cyan);
-  padding: 30px;
-  background: rgba(0, 15, 25, .8);
-  box-shadow: 0 0 35px rgba(0,240,255,.12);
+.boot-content {
+  position: relative;
+  text-align: center;
+  width: min(90%, 650px);
+  animation: bootAppear 1.4s ease;
+}
+
+.boot-small {
+  color: var(--pink);
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 20px;
 }
 
 .boot-title {
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(25px, 6vw, 42px);
-  color: white;
-  text-shadow: 3px 0 var(--red), -3px 0 var(--cyan);
-  margin-bottom: 8px;
-  animation: flicker 3s infinite;
+  font-size: clamp(36px, 8vw, 76px);
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-shadow: 0 0 12px var(--cyan), 0 0 35px rgba(0,247,255,.4);
+  animation: titleFlicker 4s infinite;
 }
 
 .boot-subtitle {
+  color: #7895a2;
+  letter-spacing: 4px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.boot-warning {
   color: var(--red);
-  letter-spacing: 3px;
-  font-size: 11px;
-  margin-bottom: 30px;
+  margin: 45px 0 25px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  animation: blink 1.5s infinite;
 }
 
-#bootLog {
-  color: var(--green);
-  line-height: 2;
-  font-size: 13px;
-  min-height: 125px;
-  white-space: pre-line;
-}
-
-.progress-track {
-  height: 5px;
-  background: #14202a;
-  margin: 18px 0;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--cyan);
-  box-shadow: 0 0 15px var(--cyan);
-  transition: width .2s;
-}
-
-.cyber-button {
-  background: transparent;
+.neon-button {
   border: 1px solid var(--cyan);
   color: var(--cyan);
-  padding: 11px 16px;
-  font-size: 12px;
-  letter-spacing: 1px;
-  transition: .2s;
+  background: rgba(0,247,255,.07);
+  padding: 15px 30px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  transition: .25s;
+  box-shadow: 0 0 12px rgba(0,247,255,.15);
 }
 
-.cyber-button:hover {
+.neon-button:hover {
   background: var(--cyan);
-  color: #001015;
-  box-shadow: 0 0 18px var(--cyan);
+  color: #020609;
+  box-shadow: 0 0 30px var(--cyan);
 }
 
-.red-button {
-  border-color: var(--red);
-  color: var(--red);
-}
-
-.red-button:hover {
-  background: var(--red);
-  color: white;
-  box-shadow: 0 0 18px var(--red);
+#bootStatus {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 25px;
+  min-height: 18px;
 }
 
 #app {
-  width: 100%;
+  display: none;
   height: 100vh;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  transform: scale(.98);
-  transition: opacity .8s, transform .8s;
+  width: 100vw;
+  grid-template-rows: 58px 1fr 28px;
+  animation: appAppear .9s ease;
 }
 
-#app.ready {
-  opacity: 1;
-  transform: scale(1);
+#app.active {
+  display: grid;
 }
 
 .topbar {
-  height: 54px;
-  flex-shrink: 0;
-  border-bottom: 1px solid rgba(0,240,255,.35);
-  background: #050b13;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-  gap: 12px;
-  z-index: 5;
+  background: rgba(3,8,14,.96);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 20px rgba(0,247,255,.08);
+  min-width: 0;
 }
 
 .brand {
   font-family: 'Orbitron', sans-serif;
-  color: white;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-shadow: 2px 0 var(--red), -2px 0 var(--cyan);
+  font-size: 14px;
+  letter-spacing: 3px;
+  white-space: nowrap;
 }
 
-.top-status {
-  color: var(--green);
-  font-size: 11px;
-  text-align: right;
+.brand span {
+  color: var(--pink);
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-button {
+  background: transparent;
+  border: 1px solid rgba(0,247,255,.3);
+  color: var(--cyan);
+  padding: 7px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.control-button:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+#volume {
+  width: 75px;
+  accent-color: var(--cyan);
 }
 
 .workspace {
+  min-height: 0;
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-columns: 260px 1fr;
   gap: 12px;
   padding: 12px;
-  flex: 1;
-  min-height: 0;
 }
 
-.sidebar, .main-area {
-  border: 1px solid rgba(0,240,255,.3);
+.sidebar, .main-panel {
   background: var(--panel);
+  border: 1px solid var(--border);
   min-height: 0;
   position: relative;
+  overflow: hidden;
 }
 
 .sidebar {
@@ -211,1169 +237,1171 @@ button { cursor: pointer; }
   flex-direction: column;
 }
 
-.section-label {
-  color: var(--cyan);
+.panel-heading {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  color: var(--pink);
   font-family: 'Orbitron', sans-serif;
   font-size: 11px;
   letter-spacing: 2px;
-  padding: 15px;
-  border-bottom: 1px solid rgba(0,240,255,.2);
 }
 
-.archive-location {
-  padding: 13px 15px;
+.archive-info {
+  padding: 12px 15px;
+  font-size: 10px;
   color: var(--muted);
-  font-size: 11px;
   line-height: 1.8;
-  border-bottom: 1px solid rgba(0,240,255,.15);
+  border-bottom: 1px solid rgba(0,247,255,.15);
 }
-
-.archive-location span { color: var(--green); }
 
 .file-list {
-  padding: 8px;
+  padding: 10px;
   overflow-y: auto;
-  flex: 1;
 }
 
 .file-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   width: 100%;
-  padding: 12px 9px;
+  text-align: left;
   background: transparent;
   border: 1px solid transparent;
-  color: #aab9c7;
-  text-align: left;
-  margin-bottom: 4px;
+  color: #8daeb8;
+  padding: 12px 9px;
+  margin-bottom: 5px;
   font-size: 11px;
   transition: .2s;
-  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
-.file-item:hover {
-  background: rgba(0,240,255,.06);
-  color: white;
-  border-color: rgba(0,240,255,.3);
-}
-
-.file-item.active {
-  background: rgba(0,240,255,.1);
-  border-color: var(--cyan);
+.file-item:hover, .file-item.selected {
   color: var(--cyan);
-  box-shadow: inset 3px 0 var(--cyan);
+  border-color: rgba(0,247,255,.4);
+  background: rgba(0,247,255,.07);
+  text-shadow: 0 0 8px var(--cyan);
 }
 
 .file-icon {
-  color: var(--red);
-  font-size: 15px;
-  flex-shrink: 0;
+  color: var(--pink);
+  font-size: 13px;
 }
 
-.sidebar-bottom {
-  border-top: 1px solid rgba(0,240,255,.2);
+.file-status {
+  margin-left: auto;
+  color: var(--green);
+  font-size: 9px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
   padding: 13px;
+  border-top: 1px solid rgba(0,247,255,.2);
+  color: var(--muted);
   font-size: 10px;
-  color: var(--muted);
-  line-height: 2;
+  line-height: 1.8;
 }
 
-.sidebar-bottom strong { color: var(--green); }
-
-.main-area {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+.main-panel {
+  display: grid;
+  grid-template-rows: 45px 1fr 135px;
 }
 
-.window-bar {
-  height: 42px;
-  flex-shrink: 0;
+.viewer-heading {
+  border-bottom: 1px solid var(--border);
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 0 15px;
-  background: rgba(0,240,255,.04);
-  border-bottom: 1px solid rgba(0,240,255,.2);
+  align-items: center;
+  padding: 0 16px;
   font-size: 11px;
-  color: var(--muted);
+  letter-spacing: 2px;
+  color: var(--pink);
 }
 
-.window-dots {
-  display: flex;
-  gap: 6px;
+#connectionStatus {
+  color: var(--green);
+  font-size: 9px;
 }
 
-.dot {
-  height: 8px;
-  width: 8px;
-  border-radius: 50%;
-  background: var(--red);
-}
-
-.dot:nth-child(2) { background: #ffbd2e; }
-.dot:nth-child(3) { background: var(--green); }
-
-.viewer {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: clamp(15px, 3vw, 30px);
+#viewer {
+  overflow: auto;
+  padding: clamp(15px, 3vw, 35px);
   position: relative;
 }
 
-.welcome {
-  height: 100%;
-  min-height: 320px;
+.welcome-screen {
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  animation: fadeIn .8s;
 }
 
 .welcome-symbol {
-  width: 100px;
-  height: 100px;
-  border: 1px solid var(--cyan);
-  display: grid;
-  place-items: center;
   font-family: 'Orbitron', sans-serif;
-  font-size: 34px;
-  color: var(--cyan);
-  box-shadow: 0 0 25px rgba(0,240,255,.15);
+  font-size: clamp(50px, 10vw, 100px);
+  color: rgba(0,247,255,.16);
+  text-shadow: 0 0 30px var(--cyan);
   animation: pulse 3s infinite;
-  margin-bottom: 28px;
 }
 
-.welcome h1 {
+.welcome-title {
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(22px, 4vw, 42px);
-  color: white;
-  text-shadow: 2px 0 var(--red), -2px 0 var(--cyan);
-  margin: 0 0 12px;
+  font-size: clamp(18px, 3vw, 28px);
+  letter-spacing: 5px;
+  margin-top: 15px;
 }
 
-.welcome p {
+.welcome-text {
   color: var(--muted);
-  line-height: 1.8;
-  max-width: 460px;
   font-size: 12px;
-}
-
-.welcome .hint {
-  color: var(--cyan);
-  margin-top: 20px;
-  letter-spacing: 2px;
-}
-
-.file-view {
-  display: none;
-  animation: fileOpen .4s ease-out;
-}
-
-.file-view.show { display: block; }
-
-@keyframes fileOpen {
-  from { opacity: 0; transform: translateY(12px) scale(.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.file-heading {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(16px, 3vw, 25px);
-  color: var(--cyan);
-  overflow-wrap: anywhere;
-  margin: 0 0 8px;
-}
-
-.file-meta {
-  color: var(--red);
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
-
-.data-panel {
-  border: 1px solid rgba(0,240,255,.25);
-  background: rgba(0,0,0,.3);
-  padding: 20px;
-  min-height: 160px;
-  position: relative;
-  overflow: hidden;
-}
-
-.data-panel::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -30%;
-  height: 20%;
-  background: linear-gradient(transparent, rgba(0,240,255,.08), transparent);
-  animation: scan 5s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes scan {
-  to { top: 120%; }
+  line-height: 2;
+  max-width: 450px;
+  margin-top: 15px;
 }
 
 .file-content {
-  position: relative;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: #d2dce7;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.file-actions {
-  margin-top: 18px;
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.decrypt-panel {
   display: none;
-  margin-top: 20px;
-  border: 1px solid var(--purple);
-  padding: 18px;
-  background: rgba(168,85,247,.05);
-  animation: fadeIn .4s;
+  animation: fileOpen .5s ease;
+  max-width: 850px;
+  margin: auto;
 }
 
-.decrypt-panel.show { display: block; }
+.file-content.show {
+  display: block;
+}
 
-.decrypt-panel h3 {
+.file-name {
   font-family: 'Orbitron', sans-serif;
-  font-size: 13px;
-  color: var(--purple);
+  font-size: clamp(16px, 3vw, 23px);
+  color: var(--pink);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
 }
 
-.decrypt-input {
-  background: #03070c;
-  border: 1px solid var(--purple);
-  color: white;
-  padding: 12px;
-  outline: none;
-  width: min(100%, 260px);
-  margin-right: 8px;
-  margin-bottom: 8px;
-}
-
-.message {
-  font-size: 11px;
+.file-meta {
   color: var(--muted);
-  margin-top: 12px;
+  font-size: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(0,247,255,.2);
+  margin-bottom: 25px;
 }
 
-.letter-content {
+.file-text {
+  color: #a4c2cb;
+  font-size: 13px;
+  line-height: 2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  line-height: 2;
-  color: #e1e7ee;
-  font-size: 13px;
-  border-left: 2px solid var(--red);
-  padding: 20px;
-  background: rgba(0,0,0,.35);
-  display: none;
-  animation: fadeIn 1.5s;
 }
 
-.letter-content.show { display: block; }
+.warning-text {
+  color: var(--red);
+}
 
 .terminal {
-  height: 125px;
-  flex-shrink: 0;
-  border-top: 1px solid rgba(0,240,255,.25);
-  background: rgba(0,0,0,.45);
-  padding: 12px 15px;
-  overflow-y: auto;
+  border-top: 1px solid var(--border);
+  background: rgba(0,0,0,.35);
+  padding: 10px 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .terminal-heading {
+  color: var(--pink);
   font-size: 10px;
-  color: var(--red);
   letter-spacing: 2px;
   margin-bottom: 7px;
 }
 
-#terminalText {
-  color: var(--green);
-  font-size: 11px;
+#terminalOutput {
+  overflow-y: auto;
+  color: #6f9ba7;
+  font-size: 10px;
   line-height: 1.7;
-  white-space: pre-wrap;
+  flex: 1;
 }
 
-.bottom-bar {
-  height: 34px;
-  flex-shrink: 0;
-  background: #050b13;
-  border-top: 1px solid rgba(0,240,255,.3);
+.terminal-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal-line.system {
+  color: var(--cyan);
+}
+
+.terminal-line.warning {
+  color: var(--red);
+}
+
+.terminal-line.success {
+  color: var(--green);
+}
+
+.statusbar {
+  background: #03070c;
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 15px;
+  font-size: 9px;
   color: var(--muted);
-  font-size: 10px;
   letter-spacing: 1px;
 }
 
-.bottom-bar span:last-child { color: var(--green); }
-
-.toolbar {
-  display: flex;
-  gap: 8px;
+.statusbar span:last-child {
+  color: var(--green);
 }
 
-.toolbar button {
-  font-size: 10px;
-  padding: 7px 9px;
+.decrypt-panel {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid rgba(255,43,214,.4);
+  background: rgba(255,43,214,.035);
 }
 
-#toast {
-  position: fixed;
-  z-index: 80;
-  top: 70px;
-  right: 20px;
-  background: #07131c;
-  border: 1px solid var(--cyan);
+.decrypt-title {
+  color: var(--pink);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+#passwordInput {
+  background: #020609;
+  border: 1px solid rgba(0,247,255,.4);
   color: var(--cyan);
+  padding: 12px;
+  width: min(100%, 260px);
+  outline: none;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+#passwordInput:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 12px rgba(255,43,214,.2);
+}
+
+.decrypt-button {
+  background: rgba(255,43,214,.08);
+  border: 1px solid var(--pink);
+  color: var(--pink);
   padding: 12px 16px;
+  margin-left: 7px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.decrypt-button:hover {
+  background: var(--pink);
+  color: #05070c;
+}
+
+#passwordMessage {
+  color: var(--red);
   font-size: 11px;
-  box-shadow: 0 0 20px rgba(0,240,255,.15);
-  opacity: 0;
-  transform: translateX(20px);
-  transition: .3s;
-  pointer-events: none;
+  margin-top: 12px;
+  min-height: 15px;
 }
 
-#toast.show {
-  opacity: 1;
-  transform: translateX(0);
+.open-letter-button {
+  margin-top: 20px;
+  background: rgba(0,247,255,.08);
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  padding: 13px 18px;
+  letter-spacing: 2px;
+  font-size: 11px;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.open-letter-button:hover {
+  background: var(--cyan);
+  color: #020609;
+  box-shadow: 0 0 20px var(--cyan);
+}
+
+#finalLetter {
+  display: none;
+  margin-top: 30px;
+  padding: clamp(15px, 3vw, 30px);
+  border: 1px solid rgba(0,247,255,.35);
+  background: rgba(0,247,255,.025);
+  box-shadow: 0 0 25px rgba(0,247,255,.06);
+  animation: letterReveal 1s ease;
+}
+
+#finalLetter.show {
+  display: block;
+}
+
+.letter-heading {
+  color: var(--pink);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.letter-body {
+  color: #b1cbd1;
+  font-size: 13px;
+  line-height: 2.2;
+  white-space: pre-wrap;
+}
+
+.letter-end {
+  color: var(--cyan);
+  margin-top: 30px;
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-shadow: 0 0 10px var(--cyan);
+}
+
+@keyframes blink {
+  50% { opacity: .3; }
 }
 
 @keyframes pulse {
-  0%,100% { box-shadow: 0 0 12px rgba(0,240,255,.1); }
-  50% { box-shadow: 0 0 35px rgba(0,240,255,.35); }
+  50% { opacity: .55; transform: scale(1.04); }
 }
 
-@keyframes flicker {
-  0%,94%,96%,100% { opacity: 1; }
-  95% { opacity: .5; }
+@keyframes titleFlicker {
+  0%, 94%, 96%, 100% { opacity: 1; }
+  95% { opacity: .4; }
 }
 
-@media(max-width:700px) {
-  body { overflow: auto; }
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 0 90px; }
+}
+
+@keyframes screenGlow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes bootAppear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes appAppear {
+  from { opacity: 0; filter: blur(5px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes fileOpen {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes letterReveal {
+  from { opacity: 0; transform: translateY(15px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@media (max-width: 700px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
 
   #app {
-    min-height: 100vh;
     height: auto;
+    min-height: 100vh;
+    grid-template-rows: auto auto auto;
+  }
+
+  .topbar {
+    min-height: 58px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .brand {
+    font-size: 11px;
+  }
+
+  .top-controls {
+    gap: 5px;
+  }
+
+  #volume {
+    width: 55px;
   }
 
   .workspace {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(480px, 1fr);
+    grid-template-rows: auto minmax(600px, 1fr);
   }
 
-  .sidebar { max-height: 210px; }
+  .sidebar {
+    max-height: 260px;
+  }
+
   .file-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 3px;
   }
 
-  .file-item { font-size: 10px; }
-  .sidebar-bottom { display: none; }
-  .main-area { min-height: 560px; }
-  .terminal { height: 115px; }
-  .topbar { padding: 0 10px; }
-  .brand { font-size: 10px; }
-  .top-status { font-size: 9px; }
+  .main-panel {
+    min-height: 700px;
+    grid-template-rows: 45px minmax(400px,1fr) 135px;
+  }
+
+  .statusbar {
+    min-height: 28px;
+    gap: 10px;
+    font-size: 8px;
+  }
+
+  .decrypt-button {
+    margin: 10px 0 0;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- BOOT SCREEN -->
 <div id="bootScreen">
-  <div class="boot-box">
-    <div class="boot-title">NIGHT CITY</div>
-    <div class="boot-subtitle">PERSONAL ARCHIVE TERMINAL // NC-07</div>
+  <div class="boot-grid"></div>
 
-    <div id="bootLog">INITIALIZING SYSTEM...</div>
+  <div class="boot-content">
+    <div class="boot-small">NIGHT CITY DATA SYSTEM // 2077</div>
+    <div class="boot-title">ARCHIVE ZERO</div>
+    <div class="boot-subtitle">NEXUS MEMORY RECOVERY TERMINAL</div>
 
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
+    <div class="boot-warning">
+      ⚠ RESTRICTED ACCESS // UNAUTHORIZED ENTRY DETECTED
     </div>
 
-    <button class="cyber-button" id="bootButton" onclick="startSystem()">
+    <button class="neon-button" onclick="startSystem()">
       CONNECT TO ARCHIVE
     </button>
+
+    <div id="bootStatus">AWAITING USER AUTHENTICATION...</div>
   </div>
 </div>
 
-<div id="toast"></div>
-
-<!-- MAIN APPLICATION -->
 <div id="app">
 
   <header class="topbar">
-    <div class="brand">NC // ARCHIVE SYSTEM</div>
+    <div class="brand">NEXUS <span>//</span> ARCHIVE ZERO</div>
 
-    <div class="toolbar">
-      <button class="cyber-button" onclick="toggleMusic()" id="musicBtn">MUSIC: OFF</button>
-      <button class="cyber-button" onclick="toggleVoice()" id="voiceBtn">VOICE: ON</button>
+    <div class="top-controls">
+      <button class="control-button" id="musicButton" onclick="toggleMusic()">
+        MUSIC: ON
+      </button>
+
+      <input
+        id="volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.18"
+        title="Music volume"
+      >
+
+      <button class="control-button" id="voiceButton" onclick="toggleVoice()">
+        AI VOICE: ON
+      </button>
     </div>
-
-    <div class="top-status" id="clock">SYSTEM ONLINE</div>
   </header>
 
   <div class="workspace">
 
-    <!-- LEFT FILE EXPLORER -->
     <aside class="sidebar">
+      <div class="panel-heading">RECOVERED FILES</div>
 
-      <div class="section-label">FILE EXPLORER</div>
-
-      <div class="archive-location">
-        LOCATION:<br>
-        <span>/NC/ARCHIVE/RECOVERED/</span><br>
-        ACCESS: RESTRICTED
+      <div class="archive-info">
+        ARCHIVE ID: 000-NE<br>
+        RECOVERY STATUS: PARTIAL<br>
+        FILES DETECTED: 08<br>
+        SECURITY LEVEL: RESTRICTED
       </div>
 
       <div class="file-list" id="fileList"></div>
 
-      <div class="sidebar-bottom">
-        STORAGE: <strong>8 RECORDS FOUND</strong><br>
-        INTEGRITY: <strong>PARTIAL</strong><br>
-        ENCRYPTION: <strong>ACTIVE</strong>
+      <div class="sidebar-footer">
+        NEXUS AI SYSTEM<br>
+        CONNECTION: ESTABLISHED<br>
+        MEMORY FRAGMENTS: UNSTABLE
       </div>
-
     </aside>
 
-    <!-- MAIN FILE WINDOW -->
-    <main class="main-area">
+    <main class="main-panel">
 
-      <div class="window-bar">
-        <div class="window-dots">
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
-        <span id="windowPath">/ ARCHIVE / HOME</span>
-        <span>NC-07</span>
+      <div class="viewer-heading">
+        <span>FILE INSPECTOR</span>
+        <span id="connectionStatus">SYSTEM ONLINE</span>
       </div>
 
-      <div class="viewer" id="viewer">
+      <div id="viewer">
 
-        <div class="welcome" id="welcome">
-          <div class="welcome-symbol">NC</div>
-          <h1>LAST TRANSMISSION</h1>
-          <p>
-            An abandoned archive has been recovered from an unknown device.
-            Some records are damaged. Others appear to have been deliberately
-            hidden.
-          </p>
-          <p class="hint">SELECT A FILE TO BEGIN</p>
-          <p class="small">
-            NEXUS PERSONAL ARCHIVE ASSISTANT<br>
-            CONNECTION: ESTABLISHED
-          </p>
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-symbol">◈</div>
+          <div class="welcome-title">ARCHIVE CONNECTED</div>
+          <div class="welcome-text">
+            Welcome back, user.<br>
+            Eight fragments have been recovered from the damaged archive.<br>
+            Select a file to begin examining its contents.
+          </div>
         </div>
 
-        <div class="file-view" id="fileView">
-
-          <h2 class="file-heading" id="fileTitle"></h2>
+        <div class="file-content" id="fileView">
+          <div class="file-name" id="fileName"></div>
           <div class="file-meta" id="fileMeta"></div>
+          <div class="file-text" id="fileText"></div>
 
-          <div class="data-panel">
-            <div class="file-content" id="fileContent"></div>
-          </div>
+          <div class="decrypt-panel hidden" id="decryptPanel">
+            <div class="decrypt-title">ENCRYPTED TRANSMISSION</div>
 
-          <div class="file-actions" id="fileActions"></div>
-
-          <div class="decrypt-panel" id="decryptPanel">
-            <h3>FINAL ARCHIVE DECRYPTION</h3>
-
-            <p class="small">
-              Three fragments were recovered from separate archive sectors.
-              The original access key has been damaged.
-            </p>
-
-            <div class="data-panel">
-              <div class="file-content">
-FRAGMENT 01 // THE CITY NEVER SLEEPS.
-
-FRAGMENT 02 // SOME SIGNALS NEVER DIE.
-
-FRAGMENT 03 // NPPO
-
-ARCHIVE NOTE:
-"The answer is not hidden in another place.
-It is hidden in the distance between what was sent and what arrived."
-              </div>
+            <div class="file-text">
+              A final memory fragment has been locked.
+              Enter the recovery key to decrypt the transmission.
             </div>
 
-            <p class="small">
-              Three fragments. One access key. The archive is waiting.
-            </p>
+            <br>
 
             <input
-              class="decrypt-input"
-              id="password"
+              id="passwordInput"
               type="text"
-              placeholder="ENTER ACCESS KEY"
+              placeholder="ENTER KEY"
+              maxlength="20"
               autocomplete="off"
             >
 
-            <button class="cyber-button" onclick="checkPassword()">
+            <button class="decrypt-button" onclick="checkPassword()">
               DECRYPT
             </button>
 
-            <div class="message" id="passwordMessage"></div>
+            <div id="passwordMessage"></div>
           </div>
 
-          <div class="letter-content" id="finalLetter">
-I don't know if you'll ever read this.
+          <div id="finalLetter">
+            <div class="letter-heading">
+              // FINAL TRANSMISSION
+            </div>
 
-Maybe that's better.
+            <div class="letter-body" id="letterBody"></div>
 
-Maybe some things are easier to leave unfinished, like a message typed at three in the morning and deleted before it can become real.
-
-I used to think that if I stayed long enough, if I listened closely enough, if I remembered all the little things you mentioned without even realizing you were saying them, then somehow I would become someone you could never forget.
-
-I learned your favorite things. I remembered the stories you told me more than once. I noticed when your voice sounded different, when your replies became shorter, when something was bothering you even though you said you were fine.
-
-I kept all those little details somewhere in my head.
-
-Not because I expected anything in return.
-
-I think I just wanted to know you in a way that mattered.
-
-And then there was someone else.
-
-Someone who gets to call you theirs without having to pretend that the word means nothing. Someone who can stand beside you without wondering whether they're standing too close. Someone who doesn't have to turn every small moment into a memory worth keeping.
-
-I won't pretend I don't wish things were different.
-
-I do.
-
-There are days when I wish I had said something sooner. Days when I wonder whether a different version of this story exists somewhere, one where I was brave enough, or the timing was kinder, or the world simply made room for something that never got to happen.
-
-But wishing doesn't give me the right to interrupt what you have.
-
-You deserve to be happy. You deserve someone who can choose you openly, without hesitation or hidden conditions.
-
-So I won't ask you to choose.
-
-I won't make my feelings your responsibility. I won't turn a friendship into a debt you have to repay. You never promised me anything, and I don't want you to feel guilty for living a life that belongs to you.
-
-I just needed somewhere to put all the words I never found the right moment to say.
-
-Maybe this is what it means to care about someone quietly. To hope they are happy, even when their happiness has nothing to do with you.
-
-I don't know what happens after this message. Maybe the archive gets erased. Maybe these words disappear into another forgotten corner of the network.
-
-That's okay.
-
-I was never trying to change your story.
-
-I just wanted to leave one honest thing behind.
-
-You mattered to me. More than I ever managed to explain.
-
-And even if I was only a small part of your days, I am grateful I got to be there at all.
-
-END OF TRANSMISSION.
+            <div class="letter-end">
+              END OF TRANSMISSION.
+            </div>
           </div>
 
         </div>
       </div>
 
-      <!-- TERMINAL -->
       <div class="terminal">
-        <div class="terminal-heading">NEXUS // SYSTEM LOG</div>
-        <div id="terminalText">Waiting for connection...</div>
+        <div class="terminal-heading">NEXUS SYSTEM LOG</div>
+        <div id="terminalOutput">
+          <div class="terminal-line system">
+            [SYSTEM] Waiting for connection...
+          </div>
+        </div>
       </div>
 
     </main>
   </div>
 
-  <footer class="bottom-bar">
-    <span>NC-07 // PERSONAL ARCHIVE</span>
-    <span id="connectionStatus">AWAITING INPUT</span>
+  <footer class="statusbar">
+    <span>ARCHIVE ZERO // NEXUS INTERFACE</span>
+    <span>ENCRYPTION: ACTIVE</span>
+    <span>2077.11.██</span>
   </footer>
 
 </div>
 
 <script>
-
-// ---------------------------------------------
-// FILE DATABASE
-// ---------------------------------------------
-
 const files = [
   {
     name: "01_NO_SIGNAL.jpg",
-    status: "IMAGE DATA CORRUPTED",
-    content: `RECOVERY LOG // 01
+    type: "IMAGE FRAGMENT",
+    size: "UNKNOWN",
+    status: "RECOVERED",
+    content:
+`The first thing you notice is the silence.
 
-The signal was found beneath an abandoned network relay.
+No incoming messages.
+No outgoing signals.
+No trace of whoever used to occupy this space.
 
-No sender information.
-No destination information.
+The archive remembers a connection.
+It cannot remember how it ended.
 
-The last line of the transmission was:
-
-"Somewhere, the lights are still on."
-
-The rest of the data is missing.`
+[DATA CORRUPTED]`
   },
   {
     name: "02_THE_MOON_REMEMBERS.png",
-    status: "PARTIAL DATA RECOVERY",
-    content: `RECOVERY LOG // 02
+    type: "MEMORY FRAGMENT",
+    size: "4.2 KB",
+    status: "RECOVERED",
+    content:
+`Some memories refuse to disappear.
 
-A visual record of the moon above the city.
+They remain in the background, quietly occupying space that should have been empty.
 
-The record has appeared in several unrelated folders, each with a different date.
+A familiar name.
+A familiar voice.
+A night that feels like it happened yesterday.
 
-One note was attached:
+The system has attempted to erase this fragment several times.
 
-"Do you think someone can look at the same moon and still feel far away?"
-
-No author information was recovered.`
+The fragment keeps returning.`
   },
   {
     name: "03_THE_EMPTY_ROOM.dat",
-    status: "UNKNOWN SOURCE",
-    content: `RECOVERY LOG // 03
+    type: "ENVIRONMENTAL DATA",
+    size: "2.8 KB",
+    status: "RECOVERED",
+    content:
+`ROOM STATUS: EMPTY
 
-A room was detected in the archive.
+No active connections detected.
 
-No registered occupant.
-No active connection.
-No movement in the last recorded scan.
+The furniture remains where it was.
+The lights remain on.
+The terminal is still waiting for input.
 
-A chair is still facing the window.
+There is no explanation for why the room was left behind.
 
-The system cannot explain why the room was saved.`
+Only the feeling that someone was supposed to return.`
   },
   {
     name: "04_DO_NOT_LOOK_BACK.jpg",
-    status: "VISUAL DATA UNSTABLE",
-    content: `RECOVERY LOG // 04
+    type: "DAMAGED IMAGE DATA",
+    size: "CORRUPTED",
+    status: "UNSTABLE",
+    content:
+`WARNING: MEMORY INTEGRITY BELOW ACCEPTABLE LEVEL.
 
-A corrupted visual record was recovered.
+The archive contains a repeated instruction:
 
-The system detected repeated frame duplication.
+DO NOT LOOK BACK.
 
-No reliable movement data could be reconstructed.
+The system does not understand why this instruction was stored.
 
-A warning was found in the file metadata:
+It has been marked as important by the previous operator.
 
-"Don't confuse an old memory with a message meant for you."`
+Further analysis is unavailable.`
   },
   {
     name: "05_LAST_SEEN_0300.png",
-    status: "TIMESTAMP MISMATCH",
-    content: `RECOVERY LOG // 05
+    type: "TIMESTAMP RECORD",
+    size: "1.1 KB",
+    status: "RECOVERED",
+    content:
+`LAST ACTIVE RECORD
 
-Last modified: UNKNOWN
+The archive stopped receiving updates.
 
-The file contains a single sentence:
+No new entries.
+No new memories.
+No confirmation that the connection was still active.
 
-"I kept waiting for a notification that was never coming."
+A timestamp remains in the system.
 
-No further information was recovered.`
+The operator never explained what happened after it.`
   },
   {
     name: "06_GHOST_IN_THE_NETWORK.wav",
-    status: "AUDIO HEADER DAMAGED",
-    content: `RECOVERY LOG // 06
+    type: "AUDIO RECORD",
+    size: "6.7 KB",
+    status: "RECOVERED",
+    content:
+`AUDIO ANALYSIS: INCOMPLETE
 
-Audio data unavailable.
+The recording contains no recognizable speech.
 
-The file header contains an incomplete transcription:
+Only background noise and a faint signal repeating at irregular intervals.
 
-"Are you still there?"
+NEXUS ANALYSIS:
 
-No speaker identity could be determined.
+The signal resembles an old notification tone.
 
-The archive recommends leaving this record untouched.`
+It may have been recorded during a period of frequent communication.
+
+The original audio cannot be reconstructed.`
   },
   {
     name: "07_UNSENT_MESSAGE.txt",
-    status: "TEXT RECOVERED",
-    content: `RECOVERY LOG // 07
+    type: "TEXT DOCUMENT",
+    size: "3.6 KB",
+    status: "RECOVERED",
+    content:
+`DRAFT STATUS: NEVER SENT
 
-Draft recovered.
+Some words were written.
+Some were deleted.
+Some were rewritten until they no longer sounded like the original thought.
 
-Recipient: UNKNOWN
+The message was saved, but never delivered.
 
-"I almost told you today.
+The archive cannot determine whether this was intentional.
 
-I had the words ready.
-I even rehearsed them.
+One final entry remains:
 
-Then you smiled, and I remembered why I never wanted to make things complicated.
+"Maybe some things are better left as memories."
 
-Maybe another time.
-
-Maybe never."
-
-END OF RECORD.`
+[END OF EXTRACTED DATA]`
   },
   {
     name: "08_ARCHIVE_ZERO.exe",
-    status: "SOURCE UNKNOWN",
-    content: `RECOVERY LOG // 08
+    type: "EXECUTABLE / ENCRYPTED",
+    size: "UNKNOWN",
+    status: "LOCKED",
+    content:
+`NEXUS SECURITY NOTICE
 
-This file does not appear in the original directory.
+You have reached the deepest available section of the archive.
 
-It appeared after the archive was initialized.
+A final transmission has been detected.
 
-There is no author.
-There is no creation date.
+The data is encrypted.
+The previous operator left a recovery key somewhere within the recovered fragments.
 
-The only readable line is:
+Find the key.
 
-"YOU WERE NOT SUPPOSED TO FIND THIS."`
+Decrypt the final transmission.
+
+[ENCRYPTED DATA DETECTED]`
   }
 ];
 
-// ---------------------------------------------
-// CREATE FILE EXPLORER
-// ---------------------------------------------
+const finalLetter = `I don't really know where to begin.
 
-const fileList = document.getElementById("fileList");
+Maybe that's because there are too many things I never found the right words for. Things I wanted to say but kept to myself, moments I wanted to hold on to a little longer, and thoughts that stayed in my head long after the conversations ended.
 
-files.forEach((file, index) => {
-  const button = document.createElement("button");
-  button.className = "file-item";
-  button.id = "fileItem" + index;
+Somewhere along the way, you became someone I genuinely looked forward to hearing from. Even the smallest conversations could make an ordinary day feel different. I started remembering little things, noticing details, and finding meaning in moments that probably seemed completely normal to everyone else.
 
-  const icon = document.createElement("span");
-  icon.className = "file-icon";
-  icon.textContent = "▤";
+I don't know if you ever realized how much those little things meant to me.
 
-  const label = document.createElement("span");
-  label.textContent = file.name;
+And maybe that's okay.
 
-  button.appendChild(icon);
-  button.appendChild(label);
+I know you have someone in your life, and I respect that. I don't want this message to become something that makes things difficult for you. I am not writing this to ask you to change anything, to choose anything, or to give me an answer.
 
-  button.onclick = () => openFile(index);
+I just wanted to be honest about something I kept carrying quietly.
 
-  fileList.appendChild(button);
-});
+There were times when I wished I could have said more. Times when I wanted to tell you how much I appreciated your presence, how much I valued the conversations, and how unexpectedly important you became to me.
 
-// ---------------------------------------------
-// TERMINAL MESSAGES
-// ---------------------------------------------
+But life doesn't always give us the timing we hope for.
 
-function log(message) {
-  const terminal = document.getElementById("terminalText");
-  const time = new Date().toLocaleTimeString();
+Sometimes people cross paths, leave an impression, and become part of a memory without ever knowing the full story behind it. Maybe that's what this is. A small part of my life that I will remember, even if it never becomes anything more.
 
-  terminal.textContent += "\n[" + time + "] " + message;
-  terminal.parentElement.scrollTop = terminal.parentElement.scrollHeight;
-}
+I hope things go well for you. I hope you find happiness in the people around you, in the things you love, and in the future you're working toward.
 
-function toast(message) {
-  const element = document.getElementById("toast");
-  element.textContent = message;
-  element.classList.add("show");
+And if there is one thing I want you to know, it is that I am grateful.
 
-  setTimeout(() => {
-    element.classList.remove("show");
-  }, 2400);
-}
+Grateful for the conversations.
+Grateful for the little moments.
+Grateful that, for a while, our paths crossed.
 
-// ---------------------------------------------
-// FILE OPENING
-// ---------------------------------------------
+You don't have to do anything with these words. You don't have to respond, explain, or feel responsible for them. They are simply something I wanted to leave behind, somewhere outside my own thoughts.
 
-function openFile(index) {
-  const file = files[index];
+Maybe some memories are not meant to be reopened.
+Maybe some messages are not meant to be sent.
+And maybe some feelings can exist without needing to become anything else.
 
-  document.getElementById("welcome").style.display = "none";
+Still, I hope that wherever life takes you, it treats you kindly.
 
-  const view = document.getElementById("fileView");
-  view.classList.remove("show");
+Take care of yourself.
 
-  // Restart the opening animation.
-  void view.offsetWidth;
-  view.classList.add("show");
+`;
 
-  document.getElementById("fileTitle").textContent = file.name;
-  document.getElementById("fileMeta").textContent =
-    file.status + " // RECORD " + String(index + 1).padStart(2, "0");
-
-  document.getElementById("fileContent").textContent = file.content;
-
-  document.getElementById("windowPath").textContent =
-    "/ ARCHIVE / RECOVERED / " + file.name;
-
-  document.getElementById("connectionStatus").textContent =
-    "FILE OPENED";
-
-  document.querySelectorAll(".file-item").forEach(item => {
-    item.classList.remove("active");
-  });
-
-  document.getElementById("fileItem" + index).classList.add("active");
-
-  const actions = document.getElementById("fileActions");
-  actions.innerHTML = "";
-
-  document.getElementById("decryptPanel").classList.remove("show");
-  document.getElementById("finalLetter").classList.remove("show");
-
-  if (index === 7) {
-    const decryptButton = document.createElement("button");
-    decryptButton.className = "cyber-button red-button";
-    decryptButton.textContent = "INITIALIZE DECRYPTION";
-    decryptButton.onclick = () => {
-      document.getElementById("decryptPanel").classList.add("show");
-      log("Encrypted archive sector detected.");
-      log("Decryption interface opened.");
-      speak("Encrypted archive detected.");
-    };
-
-    actions.appendChild(decryptButton);
-  }
-
-  log("Accessing " + file.name);
-  toast("FILE ACCESSED // " + file.name);
-
-  // AI voice reads only the file name.
-  speak(file.name);
-}
-
-// ---------------------------------------------
-// INITIALIZE SYSTEM
-// ---------------------------------------------
-
-let initialized = false;
-
-function startSystem() {
-  if (initialized) return;
-  initialized = true;
-
-  const bootLog = document.getElementById("bootLog");
-  const progress = document.getElementById("progressFill");
-  const button = document.getElementById("bootButton");
-
-  button.disabled = true;
-  button.textContent = "CONNECTING...";
-
-  const lines = [
-    "ESTABLISHING NETWORK CONNECTION...",
-    "SEARCHING ABANDONED ARCHIVE...",
-    "RECOVERING DAMAGED RECORDS...",
-    "LOADING NEXUS VOICE MODULE...",
-    "CHECKING ENCRYPTION...",
-    "ARCHIVE FOUND. CONNECTION ESTABLISHED."
-  ];
-
-  let step = 0;
-
-  function nextStep() {
-    if (step < lines.length) {
-      bootLog.textContent += "\n" + lines[step];
-      progress.style.width =
-        ((step + 1) / lines.length * 100) + "%";
-
-      step++;
-      setTimeout(nextStep, 550);
-    } else {
-      setTimeout(() => {
-        document.getElementById("bootScreen").classList.add("hide");
-        document.getElementById("app").classList.add("ready");
-
-        log("NEXUS: Connection established.");
-        log("Recovered records: 8.");
-        log("Awaiting user input.");
-
-        document.getElementById("connectionStatus").textContent =
-          "CONNECTED";
-
-        speak("Connection established. Welcome to the archive.");
-
-        startMusic();
-      }, 700);
-    }
-  }
-
-  nextStep();
-}
-
-// ---------------------------------------------
-// PASSWORD CHECK
-// ---------------------------------------------
-
-function checkPassword() {
-  const input = document.getElementById("password")
-    .value.trim().toUpperCase();
-
-  const message = document.getElementById("passwordMessage");
-
-  if (input === "MOON") {
-    message.textContent = "ACCESS GRANTED // FINAL RECORD RESTORED.";
-    message.style.color = "var(--green)";
-
-    log("Encryption key accepted.");
-    log("Final transmission restored.");
-
-    const actions = document.getElementById("fileActions");
-    actions.innerHTML = "";
-
-    const openButton = document.createElement("button");
-    openButton.className = "cyber-button red-button";
-    openButton.textContent = "OPEN FINAL TRANSMISSION";
-    openButton.onclick = revealLetter;
-
-    actions.appendChild(openButton);
-
-    toast("ARCHIVE DECRYPTED");
-    speak("Access granted. Final transmission restored.");
-  } else {
-    message.textContent = "ACCESS DENIED // INVALID KEY.";
-    message.style.color = "var(--red)";
-
-    log("Invalid decryption key entered.");
-    speak("Access denied.");
-  }
-}
-
-// ---------------------------------------------
-// FINAL LETTER
-// ---------------------------------------------
-
-function revealLetter() {
-  const letter = document.getElementById("finalLetter");
-
-  letter.classList.remove("show");
-  void letter.offsetWidth;
-  letter.classList.add("show");
-
-  log("Opening final transmission.");
-  log("NEXUS: This record was marked for deletion.");
-
-  speak("Final transmission opened.");
-  toast("FINAL RECORD RESTORED");
-}
-
-// ---------------------------------------------
-// CYBERPUNK VOICE
-// ---------------------------------------------
-
+let currentFile = null;
+let musicPlaying = false;
 let voiceEnabled = true;
-
-function getPreferredVoice() {
-  const voices = speechSynthesis.getVoices();
-
-  const patterns = [
-    /microsoft.*mark/i,
-    /microsoft.*david/i,
-    /google.*uk english male/i,
-    /daniel/i,
-    /alex/i,
-    /fred/i,
-    /david/i
-  ];
-
-  for (const pattern of patterns) {
-    const match = voices.find(v =>
-      pattern.test(v.name) &&
-      v.lang.toLowerCase().startsWith("en")
-    );
-
-    if (match) return match;
-  }
-
-  return voices.find(v =>
-    v.lang.toLowerCase().startsWith("en")
-  ) || null;
-}
-
-function speak(text) {
-  if (!voiceEnabled || !("speechSynthesis" in window)) return;
-
-  speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  const voice = getPreferredVoice();
-
-  if (voice) utterance.voice = voice;
-
-  utterance.lang = "en-US";
-  utterance.pitch = 0.35;
-  utterance.rate = 0.82;
-  utterance.volume = Number(document.getElementById("volume")?.value || .25);
-
-  speechSynthesis.speak(utterance);
-}
-
-function toggleVoice() {
-  voiceEnabled = !voiceEnabled;
-
-  document.getElementById("voiceBtn").textContent =
-    voiceEnabled ? "VOICE: ON" : "VOICE: OFF";
-
-  if (!voiceEnabled) {
-    speechSynthesis.cancel();
-    toast("VOICE MODULE DISABLED");
-  } else {
-    speak("Voice module restored.");
-    toast("VOICE MODULE ONLINE");
-  }
-}
-
-// ---------------------------------------------
-// SYNTHWAVE MUSIC
-// ---------------------------------------------
-
 let audioContext = null;
 let masterGain = null;
-let musicPlaying = false;
 let musicTimer = null;
 let noteIndex = 0;
+let decrypted = false;
+
+const musicNotes = [
+  110, 164.81, 220, 164.81,
+  130.81, 196, 261.63, 196,
+  98, 146.83, 196, 146.83,
+  123.47, 185, 246.94, 185
+];
+
+function log(message, type = "") {
+  const output = document.getElementById("terminalOutput");
+  const line = document.createElement("div");
+
+  line.className = "terminal-line " + type;
+  line.textContent = "[NEXUS] " + message;
+
+  output.appendChild(line);
+  output.scrollTop = output.scrollHeight;
+
+  while (output.children.length > 35) {
+    output.removeChild(output.firstChild);
+  }
+}
+
+function speak(message) {
+  if (!voiceEnabled || !("speechSynthesis" in window)) return;
+
+  try {
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.rate = 0.88;
+    utterance.pitch = 0.72;
+    utterance.volume = 0.85;
+
+    const voices = window.speechSynthesis.getVoices();
+    const preferredVoice = voices.find(voice =>
+      /Google UK English Male|Microsoft David|Daniel|Alex/i.test(voice.name)
+    );
+
+    if (preferredVoice) {
+      utterance.voice = preferredVoice;
+    }
+
+    window.speechSynthesis.speak(utterance);
+  } catch (error) {
+    log("VOICE SYSTEM UNAVAILABLE", "warning");
+  }
+}
+
+function startSystem() {
+  const bootButton = document.querySelector("#bootScreen button");
+  const bootStatus = document.getElementById("bootStatus");
+
+  if (bootButton) bootButton.disabled = true;
+
+  bootStatus.textContent = "ESTABLISHING CONNECTION...";
+
+  /*
+    Start audio directly from the click event.
+    This helps browsers allow audio playback.
+  */
+  startMusic();
+
+  speak("Connecting to archive. NEXUS system online. Welcome back, user.");
+
+  setTimeout(() => {
+    bootStatus.textContent = "BYPASSING SECURITY...";
+  }, 500);
+
+  setTimeout(() => {
+    bootStatus.textContent = "RECOVERING MEMORY FRAGMENTS...";
+    log("Connection established.");
+    log("Security protocol bypassed.");
+  }, 1100);
+
+  setTimeout(() => {
+    document.getElementById("bootScreen").style.display = "none";
+    document.getElementById("app").classList.add("active");
+
+    loadFiles();
+
+    log("Eight memory fragments detected.", "success");
+    log("Archive interface initialized.");
+    log("Awaiting file selection.");
+
+    speak("Archive loaded. Eight files recovered. Select a file to continue.");
+  }, 1800);
+}
+
+function loadFiles() {
+  const list = document.getElementById("fileList");
+  list.innerHTML = "";
+
+  files.forEach((file, index) => {
+    const button = document.createElement("button");
+    button.className = "file-item";
+    button.type = "button";
+
+    const icon = document.createElement("span");
+    icon.className = "file-icon";
+    icon.textContent = "▣";
+
+    const name = document.createElement("span");
+    name.textContent = file.name;
+
+    const status = document.createElement("span");
+    status.className = "file-status";
+    status.textContent = index === 7 ? "LOCKED" : "✓";
+
+    button.appendChild(icon);
+    button.appendChild(name);
+    button.appendChild(status);
+
+    button.addEventListener("click", () => openFile(index, button));
+
+    list.appendChild(button);
+  });
+}
+
+function openFile(index, button) {
+  currentFile = index;
+
+  document.querySelectorAll(".file-item").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  if (button) button.classList.add("selected");
+
+  const file = files[index];
+
+  document.getElementById("welcomeScreen").style.display = "none";
+
+  const fileView = document.getElementById("fileView");
+  fileView.style.display = "block";
+
+  document.getElementById("fileName").textContent = file.name;
+  document.getElementById("fileMeta").textContent =
+    "TYPE: " + file.type +
+    "     //     SIZE: " + file.size +
+    "     //     STATUS: " + file.status;
+
+  document.getElementById("fileText").textContent = file.content;
+
+  document.getElementById("decryptPanel").classList.add("hidden");
+  document.getElementById("finalLetter").classList.remove("show");
+  document.getElementById("finalLetter").style.display = "none";
+
+  document.getElementById("passwordMessage").textContent = "";
+  document.getElementById("passwordInput").value = "";
+
+  if (index === 7) {
+    document.getElementById("decryptPanel").classList.remove("hidden");
+  }
+
+  log("Opened " + file.name);
+
+  // The AI reads only the filename, never the file contents.
+  speak("Opening file. " + file.name.replaceAll("_", " ").replaceAll(".", " "));
+}
+
+function checkPassword() {
+  const input = document.getElementById("passwordInput");
+  const message = document.getElementById("passwordMessage");
+  const password = input.value.trim().toUpperCase();
+
+  if (password === "MOON") {
+    decrypted = true;
+
+    message.style.color = "var(--green)";
+    message.textContent = "DECRYPTION SUCCESSFUL. TRANSMISSION RECOVERED.";
+
+    log("Encryption key accepted.", "success");
+    log("Final transmission recovered.", "success");
+
+    speak("Decryption successful. Final transmission recovered.");
+
+    const actions = document.getElementById("decryptPanel");
+
+    let openButton = document.getElementById("openLetterButton");
+
+    if (!openButton) {
+      openButton = document.createElement("button");
+      openButton.id = "openLetterButton";
+      openButton.className = "open-letter-button";
+      openButton.type = "button";
+      openButton.textContent = "OPEN FINAL TRANSMISSION";
+      openButton.addEventListener("click", revealLetter);
+      actions.appendChild(openButton);
+    }
+
+  } else {
+    message.style.color = "var(--red)";
+    message.textContent = "INVALID KEY. ACCESS DENIED.";
+
+    log("Incorrect decryption key.", "warning");
+    speak("Access denied. Invalid recovery key.");
+  }
+}
+
+function revealLetter() {
+  if (!decrypted) {
+    log("Transmission remains encrypted.", "warning");
+    return;
+  }
+
+  const welcome = document.getElementById("welcomeScreen");
+  const fileView = document.getElementById("fileView");
+  const letter = document.getElementById("finalLetter");
+  const letterBody = document.getElementById("letterBody");
+
+  welcome.style.display = "none";
+  fileView.style.display = "block";
+
+  letterBody.textContent = finalLetter;
+
+  // Explicitly set display as well as the CSS class.
+  // This prevents the letter from remaining hidden.
+  letter.style.display = "block";
+  letter.classList.add("show");
+
+  log("Final transmission opened.", "success");
+
+  speak("Final transmission opened.");
+
+  setTimeout(() => {
+    letter.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 100);
+}
 
 function startMusic() {
   if (musicPlaying) return;
 
-  const AudioContextClass =
-    window.AudioContext || window.webkitAudioContext;
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
 
-  if (!AudioContextClass) return;
+    if (!AudioContextClass) {
+      log("WEB AUDIO NOT SUPPORTED", "warning");
+      return;
+    }
 
-  if (!audioContext) {
-    audioContext = new AudioContextClass();
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+      masterGain = audioContext.createGain();
+      masterGain.gain.value =
+        Number(document.getElementById("volume").value);
+
+      masterGain.connect(audioContext.destination);
+    }
+
+    const resumePromise = audioContext.resume();
+
+    if (resumePromise && typeof resumePromise.then === "function") {
+      resumePromise.catch(() => {
+        log("AUDIO PLAYBACK BLOCKED BY BROWSER", "warning");
+      });
+    }
+
+    musicPlaying = true;
+    document.getElementById("musicButton").textContent = "MUSIC: ON";
+
+    playMusicNote();
+
+    musicTimer = setInterval(playMusicNote, 650);
+
+    log("Ambient audio sequence initialized.", "success");
+
+  } catch (error) {
+    log("AUDIO INITIALIZATION FAILED", "warning");
   }
+}
 
-  audioContext.resume();
+function playMusicNote() {
+  if (!audioContext || !masterGain || !musicPlaying) return;
 
-  masterGain = audioContext.createGain();
-  masterGain.gain.value =
-    Number(document.getElementById("volume").value) * .18;
+  const frequency = musicNotes[noteIndex % musicNotes.length];
+  noteIndex++;
 
-  masterGain.connect(audioContext.destination);
+  const now = audioContext.currentTime;
 
-  musicPlaying = true;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
 
-  const notes = [110, 164.81, 196, 146.83, 123.47, 164.81];
+  oscillator.type = "triangle";
+  oscillator.frequency.setValueAtTime(frequency, now);
 
-  function playNote() {
-    if (!musicPlaying) return;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.07, now + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
+  oscillator.connect(gain);
+  gain.connect(masterGain);
 
-    oscillator.type = "triangle";
-    oscillator.frequency.value = notes[noteIndex % notes.length];
+  oscillator.start(now);
+  oscillator.stop(now + 1.85);
 
-    gain.gain.setValueAtTime(0, audioContext.currentTime);
-    gain.gain.linearRampToValueAtTime(.16, audioContext.currentTime + .3);
-    gain.gain.exponentialRampToValueAtTime(
-      .001,
-      audioContext.currentTime + 2.4
-    );
+  // A quiet lower note gives the ambient sound more depth.
+  const bass = audioContext.createOscillator();
+  const bassGain = audioContext.createGain();
 
-    oscillator.connect(gain);
-    gain.connect(masterGain);
+  bass.type = "sine";
+  bass.frequency.setValueAtTime(frequency / 2, now);
 
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + 2.5);
+  bassGain.gain.setValueAtTime(0.0001, now);
+  bassGain.gain.exponentialRampToValueAtTime(0.025, now + 0.1);
+  bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
 
-    noteIndex++;
+  bass.connect(bassGain);
+  bassGain.connect(masterGain);
 
-    musicTimer = setTimeout(playNote, 1100);
-  }
-
-  playNote();
-
-  document.getElementById("musicBtn").textContent = "MUSIC: ON";
+  bass.start(now);
+  bass.stop(now + 1.85);
 }
 
 function stopMusic() {
   musicPlaying = false;
-  clearTimeout(musicTimer);
 
-  if (masterGain && audioContext) {
-    masterGain.gain.setTargetAtTime(
-      0,
-      audioContext.currentTime,
-      .1
-    );
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
   }
 
-  document.getElementById("musicBtn").textContent = "MUSIC: OFF";
+  document.getElementById("musicButton").textContent = "MUSIC: OFF";
 }
 
 function toggleMusic() {
   if (musicPlaying) {
     stopMusic();
-    toast("AUDIO CHANNEL MUTED");
+    log("Ambient audio suspended.");
   } else {
     startMusic();
-    toast("AUDIO CHANNEL RESTORED");
   }
 }
 
-// Volume control
-document.addEventListener("DOMContentLoaded", () => {
-  const volume = document.getElementById("volume");
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
 
-  if (volume) {
-    volume.addEventListener("input", function() {
-      if (masterGain && audioContext && musicPlaying) {
-        masterGain.gain.setTargetAtTime(
-          Number(this.value) * .18,
-          audioContext.currentTime,
-          .1
-        );
-      }
-    });
+  document.getElementById("voiceButton").textContent =
+    voiceEnabled ? "AI VOICE: ON" : "AI VOICE: OFF";
+
+  if (!voiceEnabled && "speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  log("Voice system " + (voiceEnabled ? "enabled." : "disabled."));
+}
+
+document.getElementById("volume").addEventListener("input", function() {
+  if (masterGain && audioContext) {
+    masterGain.gain.setTargetAtTime(
+      Number(this.value),
+      audioContext.currentTime,
+      0.05
+    );
   }
 });
 
-// ---------------------------------------------
-// CLOCK
-// ---------------------------------------------
+document.getElementById("passwordInput").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    checkPassword();
+  }
+});
 
-function updateClock() {
-  const now = new Date();
-
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit"
-    }) + " // ONLINE";
-}
-
-setInterval(updateClock, 1000);
-updateClock();
-
+// Make sure browser voice options are available when possible.
 if ("speechSynthesis" in window) {
-  speechSynthesis.onvoiceschanged = () => {
-    speechSynthesis.getVoices();
+  window.speechSynthesis.getVoices();
+
+  window.speechSynthesis.onvoiceschanged = function() {
+    window.speechSynthesis.getVoices();
   };
 }
-
 </script>
+
 </body>
 </html>
