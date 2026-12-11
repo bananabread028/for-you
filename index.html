@@ -4,1680 +4,944 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>LAST TRANSMISSION // NIGHT CITY</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;700;900&display=swap');
 
 :root {
-    --cyan: #00f0ff;
-    --pink: #ff1744;
-    --dark: #05070d;
+  --cyan: #00f0ff;
+  --red: #ff1744;
+  --purple: #a855f7;
+  --bg: #05070d;
+  --panel: rgba(8, 15, 25, .92);
+  --muted: #81909f;
 }
 
 * {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    background: #05070d;
-    color: var(--cyan);
-    font-family: 'Share Tech Mono', monospace;
-    overflow-x: hidden;
+  margin: 0;
+  background: var(--bg);
+  color: #d9faff;
+  font-family: 'Share Tech Mono', monospace;
+  overflow-x: hidden;
 }
 
-/* SCREEN EFFECTS */
-
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    pointer-events: none;
-
-    background: repeating-linear-gradient(
-        transparent 0px,
-        rgba(0,0,0,.15) 2px,
-        transparent 4px
-    );
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: .13;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,.8) 3px,
+    rgba(0,0,0,.8) 4px
+  );
 }
 
 body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 19;
-    pointer-events: none;
-    box-shadow: inset 0 0 150px #000;
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 19;
+  background: radial-gradient(ellipse, transparent 45%, rgba(0,0,0,.75));
 }
 
-/* MAIN CONTAINER */
+button, input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
 
 .container {
-    width: min(900px, 91%);
-    margin: auto;
-    padding: 35px 0;
+  width: min(1050px, 92%);
+  margin: auto;
+  padding: 30px 0 80px;
 }
 
-/* TITLE */
-
-header {
-    text-align: center;
-    margin-bottom: 35px;
+.topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(255,23,68,.4);
+  padding-bottom: 12px;
 }
 
-h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(30px, 7vw, 58px);
-    color: var(--pink);
-    letter-spacing: 5px;
-
-    text-shadow:
-        2px 0 var(--cyan),
-        -2px 0 var(--pink),
-        0 0 15px var(--pink),
-        0 0 35px rgba(255,23,68,.7);
-
-    position: relative;
-
-    animation: titleGlitch 3s infinite;
-}
-
-@keyframes titleGlitch {
-
-    0%, 85%, 100% {
-        transform: translate(0);
-        text-shadow:
-            2px 0 var(--cyan),
-            -2px 0 var(--pink),
-            0 0 20px var(--pink);
-    }
-
-    87% {
-        transform: translate(-4px, 2px);
-        text-shadow:
-            4px 0 cyan,
-            -4px 0 red;
-    }
-
-    89% {
-        transform: translate(4px, -2px);
-        text-shadow:
-            -4px 0 cyan,
-            4px 0 red;
-    }
-
-    91% {
-        transform: translate(-2px, 0);
-    }
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(34px, 8vw, 76px);
+  font-weight: 900;
+  text-align: center;
+  margin: 55px 0 8px;
+  color: white;
+  text-shadow: 3px 0 var(--red), -3px 0 var(--cyan), 0 0 25px var(--cyan);
+  animation: flicker 4s infinite;
 }
 
 .subtitle {
-    color: #748b9e;
-    letter-spacing: 3px;
-    font-size: 12px;
+  text-align: center;
+  color: var(--cyan);
+  letter-spacing: 4px;
+  font-size: 13px;
+  margin-bottom: 40px;
 }
 
-/* PANELS */
+@keyframes flicker {
+  0%, 94%, 96%, 100% { opacity: 1; }
+  95% { opacity: .55; }
+  97% { opacity: .8; }
+}
 
 .panel {
-    border: 1px solid rgba(0,240,255,.4);
-    background: rgba(4,12,22,.92);
-    padding: 25px;
-    margin-bottom: 22px;
-
-    box-shadow:
-        0 0 20px rgba(0,240,255,.06),
-        inset 0 0 25px rgba(0,240,255,.025);
+  background: var(--panel);
+  border: 1px solid rgba(0,240,255,.35);
+  box-shadow: 0 0 25px rgba(0,240,255,.07);
+  padding: 22px;
+  margin: 22px 0;
+  position: relative;
 }
 
-h2 {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--pink);
-    font-size: 16px;
-    letter-spacing: 3px;
-}
-
-p {
-    line-height: 1.9;
-    color: #a9bac7;
+.panel h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--cyan);
+  font-size: 17px;
+  letter-spacing: 2px;
+  margin-top: 0;
 }
 
 .warning {
-    color: var(--pink);
+  color: var(--red);
 }
 
-/* BUTTONS */
-
-button {
-    font-family: 'Share Tech Mono', monospace;
-    color: var(--cyan);
-    background: transparent;
-    border: 1px solid var(--cyan);
-    padding: 12px 18px;
-    cursor: pointer;
-    transition: .25s;
-    margin: 6px 4px 6px 0;
+.small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
 }
 
-button:hover {
-    background: var(--cyan);
-    color: #000;
-    box-shadow: 0 0 20px var(--cyan);
+.status {
+  color: #72ff9a;
 }
 
-.pink-button {
-    border-color: var(--pink);
-    color: var(--pink);
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 15px;
 }
 
-.pink-button:hover {
-    background: var(--pink);
-    color: white;
-    box-shadow: 0 0 20px var(--pink);
+.cyber-button {
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 11px 16px;
+  transition: .2s;
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 
-/* INPUT */
+.cyber-button:hover {
+  background: var(--cyan);
+  color: #001015;
+  box-shadow: 0 0 18px var(--cyan);
+}
+
+.red-button {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.red-button:hover {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 0 18px var(--red);
+}
 
 input {
-    width: 100%;
-    background: #02060b;
-    border: 1px solid var(--cyan);
-    color: var(--cyan);
-    padding: 15px;
-    font-family: inherit;
-    font-size: 16px;
-    outline: none;
-    margin: 12px 0;
+  background: #03070c;
+  border: 1px solid var(--purple);
+  color: white;
+  padding: 12px;
+  outline: none;
+  width: min(100%, 260px);
 }
 
 input:focus {
-    box-shadow: 0 0 15px rgba(0,240,255,.3);
+  box-shadow: 0 0 12px var(--purple);
 }
 
-input[type="range"] {
-    padding: 0;
-    accent-color: var(--pink);
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
 }
 
-/* MUSIC PLAYER */
-
-.music-player {
-    border: 1px solid rgba(255,23,68,.45);
-    background: rgba(255,23,68,.035);
-    padding: 18px;
-    margin-bottom: 20px;
+.file {
+  border: 1px solid rgba(0,240,255,.3);
+  background: rgba(0,0,0,.4);
+  transition: .2s;
+  overflow: hidden;
 }
 
-.music-title {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--pink);
-    letter-spacing: 2px;
-    font-size: 13px;
+.file:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(255,23,68,.2);
 }
 
-.music-info {
-    color: #72899a;
-    font-size: 12px;
-    line-height: 1.8;
+.file img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(.55) contrast(1.3) brightness(.65);
+  transition: .3s;
 }
 
-.music-bars {
-    display: flex;
-    align-items: center;
-    height: 35px;
-    gap: 4px;
-    margin: 12px 0;
+.file:hover img {
+  filter: grayscale(.1) contrast(1.4) brightness(.9);
 }
 
-.music-bars span {
-    width: 4px;
-    height: 8px;
-    background: var(--pink);
-    box-shadow: 0 0 8px var(--pink);
+.file-info {
+  padding: 13px;
 }
 
-.music-bars.playing span {
-    animation: bars .65s infinite alternate;
+.file-name {
+  color: var(--cyan);
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
-.music-bars span:nth-child(2n) {
-    animation-delay: .2s;
+.file-status {
+  color: var(--red);
+  font-size: 10px;
+  margin-top: 7px;
 }
 
-.music-bars span:nth-child(3n) {
-    animation-delay: .4s;
+.file-open {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid rgba(0,240,255,.25);
+  background: rgba(0,240,255,.06);
+  color: var(--cyan);
+  padding: 11px;
+  text-align: left;
 }
 
-@keyframes bars {
-    from { height: 5px; }
-    to { height: 30px; }
+.file-open:hover {
+  background: rgba(0,240,255,.15);
 }
 
-/* AI ASSISTANT */
-
-.ai-box {
-    border: 1px solid rgba(0,240,255,.3);
-    background: rgba(0,240,255,.035);
-    padding: 18px;
-    margin-bottom: 20px;
+#fileViewer {
+  display: none;
 }
 
-.ai-heading {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 13px;
-    color: var(--cyan);
-    letter-spacing: 2px;
+.viewer-image {
+  width: 100%;
+  max-height: 330px;
+  object-fit: cover;
+  filter: contrast(1.2) brightness(.75) saturate(.65);
+  border: 1px solid var(--red);
+  margin: 10px 0 18px;
 }
 
-.ai-status {
-    color: #748b9e;
-    font-size: 12px;
-    margin-top: 8px;
+.viewer-content {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  color: #d5dce5;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
-.ai-message {
-    color: #a9bac7;
-    line-height: 1.8;
-    min-height: 25px;
-    font-size: 13px;
+.letter {
+  display: none;
+  white-space: pre-wrap;
+  line-height: 2;
+  font-size: 14px;
+  color: #e1e7ee;
+  padding: 20px;
+  background: rgba(0,0,0,.5);
+  border-left: 2px solid var(--red);
+  overflow-wrap: anywhere;
 }
 
-.ai-dot {
-    display: inline-block;
-    height: 7px;
-    width: 7px;
-    background: var(--cyan);
-    border-radius: 50%;
-    box-shadow: 0 0 10px var(--cyan);
-    margin-right: 8px;
-    animation: blink 1s infinite;
+#terminal {
+  min-height: 85px;
+  color: #83ffad;
+  line-height: 1.8;
+  font-size: 13px;
+  white-space: pre-wrap;
 }
 
-@keyframes blink {
-    50% { opacity: .15; }
-}
-
-/* IMAGES */
-
-.image-frame {
-    position: relative;
-    overflow: hidden;
-    margin: 20px 0;
-    border: 1px solid rgba(255,23,68,.5);
-    background: #080d17;
-}
-
-.image-frame img {
-    display: block;
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    filter:
-        saturate(1.5)
-        contrast(1.2)
-        brightness(.75)
-        hue-rotate(8deg);
-
-    transition: .5s;
-    animation: imageGlitch 7s infinite;
-}
-
-.image-frame img:hover {
-    filter: saturate(2) contrast(1.3);
-    transform: scale(1.03);
-}
-
-.image-frame::after {
-    content: "NIGHT CITY // MEMORY CORRUPTED";
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    color: var(--cyan);
-    font-size: 11px;
-    text-shadow: 0 0 10px cyan;
-    letter-spacing: 2px;
+.glitch-image {
+  animation: imageGlitch 7s infinite;
 }
 
 @keyframes imageGlitch {
-    0%, 95%, 100% { transform: translateX(0); }
-    96% { transform: translateX(3px); }
-    97% { transform: translateX(-3px); }
-}
-
-/* FRAGMENTS */
-
-.fragment {
-    border-left: 2px solid var(--pink);
-    padding: 15px 18px;
-    margin: 17px 0;
-    background: rgba(255,23,68,.04);
-}
-
-.fragment strong {
-    color: var(--pink);
+  0%, 90%, 100% { transform: translate(0); }
+  91% { transform: translate(3px, -1px); }
+  92% { transform: translate(-3px, 1px); }
+  93% { transform: translate(1px, 2px); }
 }
 
 .hidden {
-    display: none !important;
-}
-
-#output {
-    color: var(--pink);
-    min-height: 25px;
-    margin-top: 15px;
-}
-
-/* LETTER */
-
-#letter {
-    border: 1px solid var(--pink);
-    padding: clamp(18px, 5vw, 40px);
-    margin-top: 30px;
-    background: rgba(12,5,13,.97);
-
-    box-shadow:
-        0 0 35px rgba(255,23,68,.16),
-        inset 0 0 30px rgba(255,23,68,.025);
-
-    animation: appear 2s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.letter-title {
-    text-align: center;
-    color: var(--pink);
-    font-family: 'Orbitron', sans-serif;
-    line-height: 2;
-    margin-bottom: 35px;
-    font-size: 13px;
-}
-
-.letter-body p {
-    margin-bottom: 25px;
-    line-height: 2.1;
-    color: #c4cbd2;
-    font-size: 15px;
-}
-
-.letter-body .important {
-    color: var(--pink);
+  display: none !important;
 }
 
 footer {
-    text-align: center;
-    color: #354653;
-    font-size: 11px;
-    margin-top: 50px;
-    line-height: 2;
-    letter-spacing: 2px;
+  text-align: center;
+  color: #53606b;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding-top: 35px;
 }
 
 @media(max-width:600px) {
-
-    .container {
-        width: 92%;
-    }
-
-    .panel {
-        padding: 18px;
-    }
-
-    .image-frame img {
-        height: 190px;
-    }
-
-    .letter-body p {
-        font-size: 14px;
-    }
+  .panel { padding: 16px; }
+  .title { margin-top: 38px; }
+  .file-grid { grid-template-columns: 1fr 1fr; }
+  .file img { height: 110px; }
 }
-
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<!-- =================================
-     MAIN TITLE
-================================== -->
+  <div class="topline">
+    <span>NC // ARCHIVE NODE 07</span>
+    <span id="clock">CONNECTION: UNSTABLE</span>
+  </div>
 
-<header>
+  <h1 class="title">LAST TRANSMISSION</h1>
+  <div class="subtitle">A FRAGMENT OF SOMETHING THAT REMAINS</div>
 
-    <h1>LAST TRANSMISSION</h1>
-
-    <div class="subtitle">
-        NIGHT CITY NETWORK // ARCHIVE 001
-    </div>
-
-</header>
-
-
-<!-- =================================
-     MUSIC PLAYER
-================================== -->
-
-<section class="music-player">
-
-    <div class="music-title">
-        ♫ AUDIO TRANSMISSION
-    </div>
-
-    <p class="music-info">
-        TRACK: THE MEMORY WE LEFT BEHIND<br>
-        GENRE: MELANCHOLIC SYNTHWAVE<br>
-        SOURCE: PERSONAL ARCHIVE
-    </p>
-
-    <div class="music-bars" id="musicBars">
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-        <span></span><span></span>
-    </div>
-
-    <button onclick="toggleMusic()" id="musicButton">
-        ▶ PLAY MUSIC
-    </button>
-
-    <p class="music-info">VOLUME</p>
-
-    <input
-        type="range"
-        min="0"
-        max="100"
-        value="30"
-        id="volume"
-        oninput="changeVolume(this.value)"
-    >
-
-    <p class="music-info" id="musicStatus">
-        AUDIO SYSTEM: STANDBY
-    </p>
-
-</section>
-
-
-<!-- =================================
-     AI ASSISTANT
-================================== -->
-
-<section class="ai-box">
-
-    <div class="ai-heading">
-        <span class="ai-dot"></span>
-        NEXUS // PERSONAL ARCHIVE ASSISTANT
-    </div>
-
-    <p class="ai-status" id="aiStatus">
-        SYSTEM STATUS: STANDBY
-    </p>
-
-    <p class="ai-message" id="aiMessage">
-        Awaiting user authorization.
-    </p>
-
-    <button onclick="toggleVoice()" id="voiceButton">
-        VOICE: ON
-    </button>
-
-    <button
-        class="pink-button"
-        onclick="repeatMessage()"
-    >
-        REPEAT MESSAGE
-    </button>
-
-</section>
-
-
-<!-- =================================
-     INTRODUCTION
-================================== -->
-
-<section class="panel">
-
-    <h2>◈ INCOMING TRANSMISSION</h2>
-
+  <section class="panel">
+    <h2>INITIALIZE CONNECTION</h2>
     <p>
-        Establishing connection to abandoned server...
+      An abandoned archive has been recovered from an unknown device.
+      Some records are damaged. Others appear to have been deliberately
+      hidden.
+    </p>
+    <p class="warning">WARNING: THE ARCHIVE MAY NOT BE COMPLETE.</p>
+
+    <div class="controls">
+      <button class="cyber-button" onclick="initialize()">INITIALIZE SYSTEM</button>
+      <button class="cyber-button" onclick="toggleMusic()" id="musicBtn">MUSIC: OFF</button>
+      <button class="cyber-button" onclick="toggleVoice()" id="voiceBtn">AI VOICE: ON</button>
+    </div>
+
+    <div class="controls">
+      <label class="small" for="volume">AUDIO LEVEL</label>
+      <input id="volume" type="range" min="0" max="1" step=".05" value=".25" style="width:130px">
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>INCOMING TRANSMISSION</h2>
+    <div id="terminal">Waiting for initialization...</div>
+  </section>
+
+  <section class="panel">
+    <h2>RECOVERED FILES</h2>
+    <p class="small">
+      Six additional records have been recovered. Their contents are
+      accessible, but the archive assistant will announce only their
+      filenames.
     </p>
 
-    <p class="warning">
-        WARNING: ARCHIVE CORRUPTED.
-    </p>
+    <div class="file-grid" id="fileGrid"></div>
+  </section>
 
+  <section class="panel" id="fileViewer">
+    <h2 id="viewerTitle">FILE ACCESS</h2>
+    <img id="viewerImage" class="viewer-image glitch-image" src="" alt="Recovered archive image">
+    <div class="viewer-content" id="viewerContent"></div>
+    <div class="controls">
+      <button class="cyber-button" onclick="closeFile()">CLOSE FILE</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>FRAGMENT RECONSTRUCTION</h2>
     <p>
-        Previous owner: UNKNOWN<br>
-        Last activity: 03:17 AM<br>
-        Server location: NIGHT CITY<br>
-        Status: OFFLINE
+      Three fragments were recovered from separate archive sectors.
+      The original access key has been damaged.
     </p>
 
-    <div class="image-frame">
-
-        <img
-            src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85"
-            alt="Night city skyline"
-        >
-
+    <div class="panel">
+      <p class="small">FRAGMENT 01 // RECOVERED</p>
+      <h2 style="color:white">THE CITY NEVER SLEEPS.</h2>
     </div>
 
-    <p>
-        Three encrypted fragments have been recovered.
-    </p>
-
-    <p>
-        One personal message remains locked.
-    </p>
-
-    <p class="warning">
-        "If you're reading this, then someone
-        finally found what I left behind."
-    </p>
-
-    <button onclick="start()">
-        INITIALIZE ARCHIVE
-    </button>
-
-</section>
-
-
-<!-- =================================
-     PUZZLE
-================================== -->
-
-<section class="panel hidden" id="puzzle">
-
-    <h2>◈ RECOVERED DATA FRAGMENTS</h2>
-
-    <p>
-        Three files have been recovered from
-        the owner's personal directory.
-    </p>
-
-    <p>
-        Inspect every fragment. Something
-        important has been hidden inside them.
-    </p>
-
-    <div class="image-frame">
-
-        <img
-            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-            alt="Moonlit night sky"
-        >
-
+    <div class="panel">
+      <p class="small">FRAGMENT 02 // RECOVERED</p>
+      <h2 style="color:white">SOME SIGNALS NEVER DIE.</h2>
     </div>
 
-
-    <!-- FILE 1 -->
-
-    <div class="fragment">
-
-        <strong>FILE_001 // MEMORY</strong>
-
-        <p>
-            "I used to watch the moon whenever
-            the city became too loud."
-        </p>
-
-        <button onclick="inspect(1)">
-            DECRYPT FILE
-        </button>
-
-        <p id="file1" class="hidden">
-
-            The moon was the only thing that
-            never asked me to stay.
-
-        </p>
-
+    <div class="panel">
+      <p class="small">FRAGMENT 03 // ENCRYPTED</p>
+      <h2 style="color:var(--red)">NPPO</h2>
+      <p class="small">
+        ARCHIVE NOTE: "The answer is not hidden in another place.
+        It is hidden in the distance between what was sent and what arrived."
+      </p>
     </div>
 
-
-    <!-- FILE 2 -->
-
-    <div class="fragment">
-
-        <strong>FILE_002 // AUDIO TRANSCRIPT</strong>
-
-        <p>
-            "She said that some dreams are
-            better left untouched."
-        </p>
-
-        <button onclick="inspect(2)">
-            DECRYPT FILE
-        </button>
-
-        <p id="file2" class="hidden">
-
-            But I would have reached for the
-            stars even if I knew I would fall.
-
-        </p>
-
-    </div>
-
-
-    <!-- FILE 3 -->
-
-    <div class="fragment">
-
-        <strong>FILE_003 // ENCRYPTED MESSAGE</strong>
-
-        <p>
-            "The answer is hiding in plain sight."
-        </p>
-
-        <button onclick="inspect(3)">
-            DECRYPT FILE
-        </button>
-
-        <p id="file3" class="hidden">
-
-            ENCRYPTED STRING: <strong>NPPO</strong>
-
-            <br><br>
-
-            SYSTEM NOTE:
-
-            <br>
-
-            "Every letter has moved one step forward.
-            Reverse the movement."
-
-        </p>
-
-    </div>
-
-    <p id="progress">
-        FILES RECOVERED: 0 / 3
+    <p class="small">
+      Three fragments. One access key. The archive is waiting.
     </p>
 
-</section>
+    <input type="text" id="password" placeholder="ENTER ACCESS KEY" autocomplete="off">
+    <button class="cyber-button" onclick="checkPassword()">DECRYPT</button>
+    <p id="passwordMessage" class="small"></p>
+  </section>
 
-
-<!-- =================================
-     PASSWORD
-================================== -->
-
-<section class="panel hidden" id="passwordPanel">
-
-    <h2>◈ FINAL AUTHENTICATION</h2>
-
-    <p>
-        All three files have been recovered.
+  <section class="panel hidden" id="finalPanel">
+    <h2 class="warning">ARCHIVE UNLOCKED</h2>
+    <p class="status">ACCESS GRANTED // FINAL RECORD RESTORED</p>
+    <p class="small">
+      One last file remains. It was never meant to be found.
     </p>
+    <button class="cyber-button red-button" onclick="revealLetter()">OPEN FINAL TRANSMISSION</button>
 
-    <p>
-        One last password is required to
-        access the owner's final message.
-    </p>
+    <div class="letter" id="finalLetter">
+      I don't know if you'll ever read this.
 
-    <p class="warning">
-        HINT: NPPO. Move each letter one
-        position backward in the alphabet.
-    </p>
+      Maybe that's better.
 
-    <input
-        type="text"
-        id="password"
-        placeholder="ENTER PASSWORD..."
-        autocomplete="off"
-    >
+      Maybe some things are easier to leave unfinished, like a message typed at three in the morning and deleted before it can become real.
 
-    <button onclick="unlock()">
-        ACCESS ARCHIVE
-    </button>
+      I used to think that if I stayed long enough, if I listened closely enough, if I remembered all the little things you mentioned without even realizing you were saying them, then somehow I would become someone you could never forget.
 
-    <div id="output"></div>
+      I learned your favorite things. I remembered the stories you told me more than once. I noticed when your voice sounded different, when your replies became shorter, when something was bothering you even though you said you were fine.
 
-</section>
+      I kept all those little details somewhere in my head.
 
+      Not because I expected anything in return.
 
-<!-- =================================
-     FINAL LETTER
-================================== -->
+      I think I just wanted to know you in a way that mattered.
 
-<section id="letter" class="hidden">
+      And then there was someone else.
 
-    <div class="letter-title">
+      Someone who gets to call you theirs without having to pretend that the word means nothing. Someone who can stand beside you without wondering whether they're standing too close. Someone who doesn't have to turn every small moment into a memory worth keeping.
 
-        ◈ ARCHIVE UNLOCKED ◈
+      I won't pretend I don't wish things were different.
 
-        <br>
+      I do.
 
-        FINAL PERSONAL TRANSMISSION
+      There are days when I wish I had said something sooner. Days when I wonder whether a different version of this story exists somewhere, one where I was brave enough, or the timing was kinder, or the world simply made room for something that never got to happen.
 
-        <br>
+      But wishing doesn't give me the right to interrupt what you have.
 
-        RECIPIENT: SOMEONE I CANNOT HAVE
+      You deserve to be happy. You deserve someone who can choose you openly, without hesitation or hidden conditions.
 
+      So I won't ask you to choose.
+
+      I won't make my feelings your responsibility. I won't turn a friendship into a debt you have to repay. You never promised me anything, and I don't want you to feel guilty for living a life that belongs to you.
+
+      I just needed somewhere to put all the words I never found the right moment to say.
+
+      Maybe this is what it means to care about someone quietly. To hope they are happy, even when their happiness has nothing to do with you.
+
+      I don't know what happens after this message. Maybe the archive gets erased. Maybe these words disappear into another forgotten corner of the network.
+
+      That's okay.
+
+      I was never trying to change your story.
+
+      I just wanted to leave one honest thing behind.
+
+      You mattered to me. More than I ever managed to explain.
+
+      And even if I was only a small part of your days, I am grateful I got to be there at all.
+
+      END OF TRANSMISSION.
     </div>
-
-
-    <div class="image-frame">
-
-        <img
-            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-            alt="Moon in the night sky"
-        >
-
-    </div>
-
-
-    <div class="letter-body">
-
-        <p>
-            Hey.
-        </p>
-
-        <p>
-            I don't really know why I'm writing
-            this. Maybe because there are some
-            things I have carried for so long
-            that keeping them to myself has
-            started to feel heavier than putting
-            them into words.
-        </p>
-
-        <p>
-            I know you have someone.
-            I know there's already a person
-            who gets to call you theirs, who
-            gets to experience the parts of you
-            that I sometimes wish I could have
-            known. And I know that no matter
-            how much I wish things were different,
-            that doesn't change anything.
-        </p>
-
-        <p>
-            I'm not writing this to ask you
-            for anything. Not a chance, not
-            an explanation, not even an answer.
-            I don't want to put you in a position
-            where you have to choose between
-            someone you care about and a feeling
-            you never asked me to have.
-        </p>
-
-        <p>
-            I just wish you knew.
-        </p>
-
-        <p>
-            I wish you knew how much I look
-            forward to talking to you. How
-            something as simple as seeing
-            your name appear on my screen
-            can turn an ordinary day into
-            something I'll remember.
-        </p>
-
-        <p>
-            I wish you knew how many times
-            I've wanted to tell you about
-            something, only because you're
-            the first person I thought of.
-            How many songs I've listened to
-            and wondered whether you'd like
-            them. How many random things
-            I've seen that made me think,
-            "I wish you were here to see this."
-        </p>
-
-        <p>
-            It's funny, really.
-        </p>
-
-        <p>
-            I don't even know when it happened.
-            There wasn't some grand moment
-            when everything suddenly changed.
-            I think it happened quietly.
-            Somewhere between our conversations,
-            the jokes, the little updates about
-            our days, and all the times you
-            made me forget how exhausting
-            everything else could be.
-        </p>
-
-        <p>
-            Somewhere along the way, you
-            became someone I wanted to tell
-            everything to.
-        </p>
-
-        <p>
-            And the hardest part is that
-            I don't think you've ever done
-            anything wrong.
-        </p>
-
-        <p>
-            You've been yourself. You've been
-            kind. You've been a friend.
-            And perhaps that's what makes
-            this so difficult. I have no
-            reason to be upset with you.
-            I have no one to blame.
-            I cannot be angry at you for
-            being happy with someone else.
-        </p>
-
-        <p>
-            You deserve that happiness.
-            You really do.
-        </p>
-
-        <p>
-            I hope they know how lucky they are.
-            I hope they appreciate the little
-            things about you. The way you talk
-            about something you're passionate
-            about. The way your mood changes
-            when something makes you happy.
-            The little details that you probably
-            don't even realize other people notice.
-        </p>
-
-        <p>
-            I hope they listen when you talk.
-            I hope they remember the things
-            you tell them. I hope they make
-            you feel wanted, understood,
-            and appreciated.
-        </p>
-
-        <p>
-            I hope they never make you question
-            whether you're enough.
-        </p>
-
-        <p>
-            And I hope you never settle for
-            anything less than a love that
-            makes you feel safe.
-        </p>
-
-        <p>
-            But if I'm being honest, there's
-            a part of me that wishes I could
-            have been the person doing those things.
-        </p>
-
-        <p>
-            I wish I could have been the one
-            you looked forward to hearing from.
-            The one you told about your day.
-            The one who got to know your habits,
-            your dreams, your fears, and all
-            the little things that make you
-            who you are.
-        </p>
-
-        <p>
-            I wish I could have been there
-            for the ordinary moments.
-        </p>
-
-        <p>
-            Not the perfect dates or the
-            beautiful photographs. I wanted
-            the random afternoons. The
-            meaningless conversations that
-            somehow last for hours. The late
-            nights when neither of us has
-            anything important to say, but
-            neither wants to leave the conversation.
-        </p>
-
-        <p>
-            I wanted to know what it felt
-            like to be part of your everyday life.
-        </p>
-
-        <p>
-            And sometimes, when I see you
-            happy, I find myself smiling
-            before remembering that I have
-            no place in that happiness
-            in the way I secretly wish I did.
-        </p>
-
-        <p>
-            That's a strange feeling.
-        </p>
-
-        <p>
-            Being genuinely happy for someone
-            while quietly wishing things
-            could have been different.
-        </p>
-
-        <p>
-            I don't want to compete with
-            anyone. I don't want to be a
-            reason for something beautiful
-            in your life to fall apart.
-            I would never want my feelings
-            to become a burden you have
-            to carry.
-        </p>
-
-        <p>
-            So I'll keep being your friend.
-            I'll keep listening. I'll keep
-            laughing at your jokes. I'll
-            keep asking how your day went.
-            And I'll keep reminding myself
-            that being allowed to know you
-            is something worth appreciating,
-            even if it isn't everything
-            I once wished it could be.
-        </p>
-
-        <p>
-            Although, I won't lie.
-            There are days when I wish
-            I could be a little selfish.
-        </p>
-
-        <p>
-            Days when I wish I could tell
-            you that I miss you without
-            having to think about what
-            that might mean. Days when
-            I wish I could say that you
-            look beautiful without wondering
-            whether I should have kept
-            that thought to myself.
-        </p>
-
-        <p>
-            Days when I wish I could ask
-            you to stay a little longer,
-            even though I know you already
-            have somewhere else to be.
-        </p>
-
-        <p>
-            I wonder if you ever think about
-            how different things could have
-            been if we had met at another time.
-            If circumstances had been different.
-            If our lives had crossed in a
-            version of the world where there
-            wasn't already someone standing
-            where I secretly wished I could be.
-        </p>
-
-        <p>
-            Sometimes I imagine it.
-        </p>
-
-        <p>
-            A version of us where I don't
-            have to measure my words. Where
-            I don't have to remind myself
-            to keep certain feelings hidden.
-            Where I can tell you that I missed
-            you without feeling like I'm
-            crossing a line.
-        </p>
-
-        <p>
-            A version where I get to stay
-            without wondering if I'm staying
-            too long.
-        </p>
-
-        <p>
-            Maybe we would have been something.
-            Maybe we wouldn't. Maybe I'm
-            just romanticizing a possibility
-            because it's easier than accepting
-            that I'll never know.
-        </p>
-
-        <p>
-            But I think that's what hurts.
-            Not necessarily losing something,
-            because I never had it to begin with.
-            It's knowing that there's an entire
-            version of life I can imagine
-            with you, but I have to accept
-            that it only exists in my head.
-        </p>
-
-        <p>
-            And I have to be okay with that.
-        </p>
-
-        <p>
-            If one day we become less close,
-            if conversations become less frequent,
-            if life slowly takes us in different
-            directions, I hope you never think
-            that knowing you was a mistake.
-        </p>
-
-        <p>
-            It wasn't.
-        </p>
-
-        <p>
-            You were one of the nicest parts
-            of a time in my life that I will
-            probably remember for a long time.
-            And even if you never knew the
-            full extent of what you meant
-            to me, I hope you know that
-            your presence mattered.
-        </p>
-
-        <p>
-            I don't regret meeting you.
-            I don't regret the conversations.
-            I don't regret the moments that
-            made me smile at my screen like
-            an idiot.
-        </p>
-
-        <p>
-            I only wish I could have experienced
-            a little more of them.
-        </p>
-
-        <p>
-            Maybe one day I'll hear a song
-            that reminds me of you and it
-            won't hurt as much. Maybe I'll
-            see the moon and think of this
-            without wondering what we could
-            have been. Maybe your name will
-            stop being the first thing that
-            comes to mind when something
-            beautiful happens.
-        </p>
-
-        <p>
-            I hope that day comes.
-        </p>
-
-        <p>
-            Until then, I hope life is kind
-            to you. I hope you get everything
-            you've ever dreamed about. I hope
-            you travel, laugh until your stomach
-            hurts, discover new songs, and
-            find reasons to be excited about
-            tomorrow.
-        </p>
-
-        <p>
-            I hope you keep being the person
-            I had the privilege of knowing.
-        </p>
-
-        <p>
-            And if you ever look up at the
-            moon on a particularly quiet night,
-            I hope you remember that somewhere
-            beneath that same sky, there was
-            a friend who genuinely wished
-            nothing but the best for you.
-        </p>
-
-        <p>
-            A friend who sometimes wished
-            the timing had been different.
-        </p>
-
-        <p>
-            A friend who wanted to tell you
-            so many things but chose to
-            respect the life you already had.
-        </p>
-
-        <p>
-            A friend who, despite everything,
-            is grateful that your paths
-            crossed at all.
-        </p>
-
-        <p>
-            I think I've spent enough time
-            imagining a different ending.
-        </p>
-
-        <p>
-            You have your person.
-            You have your own story.
-            And I hope it becomes everything
-            you want it to be.
-        </p>
-
-        <p>
-            I'll let the things I never said
-            remain here, in this little
-            corner of the internet.
-        </p>
-
-        <p>
-            Maybe that's where they belong.
-        </p>
-
-        <p class="important">
-            I wish I could have been your
-            person. But since I can't,
-            I'll just be grateful that
-            I got to know you.
-        </p>
-
-        <p>
-            Take care of yourself, okay?
-        </p>
-
-        <p>
-            And please, be happy.
-        </p>
-
-        <p class="important">
-            END OF TRANSMISSION.
-        </p>
-
-    </div>
-
-</section>
-
-
-<footer>
-
-    NIGHT CITY NETWORK // CONNECTION LOST
-
-    <br>
-
-    ARCHIVE 001 // MEMORY RECOVERED
-
-</footer>
+  </section>
+
+  <footer>
+    NIGHT CITY ARCHIVE // CONNECTION LOST // 2077
+  </footer>
 
 </div>
 
-
-<!-- =================================
-     JAVASCRIPT
-================================== -->
-
 <script>
+// ---------------------------------------------
+// ARCHIVE FILES
+// The assistant speaks only the filename.
+// It never reads the file contents.
+// ---------------------------------------------
 
-/* ==================================
-   MUSIC SYSTEM
-   Original generated synth melody
-================================== */
+const files = [
+  {
+    name: "01_NO_SIGNAL.jpg",
+    status: "IMAGE DATA CORRUPTED",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900",
+    content: `RECOVERY LOG // 01
 
-let audioContext;
-let masterGain;
-let musicPlaying = false;
-let musicTimer;
-let noteIndex = 0;
+The signal was found beneath an abandoned network relay.
 
-const melody = [
-    261.63, 329.63, 392.00, 329.63,
-    293.66, 349.23, 440.00, 349.23,
-    261.63, 329.63, 392.00, 493.88,
-    440.00, 392.00, 329.63, 293.66
+No sender information.
+No destination information.
+
+The last line of the transmission was:
+
+"Somewhere, the lights are still on."
+
+The rest of the data is missing.`
+  },
+  {
+    name: "02_THE_EMPTY_ROOM.png",
+    status: "PARTIAL IMAGE RECOVERY",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&sat=-100",
+    content: `RECOVERY LOG // 02
+
+A room was detected in the archive.
+
+No registered occupant.
+No active connection.
+No movement in the last recorded scan.
+
+A chair is still facing the window.
+
+The system cannot explain why the room was saved.`
+  },
+  {
+    name: "03_MOON_ERROR.dat",
+    status: "UNKNOWN IMAGE SOURCE",
+    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=900",
+    content: `RECOVERY LOG // 03
+
+The image appears to show the moon.
+
+The timestamp is inconsistent.
+
+The same image appears in several unrelated folders, each with a different date.
+
+One note was attached:
+
+"Do you think someone can look at the same moon and still feel far away?"`
+  },
+  {
+    name: "04_DO_NOT_LOOK_BACK.jpg",
+    status: "VISUAL DATA UNSTABLE",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&blur=1",
+    content: `RECOVERY LOG // 04
+
+A corrupted visual record was recovered.
+
+The system detected repeated frame duplication.
+
+No reliable movement data could be reconstructed.
+
+A warning was found in the file metadata:
+
+"Don't confuse an old memory with a message meant for you."`
+  },
+  {
+    name: "05_LAST_SEEN_0300.png",
+    status: "TIMESTAMP MISMATCH",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&sat=-100&bri=-20",
+    content: `RECOVERY LOG // 05
+
+Last modified: UNKNOWN
+
+The file contains a single sentence:
+
+"I kept waiting for a notification that was never coming."
+
+No further information was recovered.`
+  },
+  {
+    name: "06_GHOST_IN_THE_NETWORK.wav",
+    status: "AUDIO HEADER DAMAGED",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&con=100",
+    content: `RECOVERY LOG // 06
+
+Audio data unavailable.
+
+The file header contains an incomplete transcription:
+
+"Are you still there?"
+
+No speaker identity could be determined.
+
+The archive recommends leaving this record untouched.`
+  },
+  {
+    name: "07_UNSENT_MESSAGE.txt",
+    status: "TEXT RECOVERED",
+    image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&sat=-100",
+    content: `RECOVERY LOG // 07
+
+Draft recovered.
+
+Recipient: UNKNOWN
+
+"I almost told you today.
+
+I had the words ready.
+I even rehearsed them.
+
+Then you smiled, and I remembered why I never wanted to make things complicated.
+
+Maybe another time.
+
+Maybe never."
+
+END OF RECORD.`
+  },
+  {
+    name: "08_ARCHIVE_ZERO.exe",
+    status: "SOURCE UNKNOWN",
+    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=900&sat=-100",
+    content: `RECOVERY LOG // 08
+
+This file does not appear in the original directory.
+
+It appeared after the archive was initialized.
+
+There is no author.
+There is no creation date.
+
+The only readable line is:
+
+"YOU WERE NOT SUPPOSED TO FIND THIS."`
+  }
 ];
 
-function initAudio() {
+const fileGrid = document.getElementById("fileGrid");
 
-    if (!audioContext) {
+files.forEach((file, index) => {
+  const card = document.createElement("div");
+  card.className = "file";
 
-        audioContext = new (
-            window.AudioContext ||
-            window.webkitAudioContext
-        )();
+  const img = document.createElement("img");
+  img.src = file.image;
+  img.alt = "Distorted archive visual " + (index + 1);
+  img.loading = "lazy";
 
-        masterGain = audioContext.createGain();
+  const info = document.createElement("div");
+  info.className = "file-info";
 
-        masterGain.gain.value =
-            document.getElementById("volume").value / 100;
+  const name = document.createElement("div");
+  name.className = "file-name";
+  name.textContent = file.name;
 
-        masterGain.connect(audioContext.destination);
+  const status = document.createElement("div");
+  status.className = "file-status";
+  status.textContent = file.status;
 
-    }
+  const open = document.createElement("button");
+  open.className = "file-open";
+  open.textContent = ">> ACCESS FILE";
+  open.onclick = () => openFile(index);
 
-    if (audioContext.state === "suspended") {
-        audioContext.resume();
-    }
+  info.appendChild(name);
+  info.appendChild(status);
+  card.appendChild(img);
+  card.appendChild(info);
+  card.appendChild(open);
+  fileGrid.appendChild(card);
+});
 
+// ---------------------------------------------
+// FILE VIEWER
+// Voice announces filename only.
+// ---------------------------------------------
+
+function openFile(index) {
+  const file = files[index];
+
+  document.getElementById("fileViewer").style.display = "block";
+  document.getElementById("viewerTitle").textContent = file.name;
+  document.getElementById("viewerImage").src = file.image;
+  document.getElementById("viewerContent").textContent = file.content;
+
+  speak("File accessed. " + file.name);
+
+  document.getElementById("fileViewer").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
-function playNote(frequency, duration) {
+function closeFile() {
+  document.getElementById("fileViewer").style.display = "none";
+  window.speechSynthesis.cancel();
+}
 
-    if (!audioContext) return;
+// ---------------------------------------------
+// CYBERPUNK AI VOICE
+// Low pitch, slower pace, short announcements.
+// Exact voice depends on browser/device.
+// ---------------------------------------------
 
-    const now = audioContext.currentTime;
+let voiceEnabled = true;
+let initialized = false;
 
-    // Main synth
+function getPreferredVoice() {
+  const voices = window.speechSynthesis.getVoices();
+
+  const preferred = [
+    /david/i,
+    /alex/i,
+    /daniel/i,
+    /google.*english/i,
+    /microsoft.*english/i,
+    /english.*male/i
+  ];
+
+  for (const pattern of preferred) {
+    const match = voices.find(v =>
+      pattern.test(v.name) && v.lang.startsWith("en")
+    );
+    if (match) return match;
+  }
+
+  return voices.find(v => v.lang.startsWith("en")) || null;
+}
+
+function speak(text) {
+  if (!voiceEnabled || !("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const message = new SpeechSynthesisUtterance(text);
+  const voice = getPreferredVoice();
+
+  if (voice) message.voice = voice;
+
+  message.lang = "en-US";
+  message.pitch = 0.55;
+  message.rate = 0.82;
+  message.volume = Number(document.getElementById("volume").value);
+
+  window.speechSynthesis.speak(message);
+}
+
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
+
+  document.getElementById("voiceBtn").textContent =
+    voiceEnabled ? "AI VOICE: ON" : "AI VOICE: OFF";
+
+  if (!voiceEnabled) {
+    window.speechSynthesis.cancel();
+  } else {
+    speak("Voice channel restored.");
+  }
+}
+
+// ---------------------------------------------
+// ORIGINAL SYNTHWAVE BACKGROUND MUSIC
+// ---------------------------------------------
+
+let audioContext = null;
+let musicPlaying = false;
+let masterGain = null;
+let musicNodes = [];
+
+function startMusic() {
+  if (musicPlaying) return;
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  if (!audioContext) {
+    audioContext = new AudioContextClass();
+  }
+
+  audioContext.resume();
+
+  masterGain = audioContext.createGain();
+  masterGain.gain.value =
+    Number(document.getElementById("volume").value) * 0.18;
+  masterGain.connect(audioContext.destination);
+
+  const notes = [110, 164.81, 196, 146.83, 123.47, 164.81];
+  let step = 0;
+
+  function playNote() {
+    if (!musicPlaying) return;
 
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
 
     oscillator.type = "triangle";
-    oscillator.frequency.value = frequency;
+    oscillator.frequency.value = notes[step % notes.length];
 
-    gain.gain.setValueAtTime(0.0001, now);
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.10, now + 0.2
+    gain.gain.setValueAtTime(0, audioContext.currentTime);
+    gain.gain.linearRampToValueAtTime(
+      0.16,
+      audioContext.currentTime + 0.3
     );
-
     gain.gain.exponentialRampToValueAtTime(
-        0.0001, now + duration
+      0.001,
+      audioContext.currentTime + 2.4
     );
 
     oscillator.connect(gain);
     gain.connect(masterGain);
 
-    oscillator.start(now);
-    oscillator.stop(now + duration);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 2.5);
 
-    // Lower harmony
+    musicNodes.push(oscillator);
+    step++;
 
-    const bass = audioContext.createOscillator();
-    const bassGain = audioContext.createGain();
+    setTimeout(playNote, 1100);
+  }
 
-    bass.type = "sine";
-    bass.frequency.value = frequency / 2;
+  musicPlaying = true;
+  playNote();
 
-    bassGain.gain.setValueAtTime(0.0001, now);
-
-    bassGain.gain.exponentialRampToValueAtTime(
-        0.04, now + 0.3
-    );
-
-    bassGain.gain.exponentialRampToValueAtTime(
-        0.0001, now + duration
-    );
-
-    bass.connect(bassGain);
-    bassGain.connect(masterGain);
-
-    bass.start(now);
-    bass.stop(now + duration);
-
-}
-
-function startMusic() {
-
-    initAudio();
-
-    if (musicPlaying) return;
-
-    musicPlaying = true;
-
-    document.getElementById("musicButton")
-        .innerText = "❚❚ PAUSE MUSIC";
-
-    document.getElementById("musicStatus")
-        .innerText = "AUDIO SYSTEM: PLAYING";
-
-    document.getElementById("musicBars")
-        .classList.add("playing");
-
-    musicTimer = setInterval(() => {
-
-        playNote(melody[noteIndex], 1.5);
-
-        noteIndex = (noteIndex + 1) % melody.length;
-
-    }, 550);
-
+  document.getElementById("musicBtn").textContent = "MUSIC: ON";
 }
 
 function stopMusic() {
+  musicPlaying = false;
 
-    musicPlaying = false;
+  if (masterGain && audioContext) {
+    masterGain.gain.setTargetAtTime(
+      0,
+      audioContext.currentTime,
+      0.1
+    );
+  }
 
-    clearInterval(musicTimer);
-
-    document.getElementById("musicButton")
-        .innerText = "▶ PLAY MUSIC";
-
-    document.getElementById("musicStatus")
-        .innerText = "AUDIO SYSTEM: PAUSED";
-
-    document.getElementById("musicBars")
-        .classList.remove("playing");
-
+  document.getElementById("musicBtn").textContent = "MUSIC: OFF";
 }
 
 function toggleMusic() {
-
-    if (musicPlaying) {
-        stopMusic();
-    } else {
-        startMusic();
-    }
-
-}
-
-function changeVolume(value) {
-
-    if (masterGain && audioContext) {
-
-        masterGain.gain.setTargetAtTime(
-            value / 100,
-            audioContext.currentTime,
-            0.1
-        );
-
-    }
-
-}
-
-
-/* ==================================
-   AI VOICE ASSISTANT
-   Browser robotic text-to-speech
-================================== */
-
-let voiceEnabled = true;
-let lastSpokenMessage = "";
-
-function speak(message) {
-
-    lastSpokenMessage = message;
-
-    document.getElementById("aiMessage")
-        .innerText = message;
-
-    if (!voiceEnabled) return;
-
-    if (!("speechSynthesis" in window)) {
-
-        document.getElementById("aiStatus")
-            .innerText = "VOICE SYSTEM: UNSUPPORTED";
-
-        return;
-
-    }
-
-    speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(message);
-
-    const voices = speechSynthesis.getVoices();
-
-    const roboticVoice =
-        voices.find(v =>
-            /Google UK English Male|Microsoft David|Daniel/i.test(v.name)
-        ) ||
-        voices.find(v =>
-            v.lang.startsWith("en")
-        );
-
-    if (roboticVoice) {
-        utterance.voice = roboticVoice;
-    }
-
-    utterance.lang = "en-US";
-    utterance.rate = 0.88;
-    utterance.pitch = 0.72;
-    utterance.volume = 0.85;
-
-    utterance.onstart = () => {
-
-        document.getElementById("aiStatus")
-            .innerText = "VOICE SYSTEM: SPEAKING";
-
-    };
-
-    utterance.onend = () => {
-
-        document.getElementById("aiStatus")
-            .innerText = "VOICE SYSTEM: STANDBY";
-
-    };
-
-    utterance.onerror = () => {
-
-        document.getElementById("aiStatus")
-            .innerText = "VOICE SYSTEM: READY";
-
-    };
-
-    speechSynthesis.speak(utterance);
-
-}
-
-function toggleVoice() {
-
-    voiceEnabled = !voiceEnabled;
-
-    const button = document.getElementById("voiceButton");
-
-    if (!voiceEnabled) {
-
-        speechSynthesis.cancel();
-
-        button.innerText = "VOICE: OFF";
-
-        document.getElementById("aiStatus")
-            .innerText = "VOICE SYSTEM: DISABLED";
-
-    } else {
-
-        button.innerText = "VOICE: ON";
-
-        speak("Voice assistant online. Awaiting instructions.");
-
-    }
-
-}
-
-function repeatMessage() {
-
-    if (lastSpokenMessage) {
-        speak(lastSpokenMessage);
-    }
-
-}
-
-
-/* ==================================
-   ARCHIVE INTRODUCTION
-================================== */
-
-function start() {
-
+  if (musicPlaying) {
+    stopMusic();
+  } else {
     startMusic();
+  }
+}
 
-    document.getElementById("puzzle")
-        .classList.remove("hidden");
+document.getElementById("volume").addEventListener("input", function() {
+  const value = Number(this.value);
 
-    speak(
-        "Welcome back. I have recovered three encrypted data fragments. Please inspect each file to continue."
+  if (masterGain && audioContext) {
+    masterGain.gain.setTargetAtTime(
+      value * 0.18,
+      audioContext.currentTime,
+      0.1
     );
+  }
+});
 
-    document.getElementById("puzzle")
-        .scrollIntoView({behavior:"smooth"});
+// ---------------------------------------------
+// INITIALIZATION
+// ---------------------------------------------
 
+function initialize() {
+  initialized = true;
+
+  document.getElementById("terminal").textContent =
+    "BOOTING ARCHIVE NODE...\n" +
+    "CONNECTING TO NIGHT CITY NETWORK...\n" +
+    "RECOVERED FILES: " + files.length + "\n" +
+    "VOICE MODULE: READY\n" +
+    "ARCHIVE STATUS: INCOMPLETE\n\n" +
+    "NEXUS: Connection established. Welcome back.";
+
+  speak("Connection established. Archive node online.");
+
+  if (!musicPlaying) startMusic();
 }
 
+// ---------------------------------------------
+// PASSWORD CHECK
+// ---------------------------------------------
 
-/* ==================================
-   PUZZLE SYSTEM
-================================== */
+function checkPassword() {
+  const input = document.getElementById("password").value
+    .trim()
+    .toUpperCase();
 
-let recovered = [];
+  const message = document.getElementById("passwordMessage");
 
-function inspect(number) {
+  if (input === "MOON") {
+    message.textContent = "ACCESS GRANTED. FINAL RECORD RESTORED.";
+    message.style.color = "#72ff9a";
 
-    const file = document.getElementById("file" + number);
+    document.getElementById("finalPanel").classList.remove("hidden");
 
-    file.classList.remove("hidden");
+    speak("Access granted. Final archive restored.");
 
-    if (!recovered.includes(number)) {
-
-        recovered.push(number);
-
-    }
-
-    document.getElementById("progress").innerText =
-        "FILES RECOVERED: " + recovered.length + " / 3";
-
-    if (number === 1) {
-
-        speak(
-            "File one recovered. Memory fragment: The moon was the only thing that never asked me to stay."
-        );
-
-    }
-
-    if (number === 2) {
-
-        speak(
-            "File two recovered. Audio transcript: But I would have reached for the stars even if I knew I would fall."
-        );
-
-    }
-
-    if (number === 3) {
-
-        speak(
-            "File three recovered. Encrypted string detected. N P P O. Reverse every letter by one position."
-        );
-
-    }
-
-    if (recovered.length === 3) {
-
-        document.getElementById("passwordPanel")
-            .classList.remove("hidden");
-
-        setTimeout(() => {
-
-            speak(
-                "All files recovered. One final authentication is required to access the personal transmission."
-            );
-
-        }, 1500);
-
-        document.getElementById("passwordPanel")
-            .scrollIntoView({behavior:"smooth"});
-
-    }
-
-}
-
-
-/* ==================================
-   FINAL AUTHENTICATION
-================================== */
-
-function unlock() {
-
-    const answer = document.getElementById("password")
-        .value.trim().toUpperCase();
-
-    const output = document.getElementById("output");
-
-    if (recovered.length !== 3) {
-
-        output.innerText =
-            "ERROR: RECOVER ALL FILES FIRST.";
-
-        return;
-
-    }
-
-    if (answer === "MOON") {
-
-        output.innerText =
-            "ACCESS GRANTED. RECOVERING PERSONAL TRANSMISSION...";
-
-        speak(
-            "Authentication successful. Personal archive unlocked. Playing final transmission."
-        );
-
-        setTimeout(() => {
-
-            document.getElementById("letter")
-                .classList.remove("hidden");
-
-            document.getElementById("letter")
-                .scrollIntoView({behavior:"smooth"});
-
-            setTimeout(() => {
-
-                speak(
-                    "The archive has been recovered. You may read the final transmission."
-                );
-
-            }, 1800);
-
-        }, 1500);
-
-    } else {
-
-        output.innerText =
-            "ACCESS DENIED. INCORRECT PASSWORD.";
-
-        speak(
-            "Access denied. The password is incorrect. Please try again."
-        );
-
-    }
-
-}
-
-
-/* ENTER KEY SUPPORT */
-
-document.getElementById("password")
-    .addEventListener("keydown", function(event) {
-
-        if (event.key === "Enter") {
-            unlock();
-        }
-
+    document.getElementById("finalPanel").scrollIntoView({
+      behavior: "smooth"
     });
+  } else {
+    message.textContent = "ACCESS DENIED. THE KEY DOES NOT MATCH.";
+    message.style.color = "#ff1744";
 
-
-/* INITIAL AI STATUS */
-
-if ("speechSynthesis" in window) {
-    speechSynthesis.getVoices();
+    speak("Access denied.");
+  }
 }
 
-</script>
+// ---------------------------------------------
+// FINAL LETTER
+// ---------------------------------------------
 
+function revealLetter() {
+  const letter = document.getElementById("finalLetter");
+  letter.style.display = "block";
+
+  speak("Final transmission opened.");
+
+  letter.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// ---------------------------------------------
+// CLOCK
+// ---------------------------------------------
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    "LOCAL TIME: " +
+    now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    }) +
+    " // CONNECTION: UNSTABLE";
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// Load available voices when the browser makes them ready.
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+  };
+}
+</script>
 </body>
 </html>
