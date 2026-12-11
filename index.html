@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE LAST TRANSMISSION</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;800&display=swap');
+
+:root {
+    --cyan: #00f0ff;
+    --pink: #ff1744;
+    --dark: #05070d;
+    --muted: #607080;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #101827 0%, #05070d 75%);
+    color: var(--cyan);
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(0,0,0,0.12) 2px,
+        transparent 4px
+    );
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+.container {
+    width: min(850px, 90%);
+    margin: auto;
+    padding: 60px 0;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 6vw, 52px);
+    color: var(--pink);
+    text-shadow: 0 0 10px var(--pink),
+                 0 0 30px rgba(255,23,68,.5);
+    letter-spacing: 5px;
+    animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-2px, 1px); }
+    94% { transform: translate(2px, -1px); }
+    96% { transform: translate(-1px, 0); }
+}
+
+.subtitle {
+    color: #738797;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.panel {
+    border: 1px solid rgba(0,240,255,.35);
+    background: rgba(4,12,22,.88);
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0,240,255,.06);
+}
+
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--pink);
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+
+p {
+    line-height: 1.8;
+    color: #a4b8c5;
+}
+
+.warning {
+    color: var(--pink);
+}
+
+button {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--cyan);
+    background: transparent;
+    border: 1px solid var(--cyan);
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: .2s;
+    margin: 5px 0;
+}
+
+button:hover {
+    background: var(--cyan);
+    color: black;
+    box-shadow: 0 0 18px var(--cyan);
+}
+
+input {
+    width: 100%;
+    background: #02060b;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 15px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    margin: 12px 0;
+}
+
+input:focus {
+    box-shadow: 0 0 15px rgba(0,240,255,.3);
+}
+
+.fragment {
+    border-left: 2px solid var(--pink);
+    padding: 12px 18px;
+    margin: 15px 0;
+    background: rgba(255,23,68,.04);
+    color: #a4b8c5;
+}
+
+.hidden {
+    display: none;
+}
+
+#output {
+    color: var(--pink);
+    min-height: 25px;
+    margin-top: 15px;
+}
+
+#letter {
+    border: 1px solid var(--pink);
+    padding: clamp(18px, 5vw, 40px);
+    margin-top: 30px;
+    background: rgba(15,5,12,.96);
+    box-shadow: 0 0 35px rgba(255,23,68,.15);
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-title {
+    text-align: center;
+    color: var(--pink);
+    font-family: 'Orbitron', sans-serif;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.letter-body p {
+    margin-bottom: 24px;
+    line-height: 2;
+    color: #c2cbd2;
+}
+
+.signature {
+    color: var(--pink) !important;
+    margin-top: 45px;
+}
+
+footer {
+    text-align: center;
+    color: #354653;
+    font-size: 11px;
+    margin-top: 55px;
+    letter-spacing: 2px;
+}
+
+#progress {
+    color: var(--pink);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>LAST TRANSMISSION</h1>
+    <div class="subtitle">
+        NIGHT CITY ARCHIVE // FILE 001
+    </div>
+</header>
+
+<section class="panel">
+    <h2>◈ INCOMING TRANSMISSION</h2>
+
+    <p>
+    Connecting to abandoned server...
+    </p>
+
+    <p class="warning">
+    WARNING: ARCHIVE CORRUPTED.
+    </p>
+
+    <p>
+    Previous owner: UNKNOWN<br>
+    Last activity: 03:17 AM<br>
+    Status: DECEASED / OFFLINE<br>
+    </p>
+
+    <p>
+    Three fragments have been recovered.
+    One message remains encrypted.
+    </p>
+
+    <p>
+    If you're reading this, then perhaps
+    someone finally found what I left behind.
+    </p>
+
+    <button onclick="start()">INITIALIZE ARCHIVE</button>
+</section>
+
+<section class="panel hidden" id="puzzle">
+
+    <h2>◈ RECOVERED DATA FRAGMENTS</h2>
+
+    <p>
+    Three files were found in the directory.
+    Inspect each one. Their contents may seem
+    meaningless at first.
+    </p>
+
+    <div class="fragment">
+        <strong>FILE_001 // MEMORY</strong>
+        <p>
+        "I used to watch the moon whenever
+        the city became too loud."
+        </p>
+        <button onclick="inspect(1)">DECRYPT FILE</button>
+        <p id="file1" class="hidden">
+        The moon was the only thing that never
+        asked me to stay.
+        </p>
+    </div>
+
+    <div class="fragment">
+        <strong>FILE_002 // AUDIO TRANSCRIPT</strong>
+        <p>
+        "She said that some dreams are better
+        left untouched."
+        </p>
+        <button onclick="inspect(2)">DECRYPT FILE</button>
+        <p id="file2" class="hidden">
+        But I would have reached for the stars
+        even if I knew I would fall.
+        </p>
+    </div>
+
+    <div class="fragment">
+        <strong>FILE_003 // ENCRYPTED MESSAGE</strong>
+        <p>
+        "The answer is hiding in plain sight."
+        </p>
+        <button onclick="inspect(3)">DECRYPT FILE</button>
+        <p id="file3" class="hidden">
+        ENCRYPTED STRING: <strong>NPPO</strong><br><br>
+        SYSTEM NOTE:<br>
+        "Every letter has moved one step forward.
+        Reverse the movement."
+        </p>
+    </div>
+
+    <p>
+    <span id="progress">FILES RECOVERED: 0 / 3</span>
+    </p>
+
+</section>
+
+<section class="panel hidden" id="passwordPanel">
+
+    <h2>◈ FINAL AUTHENTICATION</h2>
+
+    <p>
+    The three files have been recovered.
+    One last password is required to access
+    the owner's final message.
+    </p>
+
+    <p>
+    Hint: The encrypted string is NPPO.
+    Move every letter one position backward
+    in the alphabet.
+    </p>
+
+    <input
+        id="password"
+        type="text"
+        placeholder="ENTER DECRYPTED PASSWORD..."
+        autocomplete="off"
+    >
+
+    <button onclick="unlock()">ACCESS ARCHIVE</button>
+
+    <div id="output"></div>
+
+</section>
+
+<section id="letter" class="hidden">
+
+    <div class="letter-title">
+        ◈ ARCHIVE UNLOCKED ◈<br>
+        FINAL PERSONAL TRANSMISSION<br>
+        TO: SOMEONE I COULD NEVER KEEP
+    </div>
+
+    <div class="letter-body">
+
+        <p>
+        I don't know if this message will ever reach you.
+        Maybe it will sit here forever, buried underneath
+        forgotten files and corrupted memories, waiting
+        for someone who will never come looking for it.
+        Maybe that's fitting. After all, so much of what
+        I wanted to tell you was left unsaid.
+        </p>
+
+        <p>
+        I wonder if you ever look at the moon and think
+        about the people who once looked at it with you.
+        I wonder if there are nights when the world gets
+        unusually quiet and, for no particular reason,
+        a memory of me finds its way into your head.
+        Not because you miss me. Not necessarily.
+        Just because something reminds you that I existed.
+        </p>
+
+        <p>
+        I think that's all I ever wanted. To have existed
+        somewhere in your world, even if only for a little
+        while. To have been more than a passing moment.
+        To have left something behind that time couldn't
+        completely erase.
+        </p>
+
+        <p>
+        You know what's cruel about meeting someone you
+        cannot have? It's that nothing about meeting them
+        feels wrong. The conversations are real. The
+        laughter is real. The little moments that seem
+        insignificant to everyone else become the things
+        you remember most.
+        </p>
+
+        <p>
+        And yet, somehow, you are expected to accept that
+        something can be beautiful without ever becoming
+        yours. That you can find a person who makes an
+        ordinary day feel worth remembering, and still
+        have to return to a life where they are not there.
+        </p>
+
+        <p>
+        I used to imagine different versions of our story.
+        In one, we met earlier. In another, we met later.
+        In some impossible version of reality, perhaps
+        the circumstances were kinder. Perhaps there was
+        no distance to cross, no timing to fight, no
+        reason to pretend that wanting something was the
+        same as being able to have it.
+        </p>
+
+        <p>
+        I imagined ordinary things. That's what hurts
+        the most, I think. Not grand adventures or
+        impossible promises. Just ordinary mornings.
+        Conversations that had no reason to end.
+        Someone to tell about the smallest things.
+        A familiar name appearing on a screen after
+        a long day.
+        </p>
+
+        <p>
+        I wanted the boring parts, too.
+        I wanted the days when nothing happened.
+        I wanted to know what your favorite little
+        things would become. I wanted to hear stories
+        that I had already heard a hundred times.
+        I wanted to be there for moments that wouldn't
+        matter to anyone else.
+        </p>
+
+        <p>
+        But wanting has never been enough, has it?
+        </p>
+
+        <p>
+        Sometimes I wonder if I was just another
+        temporary stop in your life. A name you might
+        remember when an old song plays. A conversation
+        buried somewhere in your messages. A person
+        whose absence eventually became so normal
+        that you stopped noticing it.
+        </p>
+
+        <p>
+        I hope not. But I also know that I have no right
+        to ask you to remember me. I cannot demand a place
+        in a life that was never promised to me.
+        </p>
+
+        <p>
+        So I learned to keep things to myself.
+        I learned how to smile when someone mentioned you.
+        I learned how to change the subject when a memory
+        became too familiar. I learned that sometimes
+        silence is the only thing you can offer when
+        your feelings have nowhere else to go.
+        </p>
+
+        <p>
+        If I could send one last message, I wouldn't
+        ask you to choose me. I wouldn't ask you to
+        change your mind, rewrite your life, or feel
+        something you never promised to feel.
+        I think I would simply tell you that knowing
+        you mattered to me.
+        </p>
+
+        <p>
+        Even if it was brief.
+        Even if it was complicated.
+        Even if the ending was always going to be this.
+        </p>
+
+        <p>
+        You made me believe that there were still
+        beautiful things left in this city. In a place
+        where everything seemed temporary, where
+        people disappeared into crowds and dreams
+        were traded for survival, you became a memory
+        I wanted to hold onto.
+        </p>
+
+        <p>
+        And maybe that's why letting go feels so strange.
+        Because how do you say goodbye to something
+        that never really began? How do you mourn a
+        future that only existed in your imagination?
+        How do you miss moments you never actually got
+        to experience?
+        </p>
+
+        <p>
+        I don't have an answer.
+        I don't think there is one.
+        </p>
+
+        <p>
+        But if the universe ever gives us another
+        version of this story, I hope things are
+        different. I hope we find each other without
+        having to lose ourselves in the process.
+        I hope we get the ordinary mornings, the
+        pointless conversations, and all the little
+        things that I once thought were too much
+        to ask for.
+        </p>
+
+        <p>
+        And if there is no other version of this story,
+        then I hope yours is a good one.
+        I hope you get to see the places you always
+        wanted to see. I hope you find reasons to
+        smile on the days when everything feels heavy.
+        I hope the dreams you carry become something
+        real. I hope the world is gentle with you
+        in ways it wasn't before.
+        </p>
+
+        <p>
+        I hope you are happy.
+        Even if I am no longer part of the picture.
+        </p>
+
+        <p>
+        There is something I wish I had said earlier,
+        something I kept postponing because I thought
+        there would always be another chance.
+        </p>
+
+        <p>
+        Thank you.
+        </p>
+
+        <p>
+        Thank you for the moments I replay in my head.
+        Thank you for the conversations that made
+        terrible days feel a little less terrible.
+        Thank you for being someone I could look forward
+        to, even when I knew I shouldn't expect anything.
+        </p>
+
+        <p>
+        I won't pretend that forgetting you is easy.
+        I won't pretend that I never wonder what could
+        have happened. Some memories will probably
+        stay with me longer than they should.
+        But I am learning that not every beautiful
+        thing is meant to stay.
+        </p>
+
+        <p>
+        Maybe some people are like shooting stars.
+        They appear in your sky, illuminate a part
+        of your life you didn't know was dark, and
+        disappear before you can understand what
+        you just witnessed.
+        </p>
+
+        <p>
+        You were never mine to keep.
+        But for a little while, you were someone
+        I was grateful to have known.
+        </p>
+
+        <p>
+        And if this is the last time my words ever
+        find their way to you, then let this be
+        the one thing I leave behind:
+        </p>
+
+        <p>
+        I wish we had more time.
+        I wish the circumstances had been kinder.
+        I wish I could have known what it felt like
+        to stay instead of constantly imagining
+        what it would be like.
+        </p>
+
+        <p>
+        But most of all, I wish you knew how much
+        of my world became brighter simply because
+        you were somewhere in it.
+        </p>
+
+        <p>
+        Take care of yourself.
+        Keep looking at the stars.
+        And please, don't stop dreaming.
+        </p>
+
+        <p>
+        Somewhere in another life, perhaps the
+        timing is finally right.
+        </p>
+
+        <p class="signature">
+        END OF TRANSMISSION.<br><br>
+        — Someone who wished the story had been different.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    NIGHT CITY NETWORK // CONNECTION LOST<br>
+    ALL MEMORIES ARE TEMPORARY. SOME FEEL OTHERWISE.
+</footer>
+
+</div>
+
+<script>
+
+let recovered = [];
+
+function start() {
+    document.getElementById("puzzle")
+        .classList.remove("hidden");
+
+    document.getElementById("puzzle")
+        .scrollIntoView({behavior:"smooth"});
+}
+
+function inspect(number) {
+
+    let file = document.getElementById("file" + number);
+
+    file.classList.remove("hidden");
+
+    if (!recovered.includes(number)) {
+        recovered.push(number);
+    }
+
+    document.getElementById("progress").innerText =
+        "FILES RECOVERED: " + recovered.length + " / 3";
+
+    if (recovered.length === 3) {
+        document.getElementById("passwordPanel")
+            .classList.remove("hidden");
+
+        document.getElementById("passwordPanel")
+            .scrollIntoView({behavior:"smooth"});
+    }
+}
+
+function unlock() {
+
+    let answer = document.getElementById("password")
+        .value.trim().toUpperCase();
+
+    let output = document.getElementById("output");
+
+    if (recovered.length !== 3) {
+        output.innerText = "ERROR: RECOVER ALL FILES FIRST.";
+        return;
+    }
+
+    if (answer === "MOON") {
+
+        output.innerText = "IDENTITY VERIFIED. ARCHIVE OPENING...";
+
+        setTimeout(() => {
+
+            document.getElementById("letter")
+                .classList.remove("hidden");
+
+            document.getElementById("letter")
+                .scrollIntoView({behavior:"smooth"});
+
+        }, 1200);
+
+    } else {
+
+        output.innerText =
+            "ACCESS DENIED. INCORRECT PASSWORD.";
+
+    }
+}
+
+document.getElementById("password")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            unlock();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
