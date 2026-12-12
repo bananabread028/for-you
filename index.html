@@ -385,6 +385,9 @@ button {
   border-bottom: 1px solid rgba(0,247,255,.2);
   margin-bottom: 25px;
 }
+
+.file-text {
+  color: #a4c2cb;
   font-size: 13px;
   line-height: 2;
   white-space: pre-wrap;
@@ -394,8 +397,7 @@ button {
 .warning-text {
   color: var(--red);
 }
-
-.terminal {
+  .terminal {
   border-top: 1px solid var(--border);
   background: rgba(0,0,0,.35);
   padding: 10px 15px;
@@ -775,7 +777,7 @@ button {
   .workspace {
     padding: 7px;
   }
-  }
+}
 
 /* === NEXUS CYBERPUNK FX ADD-ON (original layout preserved) === */
 :root { --fx-glow: 0 0 8px rgba(0,247,255,.55), 0 0 22px rgba(0,247,255,.18); }
@@ -795,7 +797,7 @@ button:focus-visible, input:focus-visible { outline: 1px solid var(--pink); outl
 .main-panel::before, .sidebar::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
   background: linear-gradient(115deg, transparent 0 48%, rgba(0,247,255,.035) 50%, transparent 52%);
-  background-size: 220% 220%; animation: panelSweep 12s linear infinite;
+    background-size: 220% 220%; animation: panelSweep 12s linear infinite;
 }
 .file-item.selected { box-shadow: inset 3px 0 var(--cyan), var(--fx-glow); }
 
@@ -971,202 +973,6 @@ body.fx-glitch { animation: fxGlitch .22s steps(2) 1; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   #fxOverlay { backdrop-filter: none; }
 }
-.file-text {
-  color: #a4c2cb;
-    currentFile = index;
-
-  document.querySelectorAll(".file-item").forEach(item => {
-    item.classList.remove("selected");
-  });
-
-  if (button) button.classList.add("selected");
-
-  const file = files[index];
-
-  document.getElementById("welcomeScreen").style.display = "none";
-
-  const fileView = document.getElementById("fileView");
-  fileView.style.display = "block";
-
-  document.getElementById("fileName").textContent = file.name;
-  document.getElementById("fileMeta").textContent =
-    "TYPE: " + file.type +
-    "     //     SIZE: " + file.size +
-    "     //     STATUS: " + file.status;
-
-  document.getElementById("fileText").textContent = file.content;
-
-  document.getElementById("decryptPanel").classList.add("hidden");
-  document.getElementById("finalLetter").classList.remove("show");
-  document.getElementById("finalLetter").style.display = "none";
-
-  document.getElementById("passwordMessage").textContent = "";
-  document.getElementById("passwordInput").value = "";
-
-  if (index === 7) {
-    document.getElementById("decryptPanel").classList.remove("hidden");
-  }
-
-  log("Opened " + file.name);
-
-  speak("Opening file. " + file.name.replaceAll("_", " ").replaceAll(".", " "));
-}
-
-function checkPassword() {
-  const input = document.getElementById("passwordInput");
-  const message = document.getElementById("passwordMessage");
-  const password = input.value.trim().toUpperCase();
-
-  if (password === "MOON") {
-    decrypted = true;
-
-    message.style.color = "var(--green)";
-    message.textContent = "DECRYPTION SUCCESSFUL. TRANSMISSION RECOVERED.";
-
-    log("Encryption key accepted.", "success");
-    log("Final transmission recovered.", "success");
-
-    speak("Decryption successful. Final transmission recovered.");
-
-    const actions = document.getElementById("decryptPanel");
-
-    let openButton = document.getElementById("openLetterButton");
-
-    if (!openButton) {
-      openButton = document.createElement("button");
-      openButton.id = "openLetterButton";
-      openButton.className = "open-letter-button";
-      openButton.type = "button";
-      openButton.textContent = "OPEN FINAL TRANSMISSION";
-      openButton.addEventListener("click", revealLetter);
-      actions.appendChild(openButton);
-    }
-
-  } else {
-    message.style.color = "var(--red)";
-    message.textContent = "INVALID KEY. ACCESS DENIED.";
-
-    log("Incorrect decryption key.", "warning");
-    speak("Access denied. Invalid recovery key.");
-  }
-}
-
-function revealLetter() {
-  if (!decrypted) {
-    log("Transmission remains encrypted.", "warning");
-    return;
-  }
-
-  const welcome = document.getElementById("welcomeScreen");
-  const fileView = document.getElementById("fileView");
-  const letter = document.getElementById("finalLetter");
-  const letterBody = document.getElementById("letterBody");
-
-  welcome.style.display = "none";
-  fileView.style.display = "block";
-
-  letterBody.textContent = finalLetter;
-
-  letter.style.display = "block";
-  letter.classList.add("show");
-
-  log("Final transmission opened.", "success");
-
-  speak("Final transmission opened.");
-
-  setTimeout(() => {
-    letter.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }, 100);
-}
-
-function startMusic() {
-  if (musicPlaying) return;
-
-  try {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextClass) {
-      log("WEB AUDIO NOT SUPPORTED", "warning");
-      return;
-    }
-
-    if (!audioContext) {
-      audioContext = new AudioContextClass();
-      masterGain = audioContext.createGain();
-      masterGain.gain.value =
-        Number(document.getElementById("volume").value);
-
-      masterGain.connect(audioContext.destination);
-    }
-
-    const resumePromise = audioContext.resume();
-
-    if (resumePromise && typeof resumePromise.then === "function") {
-      resumePromise.catch(() => {
-        log("AUDIO PLAYBACK BLOCKED BY BROWSER", "warning");
-      });
-    }
-
-    musicPlaying = true;
-    document.getElementById("musicButton").textContent = "MUSIC: ON";
-
-    playMusicNote();
-
-    musicTimer = setInterval(playMusicNote, 650);
-
-    log("Ambient audio sequence initialized.", "success");
-
-  } catch (error) {
-    log("AUDIO INITIALIZATION FAILED", "warning");
-  }
-}
-
-function playMusicNote() {
-  if (!audioContext || !masterGain || !musicPlaying) return;
-
-  const frequency = musicNotes[noteIndex % musicNotes.length];
-  noteIndex++;
-
-  const now = audioContext.currentTime;
-
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-
-  oscillator.type = "triangle";
-  oscillator.frequency.setValueAtTime(frequency, now);
-
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.07, now + 0.08);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-
-  oscillator.connect(gain);
-  gain.connect(masterGain);
-
-  oscillator.start(now);
-  oscillator.stop(now + 1.85);
-
-  const bass = audioContext.createOscillator();
-  const bassGain = audioContext.createGain();
-
-  bass.type = "sine";
-  bass.frequency.setValueAtTime(frequency / 2, now);
-
-  bassGain.gain.setValueAtTime(0.0001, now);
-  bassGain.gain.exponentialRampToValueAtTime(0.025, now + 0.1);
-  bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-
-  bass.connect(bassGain);
-  bassGain.connect(masterGain);
-
-  bass.start(now);
-  bass.stop(now + 1.85);
-}
-    #fxOverlay { backdrop-filter: none; }
-}
 
 
 
@@ -1291,7 +1097,7 @@ function playMusicNote() {
   font-size: 8px;
   letter-spacing: 2px;
   text-align: center;
-  white-space: normal;
+    white-space: normal;
   animation: hudBlink 4s steps(1,end) infinite;
 }
 .welcome-symbol {
@@ -1430,6 +1236,81 @@ function playMusicNote() {
   .file-item[data-locked="true"] .file-status { animation: none !important; }
 }
 
+
+/* FILE TEXT SPACING + COLORED ARCHIVE LABELS */
+.file-text {
+  line-height: 2.15;
+  padding: 10px 2px 18px;
+}
+.file-text .file-line {
+  display: block;
+  min-height: 1.55em;
+  margin: 2px 0;
+}
+.file-text .file-gap {
+  display: block;
+  height: 13px;
+}
+.file-text .file-label {
+  display: inline-block;
+  margin: 4px 0 7px;
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: .92em;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+  text-shadow: 0 0 9px rgba(0,247,255,.42);
+}
+.file-text .file-label.pink {
+  color: var(--pink);
+  text-shadow: 0 0 9px rgba(255,43,214,.4);
+}
+.file-text .file-label.green {
+  color: var(--green);
+  text-shadow: 0 0 9px rgba(170,255,0,.35);
+}
+.file-text .file-label.warning {
+  color: #ffbd59;
+  text-shadow: 0 0 9px rgba(255,189,89,.35);
+}
+.file-meta .meta-label {
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.file-meta .meta-value {
+  color: #d5f4fa;
+  margin-right: 13px;
+}
+.file-meta .meta-status {
+  color: var(--green);
+  text-shadow: 0 0 8px rgba(170,255,0,.3);
+}
+.file-meta .meta-status.unstable,
+.file-meta .meta-status.locked {
+  color: var(--pink);
+  text-shadow: 0 0 8px rgba(255,43,214,.35);
+}
+.letter-signature {
+  width: fit-content;
+  margin: 28px 0 18px auto;
+  padding: 3px 14px 7px;
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(34px, 7vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px var(--cyan), 0 0 22px rgba(0,247,255,.55);
+  border-bottom: 1px solid rgba(0,247,255,.5);
+}
+@media (max-width: 700px) {
+  .file-text { line-height: 2.05; padding-left: 1px; padding-right: 1px; }
+  .file-text .file-gap { height: 11px; }
+  .file-meta .meta-value { margin-right: 8px; }
+}
+
 </style>
 </head>
 
@@ -1516,6 +1397,7 @@ function playMusicNote() {
           <div class="welcome-title">ARCHIVE CONNECTED</div>
           <div class="welcome-text">
             Welcome back, user.<br>
+                        Welcome back, user.<br>
             Eight fragments have been recovered from the damaged archive.<br>
             Select a file to begin examining its contents.
           </div>
@@ -1550,12 +1432,15 @@ function playMusicNote() {
 
             <div id="passwordMessage"></div>
           </div>
-                    <div id="finalLetter">
+
+          <div id="finalLetter">
             <div class="letter-heading">
               // FINAL TRANSMISSION
             </div>
 
             <div class="letter-body" id="letterBody"></div>
+
+            <div class="letter-signature" aria-label="Signature">S</div>
 
             <div class="letter-end">
               END OF TRANSMISSION.
@@ -1812,8 +1697,7 @@ function log(message, type = "") {
     output.removeChild(output.firstChild);
   }
 }
-
-/* MOBILE-FRIENDLY AI VOICE */
+  /* MOBILE-FRIENDLY AI VOICE */
 function speak(message) {
   if (!voiceEnabled) return;
 
@@ -1934,8 +1818,39 @@ function loadFiles() {
   });
 }
 
+function escapeFileHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function formatFileContent(content) {
+  return content.split("\\n").map(line => {
+    if (!line.trim()) return '<span class="file-gap" aria-hidden="true"></span>';
+
+    const safeLine = escapeFileHTML(line);
+    const isLabel =
+      /^[A-Z][A-Z0-9 _:/()[\\].-]{2,}$/.test(line.trim()) ||
+      /^(ROOM STATUS|LAST ACTIVE RECORD|AUDIO ANALYSIS|NEXUS ANALYSIS|DRAFT STATUS|NEXUS SECURITY NOTICE|WARNING):?/i.test(line.trim());
+
+    if (!isLabel) return '<span class="file-line">' + safeLine + '</span>';
+
+    let tone = "cyan";
+    if (/WARNING|CORRUPTED|UNSTABLE|LOCKED|ENCRYPTED/i.test(line)) tone = "warning";
+    else if (/STATUS|RECOVERED|ACTIVE|END OF/i.test(line)) tone = "green";
+    else if (/TRANSMISSION|SECURITY|DRAFT/i.test(line)) tone = "pink";
+
+    return '<span class="file-line"><span class="file-label ' + tone + '">' +
+      safeLine + '</span></span>';
+  }).join("");
+}
+
 function openFile(index, button) {
-    currentFile = index;
+  currentFile = index;
 
   document.querySelectorAll(".file-item").forEach(item => {
     item.classList.remove("selected");
@@ -1951,12 +1866,13 @@ function openFile(index, button) {
   fileView.style.display = "block";
 
   document.getElementById("fileName").textContent = file.name;
-  document.getElementById("fileMeta").textContent =
-    "TYPE: " + file.type +
-    "     //     SIZE: " + file.size +
-    "     //     STATUS: " + file.status;
+  const statusClass = file.status.toLowerCase().replace(/[^a-z]+/g, "-");
+  document.getElementById("fileMeta").innerHTML =
+    '<span class="meta-label">TYPE:</span> <span class="meta-value">' + escapeFileHTML(file.type) + '</span>' +
+    '<span class="meta-label">SIZE:</span> <span class="meta-value">' + escapeFileHTML(file.size) + '</span>' +
+    '<span class="meta-label">STATUS:</span> <span class="meta-value meta-status ' + statusClass + '">' + escapeFileHTML(file.status) + '</span>';
 
-  document.getElementById("fileText").textContent = file.content;
+  document.getElementById("fileText").innerHTML = formatFileContent(file.content);
 
   document.getElementById("decryptPanel").classList.add("hidden");
   document.getElementById("finalLetter").classList.remove("show");
@@ -2186,8 +2102,7 @@ if ("speechSynthesis" in window) {
     speechEngine.getVoices();
   });
 }
-
-/* === NEXUS CYBERPUNK FX ADD-ON ===
+  /* === NEXUS CYBERPUNK FX ADD-ON ===
    Additive layer: original archive data and feature functions remain intact.
 */
 (function initNexusFX() {
@@ -2257,23 +2172,16 @@ if ("speechSynthesis" in window) {
     if (old) old.remove();
     const overlay = document.createElement("div");
     overlay.id = "fxOverlay";
-    overlay.setAttribute("role", "status");
-    overlay.setAttribute("aria-live", "polite");
     overlay.innerHTML = `
       <div class="fx-box">
-        <div class="fx-kicker">NEXUS // UNAUTHORIZED CHANNEL OVERRIDE</div>
-        <div class="fx-title"></div>
-        <div class="fx-detail"></div>
-        <div class="fx-console">
-          <div class="fx-console-head"><span>ROOT TERMINAL // LIVE OUTPUT</span><span>CONNECTION: UNSTABLE</span></div>
-          <div class="fx-console-lines"></div>
-        </div>
+        <div class="fx-kicker">NEXUS SYSTEM // SECURE PROCESS</div>
+        <div class="fx-title">${title}</div>
+        <div class="fx-detail">${detail}</div>
         <div class="fx-track"><div class="fx-progress"></div></div>
         <div class="fx-percent">0%</div>
-        <div class="fx-corners"><span>TRACE: MASKED</span><span>ARCHIVE ZERO</span><span>2077 // NX-08</span></div>
-      </div>`;
-    overlay.querySelector(".fx-title").textContent = title;
-    overlay.querySelector(".fx-detail").textContent = detail;
+        <div class="fx-corners"><span>ARCHIVE ZERO</span><span>MEMORY RECOVERY</span></div>
+      </div>
+    `;
     document.body.appendChild(overlay);
     return overlay;
   }
@@ -2283,13 +2191,22 @@ if ("speechSynthesis" in window) {
     const bar = overlay.querySelector(".fx-progress");
     const percent = overlay.querySelector(".fx-percent");
     const detailNode = overlay.querySelector(".fx-detail");
-    const consoleNode = overlay.querySelector(".fx-console-lines");
+    const consoleNode = document.createElement("div");
+    consoleNode.className = "fx-console";
+    consoleNode.innerHTML = `
+      <div class="fx-console-head">
+        <span>ROOT ACCESS // LIVE TERMINAL</span>
+        <span>STREAM: ACTIVE</span>
+      </div>
+      <div class="fx-console-lines"></div>
+    `;
+    overlay.querySelector(".fx-track").before(consoleNode);
+    const consoleLines = consoleNode.querySelector(".fx-console-lines");
     const started = performance.now();
     const messages = [
-      "[BOOT] Negotiating encrypted uplink...",
-      "[AUTH] Spoofing local access credentials...",
-      "[TRACE] Routing signal through ghost nodes...",
-      "[WARN] Firewall response detected. Rewriting handshake...",
+      "[INIT] Establishing encrypted connection...",
+      "[SYS] Injecting handshake packet...",
+      "[SEC] Bypassing corrupted access layer...",
       "[MEM] Scanning damaged memory sectors...",
       "[SYS] Rebuilding index table: 08 fragments found...",
       "[WARN] Signal desynchronization. Retrying packet stream...",
@@ -2311,9 +2228,9 @@ if ("speechSynthesis" in window) {
       const line = document.createElement("span");
       line.className = "fx-console-line";
       line.textContent = text;
-      consoleNode.appendChild(line);
-      while (consoleNode.children.length > 5) {
-        consoleNode.removeChild(consoleNode.firstChild);
+      consoleLines.appendChild(line);
+      while (consoleLines.children.length > 5) {
+        consoleLines.removeChild(consoleLines.firstChild);
       }
     }
 
