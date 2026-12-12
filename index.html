@@ -530,8 +530,9 @@ button { cursor: pointer; }
   font-size: 12px;
   text-shadow: 0 0 10px var(--cyan);
 }
-
-@keyframes blink { 50% { opacity: .3; } }
+  @keyframes blink {
+  50% { opacity: .3; }
+}
 
 @keyframes pulse {
   50% { opacity: .55; transform: scale(1.04); }
@@ -602,7 +603,9 @@ button { cursor: pointer; }
     padding: 10px;
   }
 
-  .brand { font-size: 11px; }
+  .brand {
+    font-size: 11px;
+  }
 
   .top-controls {
     width: 100%;
@@ -617,7 +620,9 @@ button { cursor: pointer; }
     font-size: 10px;
   }
 
-  #volume { width: min(90px, 22vw); }
+  #volume {
+    width: min(90px, 22vw);
+  }
 
   .workspace {
     min-height: 0;
@@ -684,12 +689,15 @@ button { cursor: pointer; }
     overflow-wrap: anywhere;
   }
 
-  .file-text, .letter-body {
+  .file-text,
+  .letter-body {
     font-size: 12px;
     line-height: 1.9;
   }
 
-  .decrypt-panel { padding: 14px; }
+  .decrypt-panel {
+    padding: 14px;
+  }
 
   #passwordInput {
     width: 100%;
@@ -708,7 +716,9 @@ button { cursor: pointer; }
     line-height: 1.5;
   }
 
-  .terminal { min-height: 135px; }
+  .terminal {
+    min-height: 135px;
+  }
 
   .statusbar {
     min-height: 32px;
@@ -725,195 +735,215 @@ button { cursor: pointer; }
     max-height: 210px;
   }
 
-  .top-controls { gap: 5px; }
+  .top-controls {
+    gap: 5px;
+  }
 
   .control-button {
     padding: 7px;
     font-size: 9px;
   }
 
-  .workspace { padding: 7px; }
+  .workspace {
+    padding: 7px;
+  }
 }
 
 /* === NEXUS CYBERPUNK FX ADD-ON (original layout preserved) === */
-:root {
-  --fx-glow: 0 0 8px rgba(0,247,255,.55), 0 0 22px rgba(0,247,255,.18);
-}
-
+:root { --fx-glow: 0 0 8px rgba(0,247,255,.55), 0 0 22px rgba(0,247,255,.18); }
 button, input { -webkit-tap-highlight-color: transparent; }
-
-button:focus-visible, input:focus-visible {
-  outline: 1px solid var(--pink);
-  outline-offset: 3px;
-}
-
+button:focus-visible, input:focus-visible { outline: 1px solid var(--pink); outline-offset: 3px; }
 .file-item, .control-button, .neon-button, .decrypt-button, .open-letter-button {
-  position: relative;
-  overflow: hidden;
+  position: relative; overflow: hidden;
 }
-
 .file-item::after, .control-button::after, .neon-button::after,
 .decrypt-button::after, .open-letter-button::after {
-  content: "";
-  position: absolute;
-  top: -120%;
-  left: -35%;
-  width: 25%;
-  height: 340%;
-  transform: rotate(25deg);
-  background: rgba(255,255,255,.13);
-  transition: left .45s ease;
-  pointer-events: none;
+  content: ""; position: absolute; top: -120%; left: -35%; width: 25%; height: 340%;
+  transform: rotate(25deg); background: rgba(255,255,255,.13);
+  transition: left .45s ease; pointer-events: none;
 }
-
 .file-item:hover::after, .control-button:hover::after, .neon-button:hover::after,
-.decrypt-button:hover::after, .open-letter-button:hover::after {
-  left: 130%;
-}
-
+.decrypt-button:hover::after, .open-letter-button:hover::after { left: 130%; }
 .main-panel::before, .sidebar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
   background: linear-gradient(115deg, transparent 0 48%, rgba(0,247,255,.035) 50%, transparent 52%);
-  background-size: 220% 220%;
-  animation: panelSweep 12s linear infinite;
+  background-size: 220% 220%; animation: panelSweep 12s linear infinite;
 }
-
 .file-item.selected { box-shadow: inset 3px 0 var(--cyan), var(--fx-glow); }
 
-.file-content.show, #finalLetter.show {
-  text-shadow: 0 0 12px rgba(0,247,255,.06);
-}
-
-#terminalOutput .terminal-line:last-child::after {
-  content: "▌";
-  color: var(--cyan);
-  margin-left: 4px;
-  animation: blink .8s steps(2) infinite;
-}
-
-#fxOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  display: flex;
+/* Redesigned archive file cards: same files and behavior, clearer touch targets */
+.file-list { gap: 7px; }
+.file-item {
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr) auto;
   align-items: center;
-  justify-content: center;
-  padding: 22px;
-  background: rgba(2,5,10,.94);
-  backdrop-filter: blur(8px);
-  opacity: 1;
-  transition: opacity .35s ease;
-  pointer-events: all;
+  gap: 10px;
+  min-height: 62px;
+  padding: 10px 11px;
+  margin: 0 0 7px;
+  border: 1px solid rgba(0,247,255,.17);
+  border-left: 2px solid rgba(0,247,255,.35);
+  border-radius: 3px;
+  background: linear-gradient(105deg, rgba(0,247,255,.055), rgba(255,43,214,.018));
+  box-shadow: inset 0 0 16px rgba(0,247,255,.018);
+  text-align: left;
 }
-
+.file-item::before {
+  content: attr(data-sector);
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  color: rgba(125,168,180,.42);
+  font-size: 7px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.file-item .file-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255,43,214,.35);
+  background: rgba(255,43,214,.07);
+  color: var(--pink);
+  font-size: 15px;
+  text-shadow: 0 0 9px var(--pink);
+}
+.file-item span:nth-child(2) {
+  min-width: 0;
+  padding-top: 5px;
+  color: #a4c2cb;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.file-item .file-status {
+  align-self: center;
+  margin: 5px 0 0;
+  padding: 4px 5px;
+  border: 1px solid rgba(170,255,0,.25);
+  background: rgba(170,255,0,.06);
+  color: var(--green);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.file-item[data-locked="true"] { border-left-color: var(--pink); }
+.file-item[data-locked="true"] .file-status {
+  color: var(--pink);
+  border-color: rgba(255,43,214,.35);
+  background: rgba(255,43,214,.08);
+}
+.file-item:hover, .file-item.selected {
+  border-color: rgba(0,247,255,.65);
+  border-left-color: var(--cyan);
+  background: linear-gradient(105deg, rgba(0,247,255,.13), rgba(255,43,214,.045));
+}
+.file-item.selected .file-icon { border-color: var(--cyan); color: var(--cyan); }
+@media (max-width: 700px) {
+  .file-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 7px;
+    max-height: 300px;
+    padding: 10px;
+  }
+  .file-item { min-width: 0; min-height: 68px; padding: 10px 7px; gap: 7px; }
+  .file-item span:nth-child(2) { font-size: 9px; }
+  .file-item .file-status { font-size: 7px; padding: 3px 4px; }
+}
+@media (max-width: 390px) {
+  .file-list { grid-template-columns: 1fr; max-height: 265px; }
+  .file-item { min-height: 58px; grid-template-columns: 34px minmax(0,1fr) auto; }
+}
+.statusbar #localClock { color: var(--cyan); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .statusbar { justify-content: space-between; }
+  .statusbar #localClock { width: 100%; order: 5; }
+}
+.file-content.show, #finalLetter.show { text-shadow: 0 0 12px rgba(0,247,255,.06); }
+#terminalOutput .terminal-line:last-child::after {
+  content: "▌"; color: var(--cyan); margin-left: 4px; animation: blink .8s steps(2) infinite;
+}
+#fxOverlay {
+  position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center;
+  padding: 22px; background: rgba(2,5,10,.94); backdrop-filter: blur(8px);
+  opacity: 1; transition: opacity .35s ease; pointer-events: all;
+}
 #fxOverlay.fx-out { opacity: 0; }
+  #fxOverlay.fx-out { opacity: 0; }
 
+/* Glitchier loading sequence */
+#fxOverlay::before, #fxOverlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#fxOverlay::before {
+  opacity: .28;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,247,255,.12) 4px, transparent 5px);
+  animation: loadingScan 5s linear infinite;
+}
+#fxOverlay::after {
+  opacity: .12;
+  background: linear-gradient(90deg, transparent 0 42%, rgba(255,43,214,.65) 50%, transparent 58%);
+  animation: loadingSweep 1.8s steps(5,end) infinite;
+}
+#fxOverlay .fx-box { position: relative; z-index: 1; animation: loadingJitter 2.6s steps(1,end) infinite; }
+#fxOverlay.fx-glitch-hit .fx-box { transform: translateX(3px); filter: hue-rotate(65deg) contrast(1.4); text-shadow: 2px 0 var(--pink), -2px 0 var(--cyan); }
+#fxOverlay .fx-title { animation: loadingTextFlicker 1.7s steps(1,end) infinite; }
+#fxOverlay .fx-track { position: relative; }
+#fxOverlay .fx-progress { position: relative; }
+#fxOverlay .fx-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, white, transparent);
+  opacity: .75;
+  animation: progressGlint .65s linear infinite;
+}
+@keyframes loadingScan { from { transform: translateY(-12px); } to { transform: translateY(12px); } }
+@keyframes loadingSweep { 0%, 75%, 100% { transform: translateX(-100%); } 80% { transform: translateX(2%); } 86% { transform: translateX(-3%); } 92% { transform: translateX(100%); } }
+@keyframes loadingJitter {
+  0%, 89%, 100% { transform: translate(0); filter: none; }
+  90% { transform: translate(2px,-1px); filter: hue-rotate(35deg); }
+  92% { transform: translate(-2px,1px); filter: contrast(1.3); }
+  94% { transform: translate(1px,0); }
+}
+@keyframes loadingTextFlicker { 0%, 46%, 49%, 100% { opacity: 1; } 47% { opacity: .35; } 48% { opacity: .8; } }
+@keyframes progressGlint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 .fx-box {
-  width: min(520px, 100%);
-  border: 1px solid rgba(0,247,255,.55);
-  padding: 22px;
+  width: min(520px, 100%); border: 1px solid rgba(0,247,255,.55); padding: 22px;
   background: linear-gradient(145deg, rgba(5,17,27,.98), rgba(10,5,20,.98));
   box-shadow: 0 0 35px rgba(0,247,255,.12), inset 0 0 25px rgba(0,247,255,.035);
   font-family: 'Share Tech Mono', monospace;
 }
-
-.fx-kicker {
-  color: var(--pink);
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-bottom: 12px;
-}
-
-.fx-title {
-  color: var(--cyan);
-  font: 700 clamp(19px,5vw,28px) 'Orbitron',sans-serif;
-  letter-spacing: 2px;
-  text-shadow: var(--fx-glow);
-}
-
-.fx-detail {
-  color: #7895a2;
-  font-size: 11px;
-  line-height: 1.9;
-  margin: 14px 0;
-  min-height: 42px;
-}
-
-.fx-track {
-  height: 5px;
-  background: rgba(0,247,255,.12);
-  overflow: hidden;
-  border: 1px solid rgba(0,247,255,.25);
-}
-
-.fx-progress {
-  height: 100%;
-  width: 0;
-  background: var(--cyan);
-  box-shadow: 0 0 14px var(--cyan);
-  transition: width .12s linear;
-}
-
-.fx-percent {
-  color: var(--green);
-  text-align: right;
-  font-size: 10px;
-  margin-top: 8px;
-}
-
-.fx-corners {
-  display: flex;
-  justify-content: space-between;
-  color: rgba(0,247,255,.4);
-  font-size: 9px;
-  margin-top: 16px;
-  letter-spacing: 2px;
-}
-
+.fx-kicker { color: var(--pink); font-size: 10px; letter-spacing: 3px; margin-bottom: 12px; }
+.fx-title { color: var(--cyan); font: 700 clamp(19px,5vw,28px) 'Orbitron',sans-serif; letter-spacing: 2px; text-shadow: var(--fx-glow); }
+.fx-detail { color: #7895a2; font-size: 11px; line-height: 1.9; margin: 14px 0; min-height: 42px; }
+.fx-track { height: 5px; background: rgba(0,247,255,.12); overflow: hidden; border: 1px solid rgba(0,247,255,.25); }
+.fx-progress { height: 100%; width: 0; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); transition: width .12s linear; }
+.fx-percent { color: var(--green); text-align: right; font-size: 10px; margin-top: 8px; }
+.fx-corners { display:flex; justify-content:space-between; color:rgba(0,247,255,.4); font-size:9px; margin-top:16px; letter-spacing:2px; }
 #screenFlash {
-  position: fixed;
-  inset: 0;
-  z-index: 140;
-  pointer-events: none;
-  opacity: 0;
+  position: fixed; inset: 0; z-index: 140; pointer-events: none; opacity: 0;
   background: rgba(0,247,255,.12);
 }
-
 #screenFlash.flash { animation: screenFlash .28s ease-out; }
-
 body.fx-glitch { animation: fxGlitch .22s steps(2) 1; }
-
-@keyframes panelSweep {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
-}
-
-@keyframes screenFlash {
-  0% { opacity: 0; }
-  20% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
+@keyframes panelSweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes screenFlash { 0% {opacity:0} 20% {opacity:1} 100% {opacity:0} }
 @keyframes fxGlitch {
-  0% { transform: translateX(0); filter: none; }
-  25% { transform: translateX(2px); filter: hue-rotate(35deg); }
-  50% { transform: translateX(-2px); filter: contrast(1.12); }
-  100% { transform: translateX(0); filter: none; }
+  0% { transform: translateX(0); filter:none; }
+  25% { transform: translateX(2px); filter:hue-rotate(35deg); }
+  50% { transform: translateX(-2px); filter:contrast(1.12); }
+  100% { transform: translateX(0); filter:none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   #fxOverlay { backdrop-filter: none; }
 }
+
 </style>
 </head>
 
@@ -1065,6 +1095,7 @@ body.fx-glitch { animation: fxGlitch .22s steps(2) 1; }
   <footer class="statusbar">
     <span>ARCHIVE ZERO // NEXUS INTERFACE</span>
     <span>ENCRYPTION: ACTIVE</span>
+    <span id="localClock" aria-live="off">LOCAL TIME: --:--:--</span>
     <span>2077.11.██</span>
   </footer>
 
@@ -1225,8 +1256,7 @@ Decrypt the final transmission.
 [ENCRYPTED DATA DETECTED]`
   }
 ];
-
-const finalLetter = `I don't really know where to begin.
+  const finalLetter = `I don't really know where to begin.
 
 Maybe that's because there are too many things I never found the right words for. Things I wanted to say but kept to myself, moments I wanted to hold on to a little longer, and thoughts that stayed in my head long after the conversations ended.
 
@@ -1611,8 +1641,7 @@ function playMusicNote() {
   bass.start(now);
   bass.stop(now + 1.85);
 }
-
-function stopMusic() {
+  function stopMusic() {
   musicPlaying = false;
 
   if (musicTimer) {
@@ -1688,7 +1717,6 @@ if ("speechSynthesis" in window) {
     if (fxMuted) return null;
     const AudioClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioClass) return null;
-
     try {
       if (!fxAudio) {
         fxAudio = new AudioClass();
@@ -1696,41 +1724,26 @@ if ("speechSynthesis" in window) {
         fxGain.gain.value = 0.16;
         fxGain.connect(fxAudio.destination);
       }
-
       if (fxAudio.state === "suspended") fxAudio.resume();
       return fxAudio;
-
-    } catch (_) {
-      return null;
-    }
+    } catch (_) { return null; }
   }
 
   function tone(freq, duration, type, volume, endFreq) {
     const ctx = audioReady();
     if (!ctx || !fxGain) return;
-
     try {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       const now = ctx.currentTime;
-
       osc.type = type || "sine";
       osc.frequency.setValueAtTime(freq, now);
-
-      if (endFreq) {
-        osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-      }
-
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.exponentialRampToValueAtTime(volume || 0.08, now + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      osc.connect(gain);
-      gain.connect(fxGain);
-
-      osc.start(now);
-      osc.stop(now + duration + 0.03);
-
+      osc.connect(gain); gain.connect(fxGain);
+      osc.start(now); osc.stop(now + duration + 0.03);
     } catch (_) {}
   }
 
@@ -1738,14 +1751,11 @@ if ("speechSynthesis" in window) {
     if (kind === "open") {
       tone(620, .11, "square", .035, 880);
       setTimeout(() => tone(980, .08, "sine", .025, 720), 65);
-
     } else if (kind === "confirm") {
       tone(520, .13, "sine", .045, 780);
       setTimeout(() => tone(880, .2, "sine", .035, 1120), 110);
-
     } else if (kind === "error") {
       tone(190, .22, "sawtooth", .035, 95);
-
     } else {
       tone(430, .045, "square", .018, 360);
     }
@@ -1754,10 +1764,8 @@ if ("speechSynthesis" in window) {
   function makeOverlay(title, detail) {
     const old = document.getElementById("fxOverlay");
     if (old) old.remove();
-
     const overlay = document.createElement("div");
     overlay.id = "fxOverlay";
-
     overlay.innerHTML = `
       <div class="fx-box">
         <div class="fx-kicker">NEXUS // SECURE DATA CHANNEL</div>
@@ -1767,10 +1775,8 @@ if ("speechSynthesis" in window) {
         <div class="fx-percent">0%</div>
         <div class="fx-corners"><span>ENCRYPTED</span><span>ARCHIVE ZERO</span><span>2077</span></div>
       </div>`;
-
     overlay.querySelector(".fx-title").textContent = title;
     overlay.querySelector(".fx-detail").textContent = detail;
-
     document.body.appendChild(overlay);
     return overlay;
   }
@@ -1780,50 +1786,36 @@ if ("speechSynthesis" in window) {
     const bar = overlay.querySelector(".fx-progress");
     const percent = overlay.querySelector(".fx-percent");
     const started = performance.now();
-
     const messages = [
       "Negotiating secure channel...",
       "Verifying memory signatures...",
       "Reconstructing damaged sectors...",
       "Synchronizing NEXUS interface..."
     ];
-
     const detailNode = overlay.querySelector(".fx-detail");
     let lastMessage = -1;
-
     function tick(now) {
       const ratio = Math.min(1, (now - started) / duration);
       const value = Math.floor(ratio * 100);
-
       bar.style.width = value + "%";
       percent.textContent = value + "%";
-
-      const messageIndex = Math.min(
-        messages.length - 1,
-        Math.floor(ratio * messages.length)
-      );
-
+      const messageIndex = Math.min(messages.length - 1, Math.floor(ratio * messages.length));
       if (messageIndex !== lastMessage) {
         detailNode.textContent = messages[messageIndex];
         lastMessage = messageIndex;
       }
-
       if (ratio < 1) {
         requestAnimationFrame(tick);
-
       } else {
         setTimeout(() => {
           overlay.classList.add("fx-out");
-
           setTimeout(() => {
             overlay.remove();
             if (typeof done === "function") done();
           }, 360);
-
         }, 120);
       }
     }
-
     requestAnimationFrame(tick);
   }
 
@@ -1831,7 +1823,6 @@ if ("speechSynthesis" in window) {
     flash.classList.remove("flash");
     void flash.offsetWidth;
     flash.classList.add("flash");
-
     if (glitch) {
       document.body.classList.remove("fx-glitch");
       void document.body.offsetWidth;
@@ -1843,17 +1834,13 @@ if ("speechSynthesis" in window) {
   document.addEventListener("click", event => {
     const target = event.target.closest("button");
     if (!target) return;
-
     if (target.id === "musicButton" || target.id === "voiceButton") {
       sfx("click");
-
     } else if (target.classList.contains("file-item")) {
       sfx("open");
-
     } else if (target.classList.contains("decrypt-button") ||
                target.classList.contains("open-letter-button")) {
       sfx("confirm");
-
     } else {
       sfx("click");
     }
@@ -1861,107 +1848,105 @@ if ("speechSynthesis" in window) {
 
   // Keep the original startup routine and its timing; add a cinematic overlay above it.
   const originalStartSystem = window.startSystem;
-
   window.startSystem = function() {
     if (document.getElementById("fxOverlay")) return;
-
     sfx("confirm");
-
-    runLoading(
-      "ESTABLISHING UPLINK",
-      "Initializing encrypted archive handshake...",
-      1850,
-      () => {}
-    );
-
-    if (typeof originalStartSystem === "function") {
-      originalStartSystem();
-    }
-
+    runLoading("ESTABLISHING UPLINK", "Initializing encrypted archive handshake...", 1850, () => {});
+    if (typeof originalStartSystem === "function") originalStartSystem();
     pulseScreen(true);
   };
 
   // Add a short data-read sequence before displaying a selected file.
   const originalOpenFile = window.openFile;
-
   window.openFile = function(index, button) {
     if (overlayTimer) clearTimeout(overlayTimer);
     if (document.getElementById("fxOverlay")) return;
-
     sfx("open");
-
-    const overlay = makeOverlay(
-      "READING MEMORY SECTOR",
-      "Mounting recovered file..."
-    );
-
+    const overlay = makeOverlay("READING MEMORY SECTOR", "Mounting recovered file...");
     const bar = overlay.querySelector(".fx-progress");
     const percent = overlay.querySelector(".fx-percent");
     const started = performance.now();
     const duration = 420;
-
     function tick(now) {
-      const value = Math.min(
-        100,
-        Math.floor(((now - started) / duration) * 100)
-      );
-
+      const value = Math.min(100, Math.floor(((now - started) / duration) * 100));
       bar.style.width = value + "%";
       percent.textContent = value + "%";
-
-      if (value < 100) {
-        requestAnimationFrame(tick);
-
-      } else {
+      if (value < 100) requestAnimationFrame(tick);
+      else {
         overlay.classList.add("fx-out");
-
         setTimeout(() => {
           overlay.remove();
-
-          if (typeof originalOpenFile === "function") {
-            originalOpenFile(index, button);
-          }
-
+          if (typeof originalOpenFile === "function") originalOpenFile(index, button);
           pulseScreen(false);
         }, 180);
       }
     }
-
     requestAnimationFrame(tick);
   };
 
   // Decryption feedback: preserve original key check and add visual/audio response.
   const originalCheckPassword = window.checkPassword;
-
   window.checkPassword = function() {
     const input = document.getElementById("passwordInput");
     const accepted = input && input.value.trim().toUpperCase() === "MOON";
-
-    if (typeof originalCheckPassword === "function") {
-      originalCheckPassword();
-    }
-
+    if (typeof originalCheckPassword === "function") originalCheckPassword();
     if (accepted) {
       sfx("confirm");
       pulseScreen(true);
-
     } else {
       sfx("error");
       pulseScreen(true);
     }
   };
 
+  // Decorate the existing file buttons without changing their names, order, or actions.
+  const originalLoadFiles = window.loadFiles;
+  window.loadFiles = function() {
+    if (typeof originalLoadFiles === "function") originalLoadFiles();
+    document.querySelectorAll("#fileList .file-item").forEach((item, index) => {
+      item.setAttribute("data-sector", "SECTOR " + String(index + 1).padStart(2, "0"));
+      item.setAttribute("data-locked", index === 7 ? "true" : "false");
+      item.setAttribute("aria-label", "Open file " + (index + 1) + (index === 7 ? ", locked" : ""));
+    });
+  };
+
+  // Browser-local time: automatically follows the device timezone on Android and iOS.
+  function updateLocalClock() {
+    const clock = document.getElementById("localClock");
+    if (!clock) return;
+    const now = new Date();
+    const time = new Intl.DateTimeFormat(undefined, {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(now);
+    const date = new Intl.DateTimeFormat(undefined, {
+      year: "numeric", month: "short", day: "2-digit"
+    }).format(now);
+    clock.textContent = "LOCAL TIME: " + time + "  //  " + date;
+    clock.title = "Uses your device's local time zone";
+  }
+  updateLocalClock();
+  window.setInterval(updateLocalClock, 1000);
+
+  // Additional spoken greeting after the original connection announcement.
+  const originalStartForGreeting = window.startSystem;
+  window.startSystem = function() {
+    if (typeof originalStartForGreeting === "function") originalStartForGreeting();
+    window.setTimeout(() => {
+      if (typeof window.speak === "function") {
+        window.speak("Hello, user. Welcome back to Archive Zero. I am NEXUS, your archive assistant. The recovered files are ready. Take your time, and let me know if you need help exploring them.");
+      }
+    }, 2600);
+  };
+
   // Small ambient system activity in the existing terminal, without changing its content.
   window.addEventListener("load", () => {
     setTimeout(() => {
-      if (typeof log === "function") {
-        log("Visual interface enhancement loaded.", "success");
-        log("Local SFX engine standing by.");
-      }
+      if (typeof log === "function") log("Visual interface enhancement loaded.", "success");
+      if (typeof log === "function") log("Local SFX engine standing by.");
     }, 2200);
   });
-
 })();
+
 </script>
 
 </body>
