@@ -19,9 +19,7 @@
   --muted: #64818c;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -57,17 +55,9 @@ body::after {
   animation: screenGlow 5s linear infinite;
 }
 
-button, input {
-  font-family: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-.hidden {
-  display: none !important;
-}
+button, input { font-family: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
 
 #bootScreen {
   position: fixed;
@@ -163,9 +153,7 @@ button {
   animation: appAppear .9s ease;
 }
 
-#app.active {
-  display: grid;
-}
+#app.active { display: grid; }
 
 .topbar {
   display: flex;
@@ -185,9 +173,7 @@ button {
   white-space: nowrap;
 }
 
-.brand span {
-  color: var(--pink);
-}
+.brand span { color: var(--pink); }
 
 .top-controls {
   display: flex;
@@ -365,9 +351,7 @@ button {
   margin: auto;
 }
 
-.file-content.show {
-  display: block;
-}
+.file-content.show { display: block; }
 
 .file-name {
   font-family: 'Orbitron', sans-serif;
@@ -394,9 +378,7 @@ button {
   overflow-wrap: anywhere;
 }
 
-.warning-text {
-  color: var(--red);
-}
+.warning-text { color: var(--red); }
 
 .terminal {
   border-top: 1px solid var(--border);
@@ -427,17 +409,9 @@ button {
   overflow-wrap: anywhere;
 }
 
-.terminal-line.system {
-  color: var(--cyan);
-}
-
-.terminal-line.warning {
-  color: var(--red);
-}
-
-.terminal-line.success {
-  color: var(--green);
-}
+.terminal-line.system { color: var(--cyan); }
+.terminal-line.warning { color: var(--red); }
+.terminal-line.success { color: var(--green); }
 
 .statusbar {
   background: #03070c;
@@ -451,9 +425,7 @@ button {
   letter-spacing: 1px;
 }
 
-.statusbar span:last-child {
-  color: var(--green);
-}
+.statusbar span:last-child { color: var(--green); }
 
 .decrypt-panel {
   margin-top: 30px;
@@ -534,9 +506,7 @@ button {
   animation: letterReveal 1s ease;
 }
 
-#finalLetter.show {
-  display: block;
-}
+#finalLetter.show { display: block; }
 
 .letter-heading {
   color: var(--pink);
@@ -561,9 +531,7 @@ button {
   text-shadow: 0 0 10px var(--cyan);
 }
 
-@keyframes blink {
-  50% { opacity: .3; }
-}
+@keyframes blink { 50% { opacity: .3; } }
 
 @keyframes pulse {
   50% { opacity: .55; transform: scale(1.04); }
@@ -634,9 +602,7 @@ button {
     padding: 10px;
   }
 
-  .brand {
-    font-size: 11px;
-  }
+  .brand { font-size: 11px; }
 
   .top-controls {
     width: 100%;
@@ -651,9 +617,7 @@ button {
     font-size: 10px;
   }
 
-  #volume {
-    width: min(90px, 22vw);
-  }
+  #volume { width: min(90px, 22vw); }
 
   .workspace {
     min-height: 0;
@@ -720,15 +684,12 @@ button {
     overflow-wrap: anywhere;
   }
 
-  .file-text,
-  .letter-body {
+  .file-text, .letter-body {
     font-size: 12px;
     line-height: 1.9;
   }
 
-  .decrypt-panel {
-    padding: 14px;
-  }
+  .decrypt-panel { padding: 14px; }
 
   #passwordInput {
     width: 100%;
@@ -747,9 +708,7 @@ button {
     line-height: 1.5;
   }
 
-  .terminal {
-    min-height: 135px;
-  }
+  .terminal { min-height: 135px; }
 
   .statusbar {
     min-height: 32px;
@@ -766,18 +725,194 @@ button {
     max-height: 210px;
   }
 
-  .top-controls {
-    gap: 5px;
-  }
+  .top-controls { gap: 5px; }
 
   .control-button {
     padding: 7px;
     font-size: 9px;
   }
 
-  .workspace {
-    padding: 7px;
+  .workspace { padding: 7px; }
+}
+
+/* === NEXUS CYBERPUNK FX ADD-ON (original layout preserved) === */
+:root {
+  --fx-glow: 0 0 8px rgba(0,247,255,.55), 0 0 22px rgba(0,247,255,.18);
+}
+
+button, input { -webkit-tap-highlight-color: transparent; }
+
+button:focus-visible, input:focus-visible {
+  outline: 1px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.file-item, .control-button, .neon-button, .decrypt-button, .open-letter-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-item::after, .control-button::after, .neon-button::after,
+.decrypt-button::after, .open-letter-button::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -35%;
+  width: 25%;
+  height: 340%;
+  transform: rotate(25deg);
+  background: rgba(255,255,255,.13);
+  transition: left .45s ease;
+  pointer-events: none;
+}
+
+.file-item:hover::after, .control-button:hover::after, .neon-button:hover::after,
+.decrypt-button:hover::after, .open-letter-button:hover::after {
+  left: 130%;
+}
+
+.main-panel::before, .sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 0 48%, rgba(0,247,255,.035) 50%, transparent 52%);
+  background-size: 220% 220%;
+  animation: panelSweep 12s linear infinite;
+}
+
+.file-item.selected { box-shadow: inset 3px 0 var(--cyan), var(--fx-glow); }
+
+.file-content.show, #finalLetter.show {
+  text-shadow: 0 0 12px rgba(0,247,255,.06);
+}
+
+#terminalOutput .terminal-line:last-child::after {
+  content: "▌";
+  color: var(--cyan);
+  margin-left: 4px;
+  animation: blink .8s steps(2) infinite;
+}
+
+#fxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(2,5,10,.94);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  transition: opacity .35s ease;
+  pointer-events: all;
+}
+
+#fxOverlay.fx-out { opacity: 0; }
+
+.fx-box {
+  width: min(520px, 100%);
+  border: 1px solid rgba(0,247,255,.55);
+  padding: 22px;
+  background: linear-gradient(145deg, rgba(5,17,27,.98), rgba(10,5,20,.98));
+  box-shadow: 0 0 35px rgba(0,247,255,.12), inset 0 0 25px rgba(0,247,255,.035);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.fx-kicker {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.fx-title {
+  color: var(--cyan);
+  font: 700 clamp(19px,5vw,28px) 'Orbitron',sans-serif;
+  letter-spacing: 2px;
+  text-shadow: var(--fx-glow);
+}
+
+.fx-detail {
+  color: #7895a2;
+  font-size: 11px;
+  line-height: 1.9;
+  margin: 14px 0;
+  min-height: 42px;
+}
+
+.fx-track {
+  height: 5px;
+  background: rgba(0,247,255,.12);
+  overflow: hidden;
+  border: 1px solid rgba(0,247,255,.25);
+}
+
+.fx-progress {
+  height: 100%;
+  width: 0;
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+  transition: width .12s linear;
+}
+
+.fx-percent {
+  color: var(--green);
+  text-align: right;
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.fx-corners {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(0,247,255,.4);
+  font-size: 9px;
+  margin-top: 16px;
+  letter-spacing: 2px;
+}
+
+#screenFlash {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(0,247,255,.12);
+}
+
+#screenFlash.flash { animation: screenFlash .28s ease-out; }
+
+body.fx-glitch { animation: fxGlitch .22s steps(2) 1; }
+
+@keyframes panelSweep {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes screenFlash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes fxGlitch {
+  0% { transform: translateX(0); filter: none; }
+  25% { transform: translateX(2px); filter: hue-rotate(35deg); }
+  50% { transform: translateX(-2px); filter: contrast(1.12); }
+  100% { transform: translateX(0); filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
+
+  #fxOverlay { backdrop-filter: none; }
 }
 </style>
 </head>
@@ -1535,6 +1670,298 @@ if ("speechSynthesis" in window) {
     speechEngine.getVoices();
   });
 }
+
+/* === NEXUS CYBERPUNK FX ADD-ON ===
+   Additive layer: original archive data and feature functions remain intact.
+*/
+(function initNexusFX() {
+  const flash = document.createElement("div");
+  flash.id = "screenFlash";
+  document.body.appendChild(flash);
+
+  let fxAudio = null;
+  let fxGain = null;
+  let fxMuted = false;
+  let overlayTimer = null;
+
+  function audioReady() {
+    if (fxMuted) return null;
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioClass) return null;
+
+    try {
+      if (!fxAudio) {
+        fxAudio = new AudioClass();
+        fxGain = fxAudio.createGain();
+        fxGain.gain.value = 0.16;
+        fxGain.connect(fxAudio.destination);
+      }
+
+      if (fxAudio.state === "suspended") fxAudio.resume();
+      return fxAudio;
+
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function tone(freq, duration, type, volume, endFreq) {
+    const ctx = audioReady();
+    if (!ctx || !fxGain) return;
+
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const now = ctx.currentTime;
+
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      if (endFreq) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+      }
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.08, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(fxGain);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.03);
+
+    } catch (_) {}
+  }
+
+  function sfx(kind) {
+    if (kind === "open") {
+      tone(620, .11, "square", .035, 880);
+      setTimeout(() => tone(980, .08, "sine", .025, 720), 65);
+
+    } else if (kind === "confirm") {
+      tone(520, .13, "sine", .045, 780);
+      setTimeout(() => tone(880, .2, "sine", .035, 1120), 110);
+
+    } else if (kind === "error") {
+      tone(190, .22, "sawtooth", .035, 95);
+
+    } else {
+      tone(430, .045, "square", .018, 360);
+    }
+  }
+
+  function makeOverlay(title, detail) {
+    const old = document.getElementById("fxOverlay");
+    if (old) old.remove();
+
+    const overlay = document.createElement("div");
+    overlay.id = "fxOverlay";
+
+    overlay.innerHTML = `
+      <div class="fx-box">
+        <div class="fx-kicker">NEXUS // SECURE DATA CHANNEL</div>
+        <div class="fx-title"></div>
+        <div class="fx-detail"></div>
+        <div class="fx-track"><div class="fx-progress"></div></div>
+        <div class="fx-percent">0%</div>
+        <div class="fx-corners"><span>ENCRYPTED</span><span>ARCHIVE ZERO</span><span>2077</span></div>
+      </div>`;
+
+    overlay.querySelector(".fx-title").textContent = title;
+    overlay.querySelector(".fx-detail").textContent = detail;
+
+    document.body.appendChild(overlay);
+    return overlay;
+  }
+
+  function runLoading(title, detail, duration, done) {
+    const overlay = makeOverlay(title, detail);
+    const bar = overlay.querySelector(".fx-progress");
+    const percent = overlay.querySelector(".fx-percent");
+    const started = performance.now();
+
+    const messages = [
+      "Negotiating secure channel...",
+      "Verifying memory signatures...",
+      "Reconstructing damaged sectors...",
+      "Synchronizing NEXUS interface..."
+    ];
+
+    const detailNode = overlay.querySelector(".fx-detail");
+    let lastMessage = -1;
+
+    function tick(now) {
+      const ratio = Math.min(1, (now - started) / duration);
+      const value = Math.floor(ratio * 100);
+
+      bar.style.width = value + "%";
+      percent.textContent = value + "%";
+
+      const messageIndex = Math.min(
+        messages.length - 1,
+        Math.floor(ratio * messages.length)
+      );
+
+      if (messageIndex !== lastMessage) {
+        detailNode.textContent = messages[messageIndex];
+        lastMessage = messageIndex;
+      }
+
+      if (ratio < 1) {
+        requestAnimationFrame(tick);
+
+      } else {
+        setTimeout(() => {
+          overlay.classList.add("fx-out");
+
+          setTimeout(() => {
+            overlay.remove();
+            if (typeof done === "function") done();
+          }, 360);
+
+        }, 120);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function pulseScreen(glitch) {
+    flash.classList.remove("flash");
+    void flash.offsetWidth;
+    flash.classList.add("flash");
+
+    if (glitch) {
+      document.body.classList.remove("fx-glitch");
+      void document.body.offsetWidth;
+      document.body.classList.add("fx-glitch");
+    }
+  }
+
+  // SFX are generated locally with Web Audio. First interaction unlocks playback.
+  document.addEventListener("click", event => {
+    const target = event.target.closest("button");
+    if (!target) return;
+
+    if (target.id === "musicButton" || target.id === "voiceButton") {
+      sfx("click");
+
+    } else if (target.classList.contains("file-item")) {
+      sfx("open");
+
+    } else if (target.classList.contains("decrypt-button") ||
+               target.classList.contains("open-letter-button")) {
+      sfx("confirm");
+
+    } else {
+      sfx("click");
+    }
+  }, true);
+
+  // Keep the original startup routine and its timing; add a cinematic overlay above it.
+  const originalStartSystem = window.startSystem;
+
+  window.startSystem = function() {
+    if (document.getElementById("fxOverlay")) return;
+
+    sfx("confirm");
+
+    runLoading(
+      "ESTABLISHING UPLINK",
+      "Initializing encrypted archive handshake...",
+      1850,
+      () => {}
+    );
+
+    if (typeof originalStartSystem === "function") {
+      originalStartSystem();
+    }
+
+    pulseScreen(true);
+  };
+
+  // Add a short data-read sequence before displaying a selected file.
+  const originalOpenFile = window.openFile;
+
+  window.openFile = function(index, button) {
+    if (overlayTimer) clearTimeout(overlayTimer);
+    if (document.getElementById("fxOverlay")) return;
+
+    sfx("open");
+
+    const overlay = makeOverlay(
+      "READING MEMORY SECTOR",
+      "Mounting recovered file..."
+    );
+
+    const bar = overlay.querySelector(".fx-progress");
+    const percent = overlay.querySelector(".fx-percent");
+    const started = performance.now();
+    const duration = 420;
+
+    function tick(now) {
+      const value = Math.min(
+        100,
+        Math.floor(((now - started) / duration) * 100)
+      );
+
+      bar.style.width = value + "%";
+      percent.textContent = value + "%";
+
+      if (value < 100) {
+        requestAnimationFrame(tick);
+
+      } else {
+        overlay.classList.add("fx-out");
+
+        setTimeout(() => {
+          overlay.remove();
+
+          if (typeof originalOpenFile === "function") {
+            originalOpenFile(index, button);
+          }
+
+          pulseScreen(false);
+        }, 180);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  };
+
+  // Decryption feedback: preserve original key check and add visual/audio response.
+  const originalCheckPassword = window.checkPassword;
+
+  window.checkPassword = function() {
+    const input = document.getElementById("passwordInput");
+    const accepted = input && input.value.trim().toUpperCase() === "MOON";
+
+    if (typeof originalCheckPassword === "function") {
+      originalCheckPassword();
+    }
+
+    if (accepted) {
+      sfx("confirm");
+      pulseScreen(true);
+
+    } else {
+      sfx("error");
+      pulseScreen(true);
+    }
+  };
+
+  // Small ambient system activity in the existing terminal, without changing its content.
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      if (typeof log === "function") {
+        log("Visual interface enhancement loaded.", "success");
+        log("Local SFX engine standing by.");
+      }
+    }, 2200);
+  });
+
+})();
 </script>
 
 </body>
